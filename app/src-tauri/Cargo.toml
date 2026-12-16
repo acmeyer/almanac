@@ -34,7 +34,7 @@ tokio-util = "0.7"
 [target.'cfg(windows)'.dependencies]
 # Putting the almanac command on the PATH.
 windows-registry = "0.101"
-windows-sys = { version = "0.61", features = ["Win32_UI_WindowsAndMessaging"] }
+windows-sys = { version = "0.101", features = ["Win32_UI_WindowsAndMessaging"] }
 
 [target.'cfg(target_os = "macos")'.dependencies]
 # System notifications (the same versions Tauri itself uses).
