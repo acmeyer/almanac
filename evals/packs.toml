@@ -1,0 +1,682 @@
+# Search checks for the packs: for each question, does a document that answers it come up among
+# the results the assistant sees? No model is needed. See README.md ("Search checks for packs").
+#
+# pack:   the pack whose document should answer, without its size (cases for packs that aren't
+#         there are skipped), or with it for what only that size has (checked with --full)
+# query:  what the assistant would search for
+# expect: a pattern for the title of a document that answers it
+
+# Survival
+
+[[case]]
+id = "water-storage"
+pack = "survival"
+query = "how much water should I store for an emergency"
+expect = "(?i)build a kit|are you ready|water"
+
+[[case]]
+id = "bleach-water"
+pack = "survival"
+query = "purify water with bleach"
+expect = "(?i)water|CERT|are you ready|purif"
+
+[[case]]
+id = "fallout-shelter"
+pack = "survival"
+query = "build a fallout shelter"
+expect = "(?i)nuclear war survival|fallout"
+
+[[case]]
+id = "hypothermia"
+pack = "survival"
+query = "signs of hypothermia"
+expect = "(?i)TC 21-3|cold|hypotherm|winter weather|ATP 3-50.21|ATP 4-02.11"
+
+[[case]]
+id = "heat-stroke"
+pack = "survival"
+query = "heat stroke treatment"
+expect = "(?i)TB MED 507|heat"
+
+[[case]]
+id = "tornado"
+pack = "survival"
+query = "what to do in a tornado"
+expect = "(?i)tornado"
+
+[[case]]
+id = "canning-beans"
+pack = "survival"
+query = "pressure canning green beans"
+expect = "(?i)USDA Home Canning Guide (1|4)"
+
+[[case]]
+id = "fire-without-matches"
+pack = "survival"
+query = "start a fire without matches"
+expect = "(?i)fire|ATP 3-50.21"
+
+[[case]]
+id = "cpr-rate"
+pack = "survival"
+query = "CPR chest compression rate"
+expect = "(?i)CPR|IFRC|resuscitation|CERT|ATP 4-02.11"
+
+[[case]]
+id = "earthquake"
+pack = "survival"
+query = "earthquake drop cover hold on"
+expect = "(?i)earthquake"
+
+# Survival: the Air Force survival handbook, the Emergency Response Guidebook, prolonged casualty care,
+# WHO drinking water and The Great Outdoors
+
+[[case]]
+id = "afh-evasion"
+pack = "survival"
+query = "evade capture in hostile territory"
+expect = "^AFH 10-644"
+
+[[case]]
+id = "afh-interrogation"
+pack = "survival"
+query = "resist interrogation as a prisoner of war"
+expect = "^AFH 10-644"
+
+[[case]]
+id = "signal-mirror"
+pack = "survival"
+query = "signal a rescue aircraft with a mirror"
+expect = "(?i)AFH 10-644|ATP 3-50\\.21|signal mirror"
+
+[[case]]
+id = "erg-chlorine"
+pack = "survival"
+query = "chlorine leak evacuation distance"
+expect = "^Emergency Response Guidebook"
+
+[[case]]
+id = "erg-placard"
+pack = "survival"
+query = "hazmat placard 1203"
+expect = "^Emergency Response Guidebook"
+
+[[case]]
+id = "pcc-infection"
+pack = "survival"
+query = "prolonged casualty care wound infection antibiotics"
+expect = "^Prolonged Casualty Care"
+
+[[case]]
+id = "who-arsenic"
+pack = "survival"
+query = "arsenic in drinking water"
+expect = "^Guidelines for Drinking-water Quality"
+
+[[case]]
+id = "bear-canister"
+pack = "survival"
+query = "bear canister food storage backpacking"
+expect = "(?i)bear"
+
+# Medical
+
+[[case]]
+id = "stroke-signs"
+pack = "medical"
+query = "symptoms of a stroke"
+expect = "(?i)stroke"
+
+[[case]]
+id = "ibuprofen-dose"
+pack = "medical"
+query = "ibuprofen dose for adults"
+expect = "(?i)ibuprofen"
+
+[[case]]
+id = "paracetamol-overdose"
+pack = "medical"
+query = "paracetamol overdose"
+expect = "(?i)paracetamol|acetaminophen"
+
+[[case]]
+id = "malaria-travel"
+pack = "medical"
+query = "malaria prevention when traveling"
+expect = "(?i)malaria"
+
+[[case]]
+id = "snake-bite"
+pack = "medical"
+query = "snake bite first aid"
+expect = "(?i)snake|envenomation|first aid"
+
+[[case]]
+id = "child-dehydration"
+pack = "medical"
+query = "signs of dehydration in children"
+expect = "(?i)dehydration|rehydration"
+
+[[case]]
+id = "postpartum-bleeding"
+pack = "medical"
+query = "heavy bleeding after childbirth"
+expect = "(?i)postpartum|haemorrhage|hemorrhage|childbirth"
+
+[[case]]
+id = "broken-arm"
+pack = "medical"
+query = "how to splint a broken arm"
+expect = "(?i)splint|fracture|first aid|Hospital Corpsman"
+
+[[case]]
+id = "anaphylaxis"
+pack = "medical"
+query = "anaphylaxis epinephrine injection"
+expect = "(?i)anaphyla|epinephrine|adrenaline"
+
+[[case]]
+id = "insulin-storage"
+pack = "medical"
+query = "storing insulin without a fridge"
+expect = "(?i)insulin"
+
+# Medical: CDC travel vaccines
+
+[[case]]
+id = "yellow-fever-vaccine"
+pack = "medical"
+query = "yellow fever vaccine requirements"
+expect = "(?i)yellow fever"
+
+# Home, repair and off-grid
+
+[[case]]
+id = "iphone-battery"
+pack = "home-repair"
+query = "replace iPhone 11 battery"
+expect = "(?i)iPhone 11 Battery Replacement"
+
+[[case]]
+id = "gfci"
+pack = "home-repair"
+query = "GFCI outlet keeps tripping"
+expect = "(?i)GFCI"
+
+[[case]]
+id = "running-toilet"
+pack = "home-repair"
+query = "toilet keeps running"
+expect = "(?i)toilet"
+
+[[case]]
+id = "car-wont-start"
+pack = "home-repair"
+query = "car won't start clicking noise"
+expect = "(?i)start|crank|click"
+
+[[case]]
+id = "off-grid-solar"
+pack = "home-repair"
+query = "solar panel battery for an off-grid cabin"
+expect = "(?i)solar|off-grid|battery"
+
+[[case]]
+id = "cookstove"
+pack = "home-repair"
+query = "build an improved cookstove"
+expect = "(?i)cookstove|stove"
+
+[[case]]
+id = "sodis"
+pack = "home-repair"
+query = "solar water disinfection"
+expect = "(?i)SODIS|solar water|disinfection"
+
+[[case]]
+id = "leaky-faucet"
+pack = "home-repair"
+query = "fix a dripping faucet"
+expect = "(?i)faucet|tap|drip"
+
+[[case]]
+id = "ham-emergency"
+pack = "home-repair"
+query = "ham radio emergency communication"
+expect = "(?i)emergency"
+
+# Encyclopedia (any size: the checks use the slug of the pack that's there)
+
+[[case]]
+id = "first-president"
+pack = "wikipedia"
+query = "first president of the United States"
+expect = "(?i)^(George Washington|President of the United States|List of presidents of the United States)$"
+
+[[case]]
+id = "photosynthesis"
+pack = "wikipedia"
+query = "how photosynthesis works"
+expect = "(?i)photosynthesis"
+
+[[case]]
+id = "ww1-causes"
+pack = "wikipedia"
+query = "causes of World War I"
+expect = "(?i)World War I|July Crisis"
+
+[[case]]
+id = "speed-of-light"
+pack = "wikipedia"
+query = "speed of light"
+expect = "(?i)speed of light"
+
+[[case]]
+id = "boiling-altitude"
+pack = "wikipedia"
+query = "boiling point of water at high altitude"
+expect = "(?i)boiling|water|altitude"
+
+# Wikipedia Full only: articles the standard size doesn't have (run with --full)
+
+[[case]]
+id = "phi-ta-khon"
+pack = "wikipedia-full"
+query = "Phi Ta Khon ghost festival in Thailand"
+expect = "^Phi Ta Khon$"
+
+[[case]]
+id = "cold-springs-refuge"
+pack = "wikipedia-full"
+query = "Cold Springs National Wildlife Refuge"
+expect = "^Cold Springs National Wildlife Refuge$"
+
+[[case]]
+id = "trinitario-language"
+pack = "wikipedia-full"
+query = "Trinitario language of Bolivia"
+expect = "^Trinitario language$"
+
+# Travel and languages
+
+[[case]]
+id = "kyoto-guide"
+pack = "travel"
+query = "things to see in Kyoto"
+expect = "(?i)kyoto"
+
+[[case]]
+id = "schengen-90-180"
+pack = "travel"
+query = "Schengen 90/180 day rule"
+expect = "(?i)schengen|90|180"
+
+[[case]]
+id = "spanish-phrasebook"
+pack = "travel"
+query = "Spanish phrasebook"
+expect = "(?i)spanish phrasebook"
+
+[[case]]
+id = "present-perfect"
+pack = "travel"
+query = "present perfect or simple past"
+expect = "(?i)present perfect|simple past|past simple"
+
+# Travel and languages: Expatriates and Language Learning
+
+[[case]]
+id = "bank-account-abroad"
+pack = "travel"
+query = "open a bank account in Germany as a foreigner"
+expect = "(?i)bank account"
+
+[[case]]
+id = "spaced-repetition"
+pack = "travel"
+query = "spaced repetition for learning vocabulary"
+expect = "(?i)spaced repetition|vocabulary"
+
+# Law and money
+
+[[case]]
+id = "standard-deduction"
+pack = "law-money"
+query = "standard deduction amount"
+expect = "(?i)publication 17|standard deduction"
+
+[[case]]
+id = "dispute-credit-report"
+pack = "law-money"
+query = "dispute an error on my credit report"
+expect = "(?i)your money, your goals|credit report"
+
+[[case]]
+id = "security-deposit"
+pack = "law-money"
+query = "landlord won't return security deposit"
+expect = "(?i)deposit"
+
+[[case]]
+id = "roth-vs-traditional"
+pack = "law-money"
+query = "Roth IRA or traditional IRA"
+expect = "(?i)roth"
+
+[[case]]
+id = "right-to-repair"
+pack = "law-money"
+query = "right to repair"
+expect = "(?i)repair"
+
+# Food and homesteading
+
+[[case]]
+id = "baking-powder-substitute"
+pack = "food"
+query = "substitute baking soda for baking powder"
+expect = "(?i)baking (soda|powder)"
+
+[[case]]
+id = "sourdough-starter"
+pack = "food"
+query = "make a sourdough starter"
+expect = "(?i)sourdough|starter"
+
+[[case]]
+id = "tomato-leaves-yellow"
+pack = "food"
+query = "tomato plant leaves turning yellow"
+expect = "(?i)tomato"
+
+[[case]]
+id = "canning-salsa"
+pack = "food"
+query = "canning tomatoes water bath"
+expect = "(?i)tomato|canning"
+
+[[case]]
+id = "dog-chocolate"
+pack = "food"
+query = "dog ate chocolate"
+expect = "(?i)chocolate"
+
+# Food and homesteading: Homebrewing
+
+[[case]]
+id = "beer-fermentation"
+pack = "food"
+query = "how long should beer ferment before bottling"
+expect = "(?i)ferment|bottl"
+
+# Textbooks
+
+[[case]]
+id = "light-reactions"
+pack = "textbooks"
+query = "light-dependent reactions of photosynthesis"
+expect = "(?i)biology|photosynthesis"
+
+[[case]]
+id = "newtons-second-law"
+pack = "textbooks"
+query = "Newton's second law of motion"
+expect = "(?i)physics|newton"
+
+[[case]]
+id = "chain-rule"
+pack = "textbooks"
+query = "chain rule for derivatives"
+expect = "(?i)calculus|chain rule|derivative"
+
+[[case]]
+id = "supply-demand"
+pack = "textbooks"
+query = "shifts in supply and demand"
+expect = "(?i)economics|supply|demand"
+
+# Textbooks Full only: LibreTexts, whose page titles start with their number (run with --full)
+
+[[case]]
+id = "lt-kant"
+pack = "textbooks-full"
+query = "Kant's categorical imperative"
+expect = "(?i)^\\d[\\w.]*: .*(categorical imperative|kant)"
+
+[[case]]
+id = "lt-maslow"
+pack = "textbooks-full"
+query = "Maslow's hierarchy of needs"
+expect = "(?i)^\\d[\\w.]*: .*maslow"
+
+[[case]]
+id = "lt-confidence-interval"
+pack = "textbooks-full"
+query = "confidence interval for a mean"
+expect = "(?i)^\\d[\\w.]*: .*confidence interval"
+
+[[case]]
+id = "lt-plate-boundary"
+pack = "textbooks-full"
+query = "divergent plate boundary"
+expect = "(?i)^\\d[\\w.]*: .*divergent"
+
+[[case]]
+id = "lt-hvac"
+pack = "textbooks-full"
+query = "refrigeration cycle in an air conditioner"
+expect = "(?i)^\\d[\\w.]*: .*(refrigerat|HVAC)"
+
+[[case]]
+id = "lt-krebs"
+pack = "textbooks-full"
+query = "Krebs cycle steps"
+expect = "(?i)^\\d[\\w.]*: .*(krebs|citric acid)"
+
+[[case]]
+id = "lt-break-even"
+pack = "textbooks-full"
+query = "break-even analysis"
+expect = "(?i)^\\d[\\w.]*: .*break-even"
+
+[[case]]
+id = "lt-bernoulli"
+pack = "textbooks-full"
+query = "Bernoulli's equation"
+expect = "(?i)^\\d[\\w.]*: .*bernoulli"
+
+# Flying
+
+[[case]]
+id = "vfr-minimums"
+pack = "flying"
+query = "VFR weather minimums in class E airspace"
+expect = "(?i)^14 CFR Part 91, Subpart B|VFR weather minimums|^Aeronautical Information Manual.*Airspace"
+
+[[case]]
+id = "recreational-limits"
+pack = "flying"
+query = "recreational pilot privileges and limitations"
+expect = "^14 CFR Part 61, Subpart D"
+
+[[case]]
+id = "basicmed"
+pack = "flying"
+query = "BasicMed requirements"
+expect = "^14 CFR Part 68"
+
+[[case]]
+id = "ultralight-rules"
+pack = "flying"
+query = "ultralight vehicle rules"
+expect = "^14 CFR Part 103"
+
+[[case]]
+id = "ntsb-report"
+pack = "flying"
+query = "when to notify the NTSB after an accident"
+expect = "(?i)^49 CFR Part 830|accident report|^Plane Sense.*Owner Responsibilities"
+
+[[case]]
+id = "stall-recovery"
+pack = "flying"
+query = "how to recover from a stall in a small airplane"
+expect = "(?i)^Airplane Flying Handbook|^Pilot's Handbook of Aeronautical Knowledge|power-(on|off) stall"
+
+[[case]]
+id = "crosswind-landing"
+pack = "flying"
+query = "crosswind landing technique"
+expect = "(?i)^Airplane Flying Handbook.*(Approaches and Landings|Tailwheel)|crosswind"
+
+[[case]]
+id = "density-altitude"
+pack = "flying"
+query = "density altitude and takeoff performance"
+expect = "(?i)Aircraft Performance|density altitude"
+
+[[case]]
+id = "read-metar"
+pack = "flying"
+query = "how to read a METAR"
+expect = "(?i)METAR|^Aviation Weather Handbook"
+
+[[case]]
+id = "imsafe"
+pack = "flying"
+query = "IMSAFE checklist"
+expect = "^(Risk Management Handbook|Pilot's Handbook of Aeronautical Knowledge)"
+
+[[case]]
+id = "weight-balance"
+pack = "flying"
+query = "compute weight and balance for a single-engine airplane"
+expect = "^Weight and Balance Handbook"
+
+[[case]]
+id = "sectional-symbols"
+pack = "flying"
+query = "sectional chart symbols"
+expect = "^Aeronautical Chart Users' Guide"
+
+[[case]]
+id = "light-gun"
+pack = "flying"
+query = "light gun signals from the tower"
+expect = "(?i)light gun|^Aeronautical Information Manual.*Air Traffic Control"
+
+[[case]]
+id = "aerotow"
+pack = "flying"
+query = "glider aerotow"
+expect = "^Glider Flying Handbook.*Aerotow"
+
+[[case]]
+id = "balloon-landing"
+pack = "flying"
+query = "hot air balloon landing"
+expect = "^Balloon Flying Handbook"
+
+[[case]]
+id = "trike-preflight"
+pack = "flying"
+query = "weight-shift control trike preflight inspection"
+expect = "^Weight-Shift Control Aircraft Flying Handbook"
+
+[[case]]
+id = "steep-turns-acs"
+pack = "flying"
+query = "steep turns airman certification standards"
+expect = "^Private Pilot for Airplane Category Airman Certification Standards"
+
+[[case]]
+id = "carbon-monoxide"
+pack = "flying"
+query = "carbon monoxide from a cabin heater exhaust leak"
+expect = "(?i)^Carbon Monoxide|carbon monoxide|Aircraft Systems"
+
+[[case]]
+id = "spatial-disorientation"
+pack = "flying"
+query = "spatial disorientation flying into clouds"
+expect = "(?i)^Spatial Disorientation|spatial disorientation|Aeromedical Factors"
+
+[[case]]
+id = "carb-ice"
+pack = "flying"
+query = "carburetor icing"
+expect = "(?i)carburetor|Aircraft Systems|Icing"
+
+# Developer docs
+
+[[case]]
+id = "git-rebase"
+pack = "developer-docs"
+query = "git rebase interactive"
+expect = "(?i)rebase"
+
+[[case]]
+id = "python-list-comprehension"
+pack = "developer-docs"
+query = "python list comprehension"
+expect = "(?i)comprehension|data structures"
+
+[[case]]
+id = "find-large-files"
+pack = "developer-docs"
+query = "find files larger than 100MB"
+expect = "(?i)find|large|size"
+
+[[case]]
+id = "css-center-flexbox"
+pack = "developer-docs"
+query = "center a div with flexbox"
+expect = "(?i)cent|flex"
+
+[[case]]
+id = "ssh-key-login"
+pack = "developer-docs"
+query = "ssh login with a key instead of a password"
+expect = "(?i)ssh|key|password"
+
+# Developer docs: the Rust book
+
+[[case]]
+id = "rust-lifetimes"
+pack = "developer-docs"
+query = "rust lifetimes borrow checker"
+expect = "(?i)lifetime|borrow"
+
+# Dictionary
+
+[[case]]
+id = "serendipity"
+pack = "dictionary"
+query = "serendipity"
+expect = "^serendipity$"
+
+[[case]]
+id = "salary-etymology"
+pack = "dictionary"
+query = "salary etymology"
+expect = "^salary$"
+
+# Home and repair: the newer Q&A sites
+
+[[case]]
+id = "bike-chain-skips"
+pack = "home-repair"
+query = "bike chain skipping gears"
+expect = "(?i)chain|skip|shift"
+
+[[case]]
+id = "wood-glue-clamp"
+pack = "home-repair"
+query = "how long to clamp wood glue"
+expect = "(?i)glue|clamp"
+
+[[case]]
+id = "led-resistor"
+pack = "home-repair"
+query = "resistor value for an LED"
+expect = "(?i)resistor|LED"

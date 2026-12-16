@@ -1,0 +1,2931 @@
+{
+  "format": 1,
+  "packs": [
+    {
+      "slug": "survival",
+      "name": "Survival",
+      "description": "Emergency preparedness, first aid, water, food storage, cold and heat, and field manuals",
+      "version": "2026-12",
+      "license": "Mostly public domain (U.S. government); also CC BY-SA and some non-commercial guides",
+      "noncommercial": true,
+      "built": "2026-12-14",
+      "docs": 7746,
+      "passages": 52823,
+      "sources": [
+        {
+          "name": "Ready.gov",
+          "about": "FEMA's guides to preparing for each kind of disaster",
+          "license": "Public domain (FEMA)",
+          "noncommercial": false,
+          "home": "https://www.ready.gov",
+          "docs": 1385
+        },
+        {
+          "name": "U.S. government survival and first-aid manuals",
+          "about": "The Air Force survival handbook; Army survival, first aid, cold weather, field sanitation, field water and heat manuals; FEMA's citizen preparedness guide and CERT manual; Joint Trauma System prolonged casualty care",
+          "license": "Public domain (U.S. government work, 17 U.S.C. 105)",
+          "noncommercial": false,
+          "home": "https://armypubs.army.mil",
+          "docs": 9
+        },
+        {
+          "name": "Emergency Response Guidebook 2024",
+          "about": "What to do in the first minutes of a spill, leak or fire involving hazardous materials: the guide for each material by name or ID number, and isolation and evacuation distances",
+          "license": "May be reproduced without further permission (ERG2024). A text copy, not the official guidebook: see phmsa.dot.gov/hazmat/erg",
+          "noncommercial": false,
+          "home": "https://www.phmsa.dot.gov/hazmat/erg/emergency-response-guidebook-erg",
+          "docs": 1
+        },
+        {
+          "name": "Nuclear War Survival Skills",
+          "about": "Cresson Kearny's guide to fallout shelters, ventilation, water and food (Oak Ridge National Laboratory)",
+          "license": "Oak Ridge National Laboratory report ORNL-5037 (1987 edition), distributed by the U.S. Office of Scientific and Technical Information. The 1986 additions are copyright Cresson H. Kearny, reproduced under his notice, which is kept in the text.",
+          "noncommercial": false,
+          "home": "https://www.osti.gov/biblio/814213",
+          "docs": 1
+        },
+        {
+          "name": "USDA Complete Guide to Home Canning",
+          "about": "Safe canning of fruit, tomatoes, vegetables, meat and pickles, and avoiding botulism",
+          "license": "Public domain (USDA)",
+          "noncommercial": false,
+          "home": "https://nchfp.uga.edu/resources/category/usda-guide",
+          "docs": 8
+        },
+        {
+          "name": "IFRC first aid guidelines",
+          "about": "International First Aid, Resuscitation and Education Guidelines 2020",
+          "license": "© IFRC; copying allowed for non-commercial use with acknowledgement",
+          "noncommercial": true,
+          "home": "https://www.ifrc.org/document/international-first-aid-resuscitation-and-education-guidelines",
+          "docs": 1
+        },
+        {
+          "name": "WHO Guidelines for Drinking-water Quality",
+          "about": "Safe drinking water: hazards, treatment and testing (4th edition, 2022)",
+          "license": "CC BY-NC-SA 3.0 IGO (non-commercial). WHO does not endorse Almanac.",
+          "noncommercial": true,
+          "home": "https://www.who.int/publications/i/item/9789240045064",
+          "docs": 1
+        },
+        {
+          "name": "Stack Exchange: The Great Outdoors",
+          "about": "Questions and answers on camping, hiking, navigation and wilderness skills, with each post's author",
+          "license": "CC BY-SA 2.5, 3.0 or 4.0 by post date (stackoverflow.com/help/licensing)",
+          "noncommercial": false,
+          "home": "https://outdoors.stackexchange.com",
+          "docs": 6340
+        }
+      ],
+      "size": 74584064,
+      "sha256": "fa16d457101ea519c6aff90102fab9d932f075317c05be2330a848ba90402b6d",
+      "parts": [
+        {
+          "url": "https://github.com/acmeyer/almanac/releases/download/pack-survival-2026-12/survival-2026-12.almanac.zst.001",
+          "size": 44268231,
+          "sha256": "f356d0fb02a1c9d98b8e832fded59f62cd02048d76a6bcbbb042ce64ca937788"
+        }
+      ]
+    },
+    {
+      "slug": "medical",
+      "name": "Medical",
+      "description": "A medical encyclopedia, health topics and tests, how to take medicines, travel health, and military medicine manuals",
+      "version": "2026-12",
+      "license": "CC BY-SA 4.0 (WikiMed), public domain (U.S. government), Open Government Licence (NHS), and some non-commercial guides",
+      "noncommercial": true,
+      "built": "2026-12-14",
+      "docs": 83799,
+      "passages": 588193,
+      "sources": [
+        {
+          "name": "WikiMed",
+          "about": "Wikipedia's medical articles: diseases, drugs, anatomy, procedures",
+          "license": "CC BY-SA 4.0, Wikipedia contributors",
+          "noncommercial": false,
+          "home": "https://en.wikipedia.org/wiki/WikiProject_Medicine",
+          "docs": 76423
+        },
+        {
+          "name": "MedlinePlus",
+          "about": "Health topics, medical tests and genetics from the U.S. National Library of Medicine",
+          "license": "Public domain (U.S. National Library of Medicine)",
+          "noncommercial": false,
+          "home": "https://medlineplus.gov",
+          "docs": 5135
+        },
+        {
+          "name": "NHS Medicines A to Z",
+          "about": "How to take common medicines safely: doses, side effects, and who can't take them",
+          "license": "Contains public sector information licensed under the Open Government Licence v3.0. A copy of the nhs.uk medicines pages as of September 2026; it is not the NHS website.",
+          "noncommercial": false,
+          "home": "https://www.nhs.uk/medicines/",
+          "docs": 1347
+        },
+        {
+          "name": "CDC Travelers' Health",
+          "about": "Diseases by country, vaccines, food and water safety, and the CDC Yellow Book",
+          "license": "Public domain (CDC). Includes the online CDC Yellow Book; its printed edition is published by Oxford University Press.",
+          "noncommercial": false,
+          "home": "https://wwwnc.cdc.gov/travel",
+          "docs": 879
+        },
+        {
+          "name": "Military medicine manuals",
+          "about": "Hospital Corpsman, First Aid (FM 4-25.11), the Ship's Medicine Chest, preventive medicine, field sanitation and radiation protection",
+          "license": "Public domain (U.S. government work, 17 U.S.C. 105)",
+          "noncommercial": false,
+          "home": "https://irp.fas.org/doddir/milmed/",
+          "docs": 13
+        },
+        {
+          "name": "WHO emergency and childbirth care",
+          "about": "WHO-ICRC Basic Emergency Care, and Managing Complications in Pregnancy and Childbirth",
+          "license": "CC BY-NC-SA 3.0 IGO (non-commercial). WHO does not endorse Almanac.",
+          "noncommercial": true,
+          "home": "https://www.who.int/publications",
+          "docs": 2
+        }
+      ],
+      "size": 568082432,
+      "sha256": "56269e556d643e6ab0929a1dda0345dd59b931fb576cc10724dfb2e1d902d7dd",
+      "parts": [
+        {
+          "url": "https://github.com/acmeyer/almanac/releases/download/pack-medical-2026-12/medical-2026-12.almanac.zst.001",
+          "size": 338018667,
+          "sha256": "d252a665e6c0cc4b7ec342d4d82fd7cab740328aa5d3050f727fb6584d50b178"
+        }
+      ]
+    },
+    {
+      "slug": "home-repair",
+      "name": "Home, repair and off-grid",
+      "description": "Repair guides for devices and appliances, home improvement, car repair, solar power, cookstoves and appropriate technology",
+      "version": "2026-12",
+      "license": "CC BY-SA (Appropedia, Energypedia, WikiCiv, Stack Exchange) and CC BY-NC-SA (iFixit, non-commercial)",
+      "noncommercial": true,
+      "built": "2026-12-14",
+      "docs": 500616,
+      "passages": 2198053,
+      "sources": [
+        {
+          "name": "iFixit",
+          "about": "Step-by-step repair guides for phones, computers, appliances, tools and cars, with each guide's author",
+          "license": "CC BY-NC-SA 3.0 (non-commercial), iFixit contributors",
+          "noncommercial": true,
+          "home": "https://www.ifixit.com",
+          "docs": 93641
+        },
+        {
+          "name": "Stack Exchange: Home Improvement",
+          "about": "Questions and answers on wiring, plumbing, carpentry, heating and repairs, with each post's author",
+          "license": "CC BY-SA 2.5, 3.0 or 4.0 by post date (stackoverflow.com/help/licensing)",
+          "noncommercial": false,
+          "home": "https://diy.stackexchange.com",
+          "docs": 93475
+        },
+        {
+          "name": "Stack Exchange: Motor Vehicle Maintenance and Repair",
+          "about": "Questions and answers on car and motorcycle repair, with each post's author",
+          "license": "CC BY-SA 2.5, 3.0 or 4.0 by post date (stackoverflow.com/help/licensing)",
+          "noncommercial": false,
+          "home": "https://mechanics.stackexchange.com",
+          "docs": 28517
+        },
+        {
+          "name": "Stack Exchange: Sustainable Living",
+          "about": "Questions and answers on saving energy and water, composting and living off-grid",
+          "license": "CC BY-SA 2.5, 3.0 or 4.0 by post date (stackoverflow.com/help/licensing)",
+          "noncommercial": false,
+          "home": "https://sustainability.stackexchange.com",
+          "docs": 2241
+        },
+        {
+          "name": "Stack Exchange: Amateur Radio",
+          "about": "Questions and answers on ham radio: licensing, antennas, emergency communications",
+          "license": "CC BY-SA 2.5, 3.0 or 4.0 by post date (stackoverflow.com/help/licensing)",
+          "noncommercial": false,
+          "home": "https://ham.stackexchange.com",
+          "docs": 5125
+        },
+        {
+          "name": "Stack Exchange: Lifehacks",
+          "about": "Questions and answers on everyday problems and simple tricks",
+          "license": "CC BY-SA 2.5, 3.0 or 4.0 by post date (stackoverflow.com/help/licensing)",
+          "noncommercial": false,
+          "home": "https://lifehacks.stackexchange.com",
+          "docs": 3169
+        },
+        {
+          "name": "Appropedia",
+          "about": "Appropriate technology and sustainability: water, sanitation, building, energy, food",
+          "license": "CC BY-SA 3.0 or 4.0 (by page), Appropedia contributors",
+          "noncommercial": false,
+          "home": "https://www.appropedia.org",
+          "docs": 22197
+        },
+        {
+          "name": "Energypedia",
+          "about": "Solar power, batteries, micro-hydro, biogas and cookstoves",
+          "license": "CC BY-SA 3.0 or 4.0 (by page), Energypedia contributors",
+          "noncommercial": false,
+          "home": "https://energypedia.info",
+          "docs": 10045
+        },
+        {
+          "name": "WikiCiv",
+          "about": "How to rebuild basic technology from scratch: tools, materials, chemistry, food",
+          "license": "CC BY-SA 4.0, WikiCiv contributors",
+          "noncommercial": false,
+          "home": "https://wikiciv.org",
+          "docs": 394
+        },
+        {
+          "name": "Stack Exchange: Bicycles",
+          "about": "Questions and answers on bicycle repair and riding, with each post's author",
+          "license": "CC BY-SA 2.5, 3.0 or 4.0 by post date (stackoverflow.com/help/licensing)",
+          "noncommercial": false,
+          "home": "https://bicycles.stackexchange.com",
+          "docs": 22233
+        },
+        {
+          "name": "Stack Exchange: Woodworking",
+          "about": "Questions and answers on woodworking, with each post's author",
+          "license": "CC BY-SA 2.5, 3.0 or 4.0 by post date (stackoverflow.com/help/licensing)",
+          "noncommercial": false,
+          "home": "https://woodworking.stackexchange.com",
+          "docs": 4419
+        },
+        {
+          "name": "Stack Exchange: Electrical Engineering",
+          "about": "Questions and answers on electronics and circuits, with each post's author",
+          "license": "CC BY-SA 2.5, 3.0 or 4.0 by post date (stackoverflow.com/help/licensing)",
+          "noncommercial": false,
+          "home": "https://electronics.stackexchange.com",
+          "docs": 215160
+        }
+      ],
+      "size": 3047088128,
+      "sha256": "c32091676ec5caaf75ea02d00429fe9e2dbad16ce6f6965a038fa19d9a28d343",
+      "parts": [
+        {
+          "url": "https://github.com/acmeyer/almanac/releases/download/pack-home-repair-2026-12/home-repair-2026-12.almanac.zst.001",
+          "size": 1537575315,
+          "sha256": "99252fd2332dc4f77b0a855f0fd5a5c0788ffb503cc28905dcb7f4df243fbbeb"
+        }
+      ]
+    },
+    {
+      "slug": "wikipedia-lite",
+      "name": "Wikipedia (Lite)",
+      "description": "The most-read English Wikipedia articles, text only",
+      "version": "2026-12",
+      "license": "CC BY-SA 4.0, Wikipedia contributors",
+      "noncommercial": false,
+      "built": "2026-12-14",
+      "docs": 74546,
+      "passages": 1650493,
+      "sources": [
+        {
+          "name": "Wikipedia",
+          "about": "The most-read English Wikipedia articles",
+          "license": "CC BY-SA 4.0, Wikipedia contributors",
+          "noncommercial": false,
+          "home": "https://en.wikipedia.org",
+          "docs": 74546
+        }
+      ],
+      "size": 1873244160,
+      "sha256": "c61d8d60114d6409746b9d889d1cd492086c0047405954f9c66a1882bcad3c06",
+      "parts": [
+        {
+          "url": "https://github.com/acmeyer/almanac/releases/download/pack-wikipedia-lite-2026-12/wikipedia-lite-2026-12.almanac.zst.001",
+          "size": 1194465921,
+          "sha256": "c5f4ecf4e2bfd58a9dc99567de5a933e8fc0425c9b1e3e4ed4525a651f18209b"
+        }
+      ]
+    },
+    {
+      "slug": "food",
+      "name": "Food and homesteading",
+      "description": "Cooking, recipes, preserving, gardening, homebrewing and animals",
+      "version": "2026-12",
+      "license": "CC BY-SA (Stack Exchange, Wikibooks), public domain (USDA, Public Domain Recipes)",
+      "noncommercial": false,
+      "built": "2026-12-14",
+      "docs": 67342,
+      "passages": 245080,
+      "sources": [
+        {
+          "name": "Stack Exchange: Seasoned Advice",
+          "about": "Questions and answers on cooking, with each post's author",
+          "license": "CC BY-SA 2.5, 3.0 or 4.0 by post date (stackoverflow.com/help/licensing)",
+          "noncommercial": false,
+          "home": "https://cooking.stackexchange.com",
+          "docs": 28187
+        },
+        {
+          "name": "Stack Exchange: Gardening & Landscaping",
+          "about": "Questions and answers on growing food and plants, with each post's author",
+          "license": "CC BY-SA 2.5, 3.0 or 4.0 by post date (stackoverflow.com/help/licensing)",
+          "noncommercial": false,
+          "home": "https://gardening.stackexchange.com",
+          "docs": 18756
+        },
+        {
+          "name": "Stack Exchange: Homebrewing",
+          "about": "Questions and answers on brewing beer, wine, cider and mead, with each post's author",
+          "license": "CC BY-SA 2.5, 3.0 or 4.0 by post date (stackoverflow.com/help/licensing)",
+          "noncommercial": false,
+          "home": "https://homebrew.stackexchange.com",
+          "docs": 6209
+        },
+        {
+          "name": "Stack Exchange: Pets",
+          "about": "Questions and answers on keeping animals, with each post's author",
+          "license": "CC BY-SA 2.5, 3.0 or 4.0 by post date (stackoverflow.com/help/licensing)",
+          "noncommercial": false,
+          "home": "https://pets.stackexchange.com",
+          "docs": 8582
+        },
+        {
+          "name": "Public Domain Recipes",
+          "about": "Recipes contributed to the public domain",
+          "license": "Public domain: the site says all its recipes are public domain, and releases the site under the Unlicense",
+          "noncommercial": false,
+          "home": "https://publicdomainrecipes.com",
+          "docs": 416
+        },
+        {
+          "name": "Wikibooks Cookbook",
+          "about": "Wikibooks' cookbook: recipes, ingredients, techniques and cuisines",
+          "license": "CC BY-SA 4.0, Wikibooks contributors",
+          "noncommercial": false,
+          "home": "https://en.wikibooks.org/wiki/Cookbook:Table_of_Contents",
+          "docs": 5184
+        },
+        {
+          "name": "USDA Complete Guide to Home Canning",
+          "about": "Safe canning of fruit, tomatoes, vegetables, meat and pickles, and avoiding botulism",
+          "license": "Public domain (USDA)",
+          "noncommercial": false,
+          "home": "https://nchfp.uga.edu/resources/category/usda-guide",
+          "docs": 8
+        }
+      ],
+      "size": 311435264,
+      "sha256": "3950c46ffb6fa83e24260efd374cd8d9ddea63cec5210fbb53edb41c8f6200e1",
+      "parts": [
+        {
+          "url": "https://github.com/acmeyer/almanac/releases/download/pack-food-2026-12/food-2026-12.almanac.zst.001",
+          "size": 174001808,
+          "sha256": "f0850658706a0d6c54c837145480bf65d685fc0548da2a6e797d1df79c14acd7"
+        }
+      ]
+    },
+    {
+      "slug": "law-money",
+      "name": "Law and money",
+      "description": "How law works in practice, consumers' rights, and personal finance: budgets, debt, taxes, saving and insurance",
+      "version": "2026-12",
+      "license": "CC BY-SA (Stack Exchange, Consumer Rights Wiki), public domain (U.S. government guides)",
+      "noncommercial": false,
+      "built": "2026-12-14",
+      "docs": 73852,
+      "passages": 344930,
+      "sources": [
+        {
+          "name": "Stack Exchange: Law",
+          "about": "Questions and answers on law, mostly about how it works in practice, with each post's author",
+          "license": "CC BY-SA 2.5, 3.0 or 4.0 by post date (stackoverflow.com/help/licensing)",
+          "noncommercial": false,
+          "home": "https://law.stackexchange.com",
+          "docs": 32111
+        },
+        {
+          "name": "Stack Exchange: Personal Finance & Money",
+          "about": "Questions and answers on budgets, saving, debt, taxes, investing and insurance, with each post's author",
+          "license": "CC BY-SA 2.5, 3.0 or 4.0 by post date (stackoverflow.com/help/licensing)",
+          "noncommercial": false,
+          "home": "https://money.stackexchange.com",
+          "docs": 40244
+        },
+        {
+          "name": "Consumer Rights Wiki",
+          "about": "Anti-consumer practices, companies and products, and consumers' rights",
+          "license": "CC BY-SA 4.0, Consumer Rights Wiki contributors",
+          "noncommercial": false,
+          "home": "https://consumerrights.wiki",
+          "docs": 1495
+        },
+        {
+          "name": "U.S. government money guides",
+          "about": "The CFPB's Your Money, Your Goals toolkit (budgets, debt, credit, banking, scams) and IRS Publication 17, Your Federal Income Tax",
+          "license": "Public domain (U.S. government work, 17 U.S.C. 105)",
+          "noncommercial": false,
+          "home": "https://www.consumerfinance.gov/consumer-tools/educator-tools/your-money-your-goals/",
+          "docs": 2
+        }
+      ],
+      "size": 451239936,
+      "sha256": "ac341f54a18a4b89f323bbed7773f6e0ed96fcc918c10841b969215458503a7b",
+      "parts": [
+        {
+          "url": "https://github.com/acmeyer/almanac/releases/download/pack-law-money-2026-12/law-money-2026-12.almanac.zst.001",
+          "size": 258980769,
+          "sha256": "d44e001aafb7482893663dd286b96d9cded852f8ba76cf0000467eac63400cf4"
+        }
+      ]
+    },
+    {
+      "slug": "travel",
+      "name": "Travel and languages",
+      "description": "Travel guides and phrasebooks for places around the world, and Q&A on travel, living abroad and learning languages",
+      "version": "2026-12",
+      "license": "CC BY-SA (Wikivoyage, Stack Exchange)",
+      "noncommercial": false,
+      "built": "2026-12-14",
+      "docs": 210916,
+      "passages": 1031647,
+      "sources": [
+        {
+          "name": "Wikivoyage",
+          "about": "Travel guides for countries, regions and cities, and phrasebooks",
+          "license": "CC BY-SA 4.0, Wikivoyage contributors",
+          "noncommercial": false,
+          "home": "https://en.wikivoyage.org",
+          "docs": 35134
+        },
+        {
+          "name": "Stack Exchange: Travel",
+          "about": "Questions and answers on travel: visas, transport, money, safety, with each post's author",
+          "license": "CC BY-SA 2.5, 3.0 or 4.0 by post date (stackoverflow.com/help/licensing)",
+          "noncommercial": false,
+          "home": "https://travel.stackexchange.com",
+          "docs": 51311
+        },
+        {
+          "name": "Stack Exchange: Expatriates",
+          "about": "Questions and answers on moving to and living in another country, with each post's author",
+          "license": "CC BY-SA 2.5, 3.0 or 4.0 by post date (stackoverflow.com/help/licensing)",
+          "noncommercial": false,
+          "home": "https://expatriates.stackexchange.com",
+          "docs": 8200
+        },
+        {
+          "name": "Stack Exchange: English Language Learners",
+          "about": "Questions and answers for people learning English, with each post's author",
+          "license": "CC BY-SA 2.5, 3.0 or 4.0 by post date (stackoverflow.com/help/licensing)",
+          "noncommercial": false,
+          "home": "https://ell.stackexchange.com",
+          "docs": 114805
+        },
+        {
+          "name": "Stack Exchange: Language Learning",
+          "about": "Questions and answers on learning languages, with each post's author",
+          "license": "CC BY-SA 2.5, 3.0 or 4.0 by post date (stackoverflow.com/help/licensing)",
+          "noncommercial": false,
+          "home": "https://languagelearning.stackexchange.com",
+          "docs": 1466
+        }
+      ],
+      "size": 1262583808,
+      "sha256": "070049763e33c679c827040f83a02bec6f79333dee57805c3f8330c8d5d84095",
+      "parts": [
+        {
+          "url": "https://github.com/acmeyer/almanac/releases/download/pack-travel-2026-12/travel-2026-12.almanac.zst.001",
+          "size": 703875916,
+          "sha256": "b1fff07f81cd96372c6e75b9e13ff3b20b199d35c8df834adeb99ea57655e79a"
+        }
+      ]
+    },
+    {
+      "slug": "textbooks",
+      "name": "Textbooks",
+      "description": "Open textbooks: Wikibooks' books on every subject, and OpenStax's college and high school textbooks",
+      "version": "2026-12",
+      "license": "CC BY-SA (Wikibooks); CC BY or CC BY-NC-SA (OpenStax, by book)",
+      "noncommercial": true,
+      "built": "2026-12-14",
+      "docs": 98487,
+      "passages": 972228,
+      "sources": [
+        {
+          "name": "Wikibooks",
+          "about": "Open-content textbooks, manuals and guides on every subject, written by volunteers",
+          "license": "CC BY-SA 4.0, Wikibooks contributors",
+          "noncommercial": false,
+          "home": "https://en.wikibooks.org",
+          "docs": 96200
+        },
+        {
+          "name": "OpenStax",
+          "about": "Peer-reviewed college and high school textbooks from OpenStax",
+          "license": "CC BY 4.0, OpenStax (Rice University)",
+          "noncommercial": false,
+          "home": "https://openstax.org/subjects",
+          "docs": 282
+        },
+        {
+          "name": "OpenStax (non-commercial)",
+          "about": "Peer-reviewed college and high school textbooks from OpenStax",
+          "license": "CC BY-NC-SA 4.0 (non-commercial), OpenStax (Rice University)",
+          "noncommercial": true,
+          "home": "https://openstax.org/subjects",
+          "docs": 2005
+        }
+      ],
+      "size": 1061109760,
+      "sha256": "5cb8e9087b80f223ece54bdc74405362866078db0cb4df02f483976dfac68c1a",
+      "parts": [
+        {
+          "url": "https://github.com/acmeyer/almanac/releases/download/pack-textbooks-2026-12/textbooks-2026-12.almanac.zst.001",
+          "size": 583045702,
+          "sha256": "232739e2fb86c44b94d58b366e22fa05f50069786e70831fedd081647a342408"
+        }
+      ]
+    },
+    {
+      "slug": "developer-docs",
+      "name": "Developer docs",
+      "description": "Reference documentation for about 240 programming languages, libraries and tools, and Q&A on Linux, servers and computers",
+      "version": "2026-12",
+      "license": "Each reference keeps its project's license (most are open licenses such as MIT, Apache, CC BY or CC BY-SA); Stack Exchange posts are CC BY-SA",
+      "noncommercial": false,
+      "built": "2026-12-14",
+      "docs": 1695935,
+      "passages": 6564283,
+      "sources": [
+        {
+          "name": "DevDocs: Angular",
+          "about": "Angular reference documentation",
+          "license": "Super-powered by Google ©2010–2025. Code licensed under an MIT-style License. Documentation licensed under CC BY 4.0.",
+          "noncommercial": false,
+          "home": "https://angular.dev/",
+          "docs": 1187
+        },
+        {
+          "name": "DevDocs: Angular.js",
+          "about": "Angular.js reference documentation",
+          "license": "© 2010–2020 Google, Inc. Licensed under the Creative Commons Attribution License 3.0.",
+          "noncommercial": false,
+          "home": "https://devdocs.io",
+          "docs": 307
+        },
+        {
+          "name": "DevDocs: Ansible",
+          "about": "Ansible reference documentation",
+          "license": "© 2012–2018 Michael DeHaan © 2018–2025 Red Hat, Inc. Licensed under the GNU General Public License version 3.",
+          "noncommercial": false,
+          "home": "https://www.ansible.com/",
+          "docs": 11008
+        },
+        {
+          "name": "DevDocs: Apache HTTP Server",
+          "about": "Apache HTTP Server reference documentation",
+          "license": "© 2018 The Apache Software Foundation Licensed under the Apache License, Version 2.0.",
+          "noncommercial": false,
+          "home": "https://httpd.apache.org/",
+          "docs": 217
+        },
+        {
+          "name": "DevDocs: Apache Pig",
+          "about": "Apache Pig reference documentation",
+          "license": "© 2007–2017 Apache Software Foundation Licensed under the Apache Software License version 2.0.",
+          "noncommercial": false,
+          "home": "https://pig.apache.org/",
+          "docs": 10
+        },
+        {
+          "name": "DevDocs: Astro",
+          "about": "Astro reference documentation",
+          "license": "© 2021 Fred K. Schott Licensed under the MIT License.",
+          "noncommercial": false,
+          "home": "https://docs.astro.build/",
+          "docs": 343
+        },
+        {
+          "name": "DevDocs: Async",
+          "about": "Async reference documentation",
+          "license": "© 2010–2018 Caolan McMahon Licensed under the MIT License.",
+          "noncommercial": false,
+          "home": "https://caolan.github.io/async/",
+          "docs": 1
+        },
+        {
+          "name": "DevDocs: Axios",
+          "about": "Axios reference documentation",
+          "license": "© 2020-present John Jakob \"Jake\" Sarjeant Licensed under the MIT License.",
+          "noncommercial": false,
+          "home": "https://axios.rest/",
+          "docs": 15
+        },
+        {
+          "name": "DevDocs: Babel",
+          "about": "Babel reference documentation",
+          "license": "© 2014-present Sebastian McKenzie Licensed under the MIT License.",
+          "noncommercial": false,
+          "home": "https://babeljs.io/",
+          "docs": 111
+        },
+        {
+          "name": "DevDocs: Backbone.js",
+          "about": "Backbone.js reference documentation",
+          "license": "© 2010–2024 Jeremy Ashkenas, DocumentCloud Licensed under the MIT License.",
+          "noncommercial": false,
+          "home": "https://backbonejs.org/",
+          "docs": 1
+        },
+        {
+          "name": "DevDocs: Bash",
+          "about": "Bash reference documentation",
+          "license": "Copyright © 2000, 2001, 2002, 2007, 2008 Free Software Foundation, Inc. Licensed under the GNU Free Documentation License.",
+          "noncommercial": false,
+          "home": "https://www.gnu.org/software/bash/",
+          "docs": 132
+        },
+        {
+          "name": "DevDocs: Bazel",
+          "about": "Bazel reference documentation",
+          "license": "Licensed under the Creative Commons Attribution 4.0 License, and code samples are licensed under the Apache 2.0 License.",
+          "noncommercial": false,
+          "home": "https://devdocs.io",
+          "docs": 13
+        },
+        {
+          "name": "DevDocs: Bluebird",
+          "about": "Bluebird reference documentation",
+          "license": "© 2013–2018 Petka Antonov Licensed under the MIT License.",
+          "noncommercial": false,
+          "home": "http://bluebirdjs.com/",
+          "docs": 107
+        },
+        {
+          "name": "DevDocs: Bootstrap",
+          "about": "Bootstrap reference documentation",
+          "license": "© 2011–2026 The Bootstrap Authors Code licensed under the MIT License. Documentation licensed under the Creative Commons Attribution License v3.0.",
+          "noncommercial": false,
+          "home": "https://getbootstrap.com/",
+          "docs": 101
+        },
+        {
+          "name": "DevDocs: Bottle",
+          "about": "Bottle reference documentation",
+          "license": "© 2009–2017 Marcel Hellkamp Licensed under the MIT License.",
+          "noncommercial": false,
+          "home": "https://bottlepy.org/",
+          "docs": 13
+        },
+        {
+          "name": "DevDocs: Bower",
+          "about": "Bower reference documentation",
+          "license": "© 2018 Bower contributors Licensed under the MIT License.",
+          "noncommercial": false,
+          "home": "https://bower.io/",
+          "docs": 4
+        },
+        {
+          "name": "DevDocs: Support Tables",
+          "about": "Support Tables reference documentation",
+          "license": "© 2020 Alexis Deveria Licensed under the Creative Commons Attribution 4.0 International License.",
+          "noncommercial": false,
+          "home": "https://devdocs.io",
+          "docs": 554
+        },
+        {
+          "name": "DevDocs: Bun",
+          "about": "Bun reference documentation",
+          "license": "© bun.com, oven-sh, Jarred Sumner Licensed under the MIT License.",
+          "noncommercial": false,
+          "home": "https://bun.com/",
+          "docs": 311
+        },
+        {
+          "name": "DevDocs: C",
+          "about": "C reference documentation",
+          "license": "© cppreference.com Licensed under the Creative Commons Attribution-ShareAlike Unported License v3.0.",
+          "noncommercial": false,
+          "home": "https://devdocs.io",
+          "docs": 633
+        },
+        {
+          "name": "DevDocs: CakePHP",
+          "about": "CakePHP reference documentation",
+          "license": "© 2005–present The Cake Software Foundation, Inc. Licensed under the MIT License. CakePHP is a registered trademark of Cake Software Foundation, Inc. We are not endorsed by or affiliated with CakePHP.",
+          "noncommercial": false,
+          "home": "https://cakephp.org/",
+          "docs": 747
+        },
+        {
+          "name": "DevDocs: Celery",
+          "about": "Celery reference documentation",
+          "license": "Copyright © 2017-2026 Asif Saif Uddin, core team & contributors. All rights reserved. Celery is licensed under The BSD License (3 Clause, also known as the new BSD license). The license is an OSI approved Open Source license and is GPL-compatible.",
+          "noncommercial": false,
+          "home": "https://docs.celeryq.dev",
+          "docs": 112
+        },
+        {
+          "name": "DevDocs: Chai",
+          "about": "Chai reference documentation",
+          "license": "© 2011–2026 Chai.js Assertion Library Licensed under the MIT License.",
+          "noncommercial": false,
+          "home": "https://www.chaijs.com/",
+          "docs": 8
+        },
+        {
+          "name": "DevDocs: Chef",
+          "about": "Chef reference documentation",
+          "license": "© Chef Software, Inc. Licensed under the Creative Commons Attribution 3.0 Unported License. The Chef™ Mark and Chef Logo are either registered trademarks/service marks or trademarks/service marks of Chef, in the United States and other countries and are used with Chef Inc's permission. We are not affiliated with, endorsed or sponsored by Chef Inc.",
+          "noncommercial": false,
+          "home": "https://www.chef.io/",
+          "docs": 1450
+        },
+        {
+          "name": "DevDocs: click",
+          "about": "click reference documentation",
+          "license": "© Copyright 2014 Pallets. Licensed under the BSD 3-Clause License. We are not supported nor endorsed by Pallets.",
+          "noncommercial": false,
+          "home": "https://click.palletsprojects.com/",
+          "docs": 22
+        },
+        {
+          "name": "DevDocs: Clojure",
+          "about": "Clojure reference documentation",
+          "license": "© Rich Hickey Licensed under the Eclipse Public License 1.0.",
+          "noncommercial": false,
+          "home": "https://clojure.org",
+          "docs": 24
+        },
+        {
+          "name": "DevDocs: CMake",
+          "about": "CMake reference documentation",
+          "license": "© 2000–2026 Kitware, Inc. and Contributors Licensed under the BSD 3-clause License.",
+          "noncommercial": false,
+          "home": "https://cmake.org/",
+          "docs": 2185
+        },
+        {
+          "name": "DevDocs: Codeception",
+          "about": "Codeception reference documentation",
+          "license": "© 2011 Michael Bodnarchuk and contributors Licensed under the MIT License.",
+          "noncommercial": false,
+          "home": "https://codeception.com/",
+          "docs": 58
+        },
+        {
+          "name": "DevDocs: CodeceptJS",
+          "about": "CodeceptJS reference documentation",
+          "license": "© 2015 DavertMik <davert@codegyre.com> (http://codegyre.com) Licensed under the MIT License.",
+          "noncommercial": false,
+          "home": "https://codecept.io/",
+          "docs": 41
+        },
+        {
+          "name": "DevDocs: CodeIgniter",
+          "about": "CodeIgniter reference documentation",
+          "license": "© 2014–2021 British Columbia Institute of Technology Licensed under the MIT License.",
+          "noncommercial": false,
+          "home": "https://codeigniter.com/",
+          "docs": 131
+        },
+        {
+          "name": "DevDocs: CoffeeScript",
+          "about": "CoffeeScript reference documentation",
+          "license": "© 2009–2022 Jeremy Ashkenas Licensed under the MIT License.",
+          "noncommercial": false,
+          "home": "https://coffeescript.org",
+          "docs": 1
+        },
+        {
+          "name": "DevDocs: ColdFusion",
+          "about": "ColdFusion reference documentation",
+          "license": "© 2012–present Foundeo, Inc. and the CFDocs contributors. Licensed under the MIT License. ColdFusion is a trademark of Adobe Systems Incorporated.",
+          "noncommercial": false,
+          "home": "https://cfdocs.org/",
+          "docs": 1010
+        },
+        {
+          "name": "DevDocs: Composer",
+          "about": "Composer reference documentation",
+          "license": "© Nils Adermann, Jordi Boggiano Licensed under the MIT License.",
+          "noncommercial": false,
+          "home": "https://getcomposer.org",
+          "docs": 23
+        },
+        {
+          "name": "DevDocs: Cordova",
+          "about": "Cordova reference documentation",
+          "license": "© 2012, 2013, 2015 The Apache Software Foundation Licensed under the Apache License 2.0.",
+          "noncommercial": false,
+          "home": "https://cordova.apache.org/",
+          "docs": 50
+        },
+        {
+          "name": "DevDocs: CouchDB",
+          "about": "CouchDB reference documentation",
+          "license": "Copyright © 2025 The Apache Software Foundation — Licensed under the Apache License 2.0",
+          "noncommercial": false,
+          "home": "https://couchdb.apache.org/",
+          "docs": 58
+        },
+        {
+          "name": "DevDocs: C++",
+          "about": "C++ reference documentation",
+          "license": "© cppreference.com Licensed under the Creative Commons Attribution-ShareAlike Unported License v3.0.",
+          "noncommercial": false,
+          "home": "https://devdocs.io",
+          "docs": 5625
+        },
+        {
+          "name": "DevDocs: Crystal",
+          "about": "Crystal reference documentation",
+          "license": "© 2012–2026 Manas Technology Solutions. Licensed under the Apache License, Version 2.0.",
+          "noncommercial": false,
+          "home": "https://crystal-lang.org/",
+          "docs": 876
+        },
+        {
+          "name": "DevDocs: CSS",
+          "about": "CSS reference documentation",
+          "license": "© 2005–2026 MDN contributors. Licensed under the Creative Commons Attribution-ShareAlike License v2.5 or later.",
+          "noncommercial": false,
+          "home": "https://developer.mozilla.org/en-US/docs/Web/CSS",
+          "docs": 1029
+        },
+        {
+          "name": "DevDocs: Cycle.js",
+          "about": "Cycle.js reference documentation",
+          "license": "© 2014–present Cycle.js contributors. Licensed under the MIT License.",
+          "noncommercial": false,
+          "home": "https://cycle.js.org/",
+          "docs": 19
+        },
+        {
+          "name": "DevDocs: Cypress",
+          "about": "Cypress reference documentation",
+          "license": "© 2017–2026 Cypress.io Licensed under the MIT License.",
+          "noncommercial": false,
+          "home": "https://www.cypress.io/",
+          "docs": 124
+        },
+        {
+          "name": "DevDocs: D3.js",
+          "about": "D3.js reference documentation",
+          "license": "© 2010–2026 Michael Bostock Licensed under the BSD License.",
+          "noncommercial": false,
+          "home": "https://d3js.org/",
+          "docs": 43
+        },
+        {
+          "name": "DevDocs: D",
+          "about": "D reference documentation",
+          "license": "© 1999–2021 The D Language Foundation Licensed under the Boost License 1.0.",
+          "noncommercial": false,
+          "home": "https://dlang.org/",
+          "docs": 260
+        },
+        {
+          "name": "DevDocs: Dart",
+          "about": "Dart reference documentation",
+          "license": "© 2012 the Dart project authors Licensed under the BSD 3-Clause \"New\" or \"Revised\" License.",
+          "noncommercial": false,
+          "home": "https://dart.dev/",
+          "docs": 12698
+        },
+        {
+          "name": "DevDocs: date-fns",
+          "about": "date-fns reference documentation",
+          "license": "© 2021 Sasha Koss and Lesha Koss Licensed under the MIT License.",
+          "noncommercial": false,
+          "home": "https://date-fns.org/",
+          "docs": 253
+        },
+        {
+          "name": "DevDocs: Deno",
+          "about": "Deno reference documentation",
+          "license": "© 2018–2025 the Deno authors Licensed under the MIT License.",
+          "noncommercial": false,
+          "home": "https://deno.com/",
+          "docs": 279
+        },
+        {
+          "name": "DevDocs: Django REST Framework",
+          "about": "Django REST Framework reference documentation",
+          "license": "Copyright © 2011–present Encode OSS Ltd. Licensed under the BSD License.",
+          "noncommercial": false,
+          "home": "https://www.django-rest-framework.org/",
+          "docs": 36
+        },
+        {
+          "name": "DevDocs: Django",
+          "about": "Django reference documentation",
+          "license": "© Django Software Foundation and individual contributors Licensed under the BSD License.",
+          "noncommercial": false,
+          "home": "https://www.djangoproject.com/",
+          "docs": 236
+        },
+        {
+          "name": "DevDocs: Docker",
+          "about": "Docker reference documentation",
+          "license": "© 2019 Docker, Inc. Licensed under the Apache License, Version 2.0. Docker and the Docker logo are trademarks or registered trademarks of Docker, Inc. in the United States and/or other countries. Docker, Inc. and other parties may also have trademark rights in other terms used herein.",
+          "noncommercial": false,
+          "home": "https://docker.com/",
+          "docs": 287
+        },
+        {
+          "name": "DevDocs: Dojo",
+          "about": "Dojo reference documentation",
+          "license": "© 2005–2017 JS Foundation Licensed under the AFL 2.1 and BSD 3-Clause licenses.",
+          "noncommercial": false,
+          "home": "http://dojotoolkit.org",
+          "docs": 290
+        },
+        {
+          "name": "DevDocs: Web APIs",
+          "about": "Web APIs reference documentation",
+          "license": "© 2005–2026 MDN contributors. Licensed under the Creative Commons Attribution-ShareAlike License v2.5 or later.",
+          "noncommercial": false,
+          "home": "https://developer.mozilla.org/en-US/docs/Web/API",
+          "docs": 8108
+        },
+        {
+          "name": "DevDocs: Drupal",
+          "about": "Drupal reference documentation",
+          "license": "© 2001–2016 by the original authors Licensed under the GNU General Public License, version 2 and later. Drupal is a registered trademark of Dries Buytaert.",
+          "noncommercial": false,
+          "home": "https://www.drupal.org/",
+          "docs": 11739
+        },
+        {
+          "name": "DevDocs: DuckDB",
+          "about": "DuckDB reference documentation",
+          "license": "© Copyright 2018–2024 Stichting DuckDB Foundation Licensed under the MIT License.",
+          "noncommercial": false,
+          "home": "https://duckdb.org/",
+          "docs": 335
+        },
+        {
+          "name": "DevDocs: Eigen3",
+          "about": "Eigen3 reference documentation",
+          "license": "© Eigen. Licensed under the MPL2 License.",
+          "noncommercial": false,
+          "home": "https://eigen.tuxfamily.org",
+          "docs": 352
+        },
+        {
+          "name": "DevDocs: Electron",
+          "about": "Electron reference documentation",
+          "license": "© GitHub Inc. Licensed under the MIT license.",
+          "noncommercial": false,
+          "home": "https://www.electronjs.org/",
+          "docs": 213
+        },
+        {
+          "name": "DevDocs: Elisp",
+          "about": "Elisp reference documentation",
+          "license": "Copyright © 1990-1996, 1998-2026 Free Software Foundation, Inc. Licensed under the GNU GPL license.",
+          "noncommercial": false,
+          "home": "https://www.gnu.org/software/emacs/manual/elisp",
+          "docs": 1002
+        },
+        {
+          "name": "DevDocs: Elixir",
+          "about": "Elixir reference documentation",
+          "license": "© 2012-2026 The Elixir Team Licensed under the Apache License, Version 2.0.",
+          "noncommercial": false,
+          "home": "https://elixir-lang.org/",
+          "docs": 222
+        },
+        {
+          "name": "DevDocs: Ember.js",
+          "about": "Ember.js reference documentation",
+          "license": "© 2022 Yehuda Katz, Tom Dale and Ember.js contributors Licensed under the MIT License.",
+          "noncommercial": false,
+          "home": "https://emberjs.com/",
+          "docs": 543
+        },
+        {
+          "name": "DevDocs: Enzyme",
+          "about": "Enzyme reference documentation",
+          "license": "© 2015 Airbnb, Inc. Licensed under the MIT License.",
+          "noncommercial": false,
+          "home": "https://devdocs.io",
+          "docs": 145
+        },
+        {
+          "name": "DevDocs: Erlang",
+          "about": "Erlang reference documentation",
+          "license": "© 2010–2026 Ericsson AB Licensed under the Apache License, Version 2.0.",
+          "noncommercial": false,
+          "home": "https://www.erlang.org/",
+          "docs": 596
+        },
+        {
+          "name": "DevDocs: es-toolkit",
+          "about": "es-toolkit reference documentation",
+          "license": "© 2024-2026, Viva Republica Licensed under the MIT License.",
+          "noncommercial": false,
+          "home": "https://es-toolkit.dev",
+          "docs": 651
+        },
+        {
+          "name": "DevDocs: esbuild",
+          "about": "esbuild reference documentation",
+          "license": "© 2020 Evan Wallace Licensed under the MIT License.",
+          "noncommercial": false,
+          "home": "https://esbuild.github.io/",
+          "docs": 6
+        },
+        {
+          "name": "DevDocs: ESLint",
+          "about": "ESLint reference documentation",
+          "license": "© OpenJS Foundation and other contributors Licensed under the MIT License.",
+          "noncommercial": false,
+          "home": "https://eslint.org/",
+          "docs": 274
+        },
+        {
+          "name": "DevDocs: Express",
+          "about": "Express reference documentation",
+          "license": "© 2017–2026 StrongLoop, IBM, and other expressjs.com contributors. Licensed under the Creative Commons Attribution-ShareAlike License v3.0.",
+          "noncommercial": false,
+          "home": "https://expressjs.com/",
+          "docs": 24
+        },
+        {
+          "name": "DevDocs: Falcon",
+          "about": "Falcon reference documentation",
+          "license": "© 2019 by Falcon contributors Licensed under the Apache License, Version 2.0.",
+          "noncommercial": false,
+          "home": "https://falconframework.org/",
+          "docs": 20
+        },
+        {
+          "name": "DevDocs: FastAPI",
+          "about": "FastAPI reference documentation",
+          "license": "© 2018 Sebastián Ramírez Licensed under the MIT License.",
+          "noncommercial": false,
+          "home": "https://fastapi.tiangolo.com/",
+          "docs": 99
+        },
+        {
+          "name": "DevDocs: Fish",
+          "about": "Fish reference documentation",
+          "license": "© 2005-2009 Axel Liljencrantz, 2009-2026 fish-shell contributors Licensed under the GNU General Public License, version 2.",
+          "noncommercial": false,
+          "home": "https://fishshell.com/",
+          "docs": 133
+        },
+        {
+          "name": "DevDocs: Flask",
+          "about": "Flask reference documentation",
+          "license": "© 2010 Pallets Licensed under the BSD 3-clause License.",
+          "noncommercial": false,
+          "home": "https://palletsprojects.com/p/flask/",
+          "docs": 59
+        },
+        {
+          "name": "DevDocs: Flow",
+          "about": "Flow reference documentation",
+          "license": "© 2013–present Facebook Inc. Licensed under the MIT License.",
+          "noncommercial": false,
+          "home": "https://flow.org/",
+          "docs": 88
+        },
+        {
+          "name": "DevDocs: Fluture",
+          "about": "Fluture reference documentation",
+          "license": "© 2020 Aldwin Vlasblom Licensed under the MIT License.",
+          "noncommercial": false,
+          "home": "https://github.com/fluture-js/Fluture",
+          "docs": 1
+        },
+        {
+          "name": "DevDocs: GCC",
+          "about": "GCC reference documentation",
+          "license": "© Free Software Foundation Licensed under the GNU Free Documentation License, Version 1.3.",
+          "noncommercial": false,
+          "home": "https://gcc.gnu.org/",
+          "docs": 401
+        },
+        {
+          "name": "DevDocs: Git",
+          "about": "Git reference documentation",
+          "license": "© 2005–2026 Linus Torvalds and others Licensed under the GNU General Public License version 2.",
+          "noncommercial": false,
+          "home": "https://git-scm.com/",
+          "docs": 208
+        },
+        {
+          "name": "DevDocs: GnuCOBOL",
+          "about": "GnuCOBOL reference documentation",
+          "license": "Copyright © 2000, 2001, 2002, 2007, 2008 Free Software Foundation, Inc. Licensed under the GNU Free Documentation License.",
+          "noncommercial": false,
+          "home": "https://gnucobol.sourceforge.io/",
+          "docs": 1
+        },
+        {
+          "name": "DevDocs: GNU Fortran",
+          "about": "GNU Fortran reference documentation",
+          "license": "© Free Software Foundation Licensed under the GNU Free Documentation License, Version 1.3.",
+          "noncommercial": false,
+          "home": "https://gcc.gnu.org/fortran/",
+          "docs": 449
+        },
+        {
+          "name": "DevDocs: GNU Make",
+          "about": "GNU Make reference documentation",
+          "license": "Copyright © 1988, 1989, 1990, 1991, 1992, 1993, 1994, 1995, 1996, 1997, 1998, 1999, 2000, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022 Free Software Foundation, Inc. Licensed under the GNU Free Documentation License.",
+          "noncommercial": false,
+          "home": "https://www.gnu.org/software/make/manual/html_node/",
+          "docs": 170
+        },
+        {
+          "name": "DevDocs: Go",
+          "about": "Go reference documentation",
+          "license": "© Google, Inc. Licensed under the Creative Commons Attribution License 3.0.",
+          "noncommercial": false,
+          "home": "https://golang.org/",
+          "docs": 199
+        },
+        {
+          "name": "DevDocs: Godot",
+          "about": "Godot reference documentation",
+          "license": "© 2014–present Juan Linietsky, Ariel Manzur and the Godot community Licensed under the Creative Commons Attribution Unported License v3.0.",
+          "noncommercial": false,
+          "home": "https://godotengine.org/",
+          "docs": 533
+        },
+        {
+          "name": "DevDocs: Graphite",
+          "about": "Graphite reference documentation",
+          "license": "© 2008–2012 Chris Davis © 2011–2016 The Graphite Project Licensed under the Apache License, Version 2.0.",
+          "noncommercial": false,
+          "home": "https://devdocs.io",
+          "docs": 28
+        },
+        {
+          "name": "DevDocs: Graphviz",
+          "about": "Graphviz reference documentation",
+          "license": "© 2026 The Graphviz Authors Licensed under the Eclipse Public License 1.0.",
+          "noncommercial": false,
+          "home": "https://www.graphviz.org/",
+          "docs": 301
+        },
+        {
+          "name": "DevDocs: Groovy",
+          "about": "Groovy reference documentation",
+          "license": "© 2003-2026 The Apache Software Foundation Licensed under the Apache license.",
+          "noncommercial": false,
+          "home": "https://groovy-lang.org/",
+          "docs": 1811
+        },
+        {
+          "name": "DevDocs: Grunt",
+          "about": "Grunt reference documentation",
+          "license": "© GruntJS Team Licensed under the MIT License.",
+          "noncommercial": false,
+          "home": "https://gruntjs.com/",
+          "docs": 22
+        },
+        {
+          "name": "DevDocs: GTK",
+          "about": "GTK reference documentation",
+          "license": "© 2005–2026 The GNOME Project Licensed under the GNU Lesser General Public License version 2.1 or later.",
+          "noncommercial": false,
+          "home": "https://www.gtk.org/",
+          "docs": 307
+        },
+        {
+          "name": "DevDocs: Hammerspoon",
+          "about": "Hammerspoon reference documentation",
+          "license": "© 2014–2017 Hammerspoon contributors Licensed under the MIT License.",
+          "noncommercial": false,
+          "home": "https://www.hammerspoon.org",
+          "docs": 141
+        },
+        {
+          "name": "DevDocs: Handlebars.js",
+          "about": "Handlebars.js reference documentation",
+          "license": "© 2011–2026 by Yehuda Katz Licensed under the MIT License.",
+          "noncommercial": false,
+          "home": "https://handlebarsjs.com/",
+          "docs": 9
+        },
+        {
+          "name": "DevDocs: Hapi",
+          "about": "Hapi reference documentation",
+          "license": "Copyright © 2011-2026, Project contributors Copyright © 2011-2020, Sideway Inc Copyright © 2011-2014, Walmart Copyright © 2011, Yahoo Inc. Licensed under the BSD 3-clause License.",
+          "noncommercial": false,
+          "home": "https://hapi.dev/",
+          "docs": 1
+        },
+        {
+          "name": "DevDocs: HAProxy",
+          "about": "HAProxy reference documentation",
+          "license": "© 2025 Willy Tarreau, HAProxy contributors Licensed under the GNU General Public License version 2.",
+          "noncommercial": false,
+          "home": "https://www.haproxy.org/",
+          "docs": 3
+        },
+        {
+          "name": "DevDocs: Haskell",
+          "about": "Haskell reference documentation",
+          "license": "© The University of Glasgow and others. Licensed under a BSD-style license.",
+          "noncommercial": false,
+          "home": "https://www.haskell.org/",
+          "docs": 629
+        },
+        {
+          "name": "DevDocs: Haxe",
+          "about": "Haxe reference documentation",
+          "license": "© 2005–2020 Haxe Foundation Licensed under a MIT license.",
+          "noncommercial": false,
+          "home": "https://haxe.org",
+          "docs": 410
+        },
+        {
+          "name": "DevDocs: Homebrew",
+          "about": "Homebrew reference documentation",
+          "license": "© 2009–present Homebrew contributors Licensed under the BSD 2-Clause License.",
+          "noncommercial": false,
+          "home": "https://brew.sh",
+          "docs": 1438
+        },
+        {
+          "name": "DevDocs: HTML",
+          "about": "HTML reference documentation",
+          "license": "© 2005–2026 MDN contributors. Licensed under the Creative Commons Attribution-ShareAlike License v2.5 or later.",
+          "noncommercial": false,
+          "home": "https://developer.mozilla.org/en-US/docs/Web/HTML",
+          "docs": 252
+        },
+        {
+          "name": "DevDocs: htmx",
+          "about": "htmx reference documentation",
+          "license": "Licensed under the Zero-Clause BSD License.",
+          "noncommercial": false,
+          "home": "https://htmx.org/",
+          "docs": 157
+        },
+        {
+          "name": "DevDocs: HTTP",
+          "about": "HTTP reference documentation",
+          "license": "© 2005–2025 MDN contributors. Licensed under the Creative Commons Attribution-ShareAlike License v2.5 or later.",
+          "noncommercial": false,
+          "home": "https://developer.mozilla.org/en-US/docs/Web/HTTP",
+          "docs": 377
+        },
+        {
+          "name": "DevDocs: i3",
+          "about": "i3 reference documentation",
+          "license": "© 2009, Michael Stapelberg and contributors. Licensed under the BSD 3-Clause License.",
+          "noncommercial": false,
+          "home": "https://i3wm.org/",
+          "docs": 1
+        },
+        {
+          "name": "DevDocs: Immutable.js",
+          "about": "Immutable.js reference documentation",
+          "license": "© 2014–present, Lee Byron and other contributors Licensed under the 3-clause BSD License.",
+          "noncommercial": false,
+          "home": "https://immutable-js.com/",
+          "docs": 52
+        },
+        {
+          "name": "DevDocs: InfluxData",
+          "about": "InfluxData reference documentation",
+          "license": "© 2015 InfluxData, Inc. Licensed under the MIT license.",
+          "noncommercial": false,
+          "home": "https://www.influxdata.com/",
+          "docs": 157
+        },
+        {
+          "name": "DevDocs: Jasmine",
+          "about": "Jasmine reference documentation",
+          "license": "© 2008–2019 Pivotal Labs Licensed under the MIT License.",
+          "noncommercial": false,
+          "home": "https://jasmine.github.io/",
+          "docs": 18
+        },
+        {
+          "name": "DevDocs: JavaScript",
+          "about": "JavaScript reference documentation",
+          "license": "© 2005–2026 MDN contributors. Licensed under the Creative Commons Attribution-ShareAlike License v2.5 or later.",
+          "noncommercial": false,
+          "home": "https://developer.mozilla.org/en-US/docs/Web/JavaScript",
+          "docs": 1301
+        },
+        {
+          "name": "DevDocs: Jekyll",
+          "about": "Jekyll reference documentation",
+          "license": "© 2025 Jekyll Core Team and contributors Licensed under the MIT license.",
+          "noncommercial": false,
+          "home": "https://jekyllrb.com/",
+          "docs": 71
+        },
+        {
+          "name": "DevDocs: Jest",
+          "about": "Jest reference documentation",
+          "license": "© 2022 Facebook, Inc. Licensed under the MIT License.",
+          "noncommercial": false,
+          "home": "https://jestjs.io/",
+          "docs": 35
+        },
+        {
+          "name": "DevDocs: Jinja",
+          "about": "Jinja reference documentation",
+          "license": "© 2007–2021 Pallets Licensed under the BSD 3-clause License.",
+          "noncommercial": false,
+          "home": "https://palletsprojects.com/p/jinja/",
+          "docs": 10
+        },
+        {
+          "name": "DevDocs: Joi",
+          "about": "Joi reference documentation",
+          "license": "Copyright © 2012-2026, Project contributors Copyright © 2012-2022, Sideway Inc Copyright © 2012-2014, Walmart Licensed under the BSD 3-clause License.",
+          "noncommercial": false,
+          "home": "https://joi.dev/",
+          "docs": 1
+        },
+        {
+          "name": "DevDocs: jq",
+          "about": "jq reference documentation",
+          "license": "© 2012 Stephen Dolan Licensed under the Creative Commons Attribution 3.0 license",
+          "noncommercial": false,
+          "home": "https://jqlang.org/",
+          "docs": 1
+        },
+        {
+          "name": "DevDocs: jQuery",
+          "about": "jQuery reference documentation",
+          "license": "© The jQuery Foundation and other contributors Licensed under the MIT License.",
+          "noncommercial": false,
+          "home": "https://jquery.com/",
+          "docs": 419
+        },
+        {
+          "name": "DevDocs: jQuery Mobile",
+          "about": "jQuery Mobile reference documentation",
+          "license": "© The jQuery Foundation and other contributors Licensed under the MIT License.",
+          "noncommercial": false,
+          "home": "https://devdocs.io",
+          "docs": 99
+        },
+        {
+          "name": "DevDocs: jQuery UI",
+          "about": "jQuery UI reference documentation",
+          "license": "© The jQuery Foundation and other contributors Licensed under the MIT License.",
+          "noncommercial": false,
+          "home": "https://devdocs.io",
+          "docs": 82
+        },
+        {
+          "name": "DevDocs: JSDoc",
+          "about": "JSDoc reference documentation",
+          "license": "© 2011–2017 the contributors to the JSDoc 3 documentation project Licensed under the Creative Commons Attribution-ShareAlike Unported License v3.0.",
+          "noncommercial": false,
+          "home": "https://jsdoc.app/",
+          "docs": 85
+        },
+        {
+          "name": "DevDocs: Julia",
+          "about": "Julia reference documentation",
+          "license": "© 2009–2026 Jeff Bezanson, Stefan Karpinski, Viral B. Shah, and other contributors Licensed under the MIT License.",
+          "noncommercial": false,
+          "home": "https://julialang.org/",
+          "docs": 101
+        },
+        {
+          "name": "DevDocs: Knockout.js",
+          "about": "Knockout.js reference documentation",
+          "license": "© Steven Sanderson, the Knockout.js team, and other contributors Licensed under the MIT License.",
+          "noncommercial": false,
+          "home": "https://knockoutjs.com/",
+          "docs": 53
+        },
+        {
+          "name": "DevDocs: Koa",
+          "about": "Koa reference documentation",
+          "license": "© 2020 Koa contributors Licensed under the MIT License.",
+          "noncommercial": false,
+          "home": "https://koajs.com/",
+          "docs": 10
+        },
+        {
+          "name": "DevDocs: Kotlin",
+          "about": "Kotlin reference documentation",
+          "license": "© 2010–2026 JetBrains s.r.o. and Kotlin Programming Language contributors Licensed under the Apache License, Version 2.0.",
+          "noncommercial": false,
+          "home": "https://kotlinlang.org/",
+          "docs": 4338
+        },
+        {
+          "name": "DevDocs: Kubectl",
+          "about": "Kubectl reference documentation",
+          "license": "© 2026 The Kubernetes Authors | Documentation Distributed under CC BY 4.0 Copyright © 2026 The Linux Foundation ®. All rights reserved.",
+          "noncommercial": false,
+          "home": "https://kubernetes.io/docs/reference/kubectl/",
+          "docs": 1
+        },
+        {
+          "name": "DevDocs: Kubernetes",
+          "about": "Kubernetes reference documentation",
+          "license": "© 2026 The Kubernetes Authors | Documentation Distributed under CC BY 4.0 Copyright © 2026 The Linux Foundation ®. All rights reserved.",
+          "noncommercial": false,
+          "home": "https://kubernetes.io/",
+          "docs": 130
+        },
+        {
+          "name": "DevDocs: Laravel",
+          "about": "Laravel reference documentation",
+          "license": "© Taylor Otwell Licensed under the MIT License. Laravel is a trademark of Taylor Otwell.",
+          "noncommercial": false,
+          "home": "https://laravel.com/",
+          "docs": 1573
+        },
+        {
+          "name": "DevDocs: LaTeX",
+          "about": "LaTeX reference documentation",
+          "license": "© 2007–2018 Karl Berry Public Domain Software",
+          "noncommercial": false,
+          "home": "https://ctan.org/pkg/latex2e-help-texinfo/",
+          "docs": 318
+        },
+        {
+          "name": "DevDocs: Leaflet",
+          "about": "Leaflet reference documentation",
+          "license": "© 2010–2026 Volodymyr Agafonkin, © 2010–2011 CloudMade. Licensed under the BSD 2-Clause License.",
+          "noncommercial": false,
+          "home": "https://leafletjs.com/",
+          "docs": 1
+        },
+        {
+          "name": "DevDocs: Less",
+          "about": "Less reference documentation",
+          "license": "© 2009–2020 The Core Less Team Licensed under the Creative Commons Attribution License 3.0.",
+          "noncommercial": false,
+          "home": "http://lesscss.org/",
+          "docs": 2
+        },
+        {
+          "name": "DevDocs: Liquid",
+          "about": "Liquid reference documentation",
+          "license": "© 2005, 2006 Tobias Luetke Licensed under the MIT License.",
+          "noncommercial": false,
+          "home": "https://shopify.github.io/liquid/",
+          "docs": 60
+        },
+        {
+          "name": "DevDocs: Lit",
+          "about": "Lit reference documentation",
+          "license": "© Google LLC Licensed under the Creative Commons Attribution 3.0 Unported License.",
+          "noncommercial": false,
+          "home": "https://lit.dev/",
+          "docs": 57
+        },
+        {
+          "name": "DevDocs: lodash",
+          "about": "lodash reference documentation",
+          "license": "© JS Foundation and other contributors Licensed under the MIT License.",
+          "noncommercial": false,
+          "home": "https://lodash.com/",
+          "docs": 1
+        },
+        {
+          "name": "DevDocs: LÖVE",
+          "about": "LÖVE reference documentation",
+          "license": "© 2006–2020 LÖVE Development Team Licensed under the GNU Free Documentation License, Version 1.3.",
+          "noncommercial": false,
+          "home": "https://love2d.org/",
+          "docs": 1382
+        },
+        {
+          "name": "DevDocs: Lua",
+          "about": "Lua reference documentation",
+          "license": "© 1994–2025 Lua.org, PUC-Rio. Licensed under the MIT License.",
+          "noncommercial": false,
+          "home": "https://www.lua.org/",
+          "docs": 1
+        },
+        {
+          "name": "DevDocs: Linux man pages",
+          "about": "Linux man pages reference documentation",
+          "license": "Each page keeps its project's license, as its COPYRIGHT or COLOPHON section says (GPL, LGPL, BSD, MIT and others); collected by man7.org.",
+          "noncommercial": false,
+          "home": "https://man7.org/linux/man-pages/",
+          "docs": 11181
+        },
+        {
+          "name": "DevDocs: MariaDB",
+          "about": "MariaDB reference documentation",
+          "license": "© 2026 MariaDB Licensed under the Creative Commons Attribution 3.0 Unported License and the GNU Free Documentation License.",
+          "noncommercial": false,
+          "home": "https://mariadb.com/",
+          "docs": 2497
+        },
+        {
+          "name": "DevDocs: Marionette.js",
+          "about": "Marionette.js reference documentation",
+          "license": "© 2017 Muted Solutions, LLC Licensed under the MIT License.",
+          "noncommercial": false,
+          "home": "https://marionettejs.com/",
+          "docs": 25
+        },
+        {
+          "name": "DevDocs: Markdown",
+          "about": "Markdown reference documentation",
+          "license": "© 2004 John Gruber Licensed under the BSD License.",
+          "noncommercial": false,
+          "home": "https://devdocs.io",
+          "docs": 1
+        },
+        {
+          "name": "DevDocs: Matplotlib",
+          "about": "Matplotlib reference documentation",
+          "license": "© 2012–2026 Matplotlib Development Team. All rights reserved. Licensed under the Matplotlib License Agreement.",
+          "noncommercial": false,
+          "home": "https://matplotlib.org/",
+          "docs": 1062
+        },
+        {
+          "name": "DevDocs: Meteor",
+          "about": "Meteor reference documentation",
+          "license": "© 2011–2026 Meteor Software Ltd. Licensed under the MIT License.",
+          "noncommercial": false,
+          "home": "https://www.meteor.com/",
+          "docs": 72
+        },
+        {
+          "name": "DevDocs: Ruby / Minitest",
+          "about": "Ruby / Minitest reference documentation",
+          "license": "© Ryan Davis, seattle.rb Licensed under the MIT License.",
+          "noncommercial": false,
+          "home": "https://minite.st",
+          "docs": 35
+        },
+        {
+          "name": "DevDocs: Mocha",
+          "about": "Mocha reference documentation",
+          "license": "© 2011–2026 OpenJS Foundation and contributors Licensed under the Creative Commons Attribution 4.0 International License.",
+          "noncommercial": false,
+          "home": "https://mochajs.org/",
+          "docs": 1
+        },
+        {
+          "name": "DevDocs: Modernizr",
+          "about": "Modernizr reference documentation",
+          "license": "© 2009–2020 The Modernizr team Licensed under the MIT License.",
+          "noncommercial": false,
+          "home": "https://modernizr.com/",
+          "docs": 1
+        },
+        {
+          "name": "DevDocs: Moment.js Timezone",
+          "about": "Moment.js Timezone reference documentation",
+          "license": "© JS Foundation and other contributors Licensed under the MIT License.",
+          "noncommercial": false,
+          "home": "https://momentjs.com/timezone/",
+          "docs": 1
+        },
+        {
+          "name": "DevDocs: Moment.js",
+          "about": "Moment.js reference documentation",
+          "license": "© JS Foundation and other contributors Licensed under the MIT License.",
+          "noncommercial": false,
+          "home": "http://momentjs.com/",
+          "docs": 2
+        },
+        {
+          "name": "DevDocs: Mongoose",
+          "about": "Mongoose reference documentation",
+          "license": "© 2010 LearnBoost Licensed under the MIT License.",
+          "noncommercial": false,
+          "home": "https://mongoosejs.com/",
+          "docs": 68
+        },
+        {
+          "name": "DevDocs: Next.js",
+          "about": "Next.js reference documentation",
+          "license": "© 2024 Vercel, Inc. Licensed under the MIT License.",
+          "noncommercial": false,
+          "home": "https://www.nextjs.org/",
+          "docs": 340
+        },
+        {
+          "name": "DevDocs: nginx / Lua Module",
+          "about": "nginx / Lua Module reference documentation",
+          "license": "© 2009–2017 Xiaozhe Wang (chaoslawful) © 2009–2019 Yichun \"agentzh\" Zhang (章亦春), OpenResty Inc. Licensed under the BSD License.",
+          "noncommercial": false,
+          "home": "https://devdocs.io",
+          "docs": 1
+        },
+        {
+          "name": "DevDocs: nginx",
+          "about": "nginx reference documentation",
+          "license": "© 2002-2021 Igor Sysoev © 2011-2026 Nginx, Inc. Licensed under the BSD License.",
+          "noncommercial": false,
+          "home": "https://nginx.org/",
+          "docs": 136
+        },
+        {
+          "name": "DevDocs: Nim",
+          "about": "Nim reference documentation",
+          "license": "© 2006–2024 Andreas Rumpf Licensed under the MIT License.",
+          "noncommercial": false,
+          "home": "https://nim-lang.org/",
+          "docs": 357
+        },
+        {
+          "name": "DevDocs: Nix",
+          "about": "Nix reference documentation",
+          "license": "© 2022–2026 NixOS Contributors Licensed under the LGPL License.",
+          "noncommercial": false,
+          "home": "https://nixos.org/",
+          "docs": 2
+        },
+        {
+          "name": "DevDocs: Node.js",
+          "about": "Node.js reference documentation",
+          "license": "© Joyent, Inc. and other Node contributors Licensed under the MIT License. Node.js is a trademark of Joyent, Inc. and is used with its permission. We are not endorsed by or affiliated with Joyent.",
+          "noncommercial": false,
+          "home": "https://nodejs.org/",
+          "docs": 65
+        },
+        {
+          "name": "DevDocs: Nokogiri",
+          "about": "Nokogiri reference documentation",
+          "license": "© 2008–2026 by Mike Dalessio, Aaron Patterson, Yoko Harada, Akinori MUSHA, John Shahid, Karol Bucek, Sam Ruby, Craig Barnes, Stephen Checkoway, Lars Kanis, Sergio Arbeo, Timothy Elliott, Nobuyoshi Nakada, Charles Nutter, Patrick Mahoney Licensed under the MIT License.",
+          "noncommercial": false,
+          "home": "https://devdocs.io",
+          "docs": 78
+        },
+        {
+          "name": "DevDocs: npm",
+          "about": "npm reference documentation",
+          "license": "© npm, Inc. and Contributors. Documentation licensed under CC BY 4.0 (npm/documentation); the npm CLI under the Artistic License 2.0.",
+          "noncommercial": false,
+          "home": "https://www.npmjs.com/",
+          "docs": 190
+        },
+        {
+          "name": "DevDocs: NumPy",
+          "about": "NumPy reference documentation",
+          "license": "© 2005–2026 NumPy Developers Licensed under the 3-clause BSD License.",
+          "noncommercial": false,
+          "home": "https://www.numpy.org/",
+          "docs": 2227
+        },
+        {
+          "name": "DevDocs: Nushell",
+          "about": "Nushell reference documentation",
+          "license": "Copyright © 2019–2026 The Nushell Project Developers Licensed under the MIT License.",
+          "noncommercial": false,
+          "home": "https://www.nushell.sh/",
+          "docs": 691
+        },
+        {
+          "name": "DevDocs: OCaml",
+          "about": "OCaml reference documentation",
+          "license": "© 1995-2026 INRIA. The OCaml manual is licensed under CC BY-SA 4.0.",
+          "noncommercial": false,
+          "home": "https://ocaml.org/",
+          "docs": 600
+        },
+        {
+          "name": "DevDocs: Octave",
+          "about": "Octave reference documentation",
+          "license": "© 1996–2026 The Octave Project Developers Permission is granted to make and distribute verbatim copies of this manual provided the copyright notice and this permission notice are preserved on all copies. Permission is granted to copy and distribute modified versions of this manual under the conditions for verbatim copying, provided that the entire resulting derived work is distributed under the terms of a permission notice identical to this one. Permission is granted to copy and distribute translations of this manual into another language, under the above conditions for modified versions.",
+          "noncommercial": false,
+          "home": "https://www.octave.org/",
+          "docs": 516
+        },
+        {
+          "name": "DevDocs: Odin",
+          "about": "Odin reference documentation",
+          "license": "© 2016-2026 Ginger Bill Licensed under the zlib License.",
+          "noncommercial": false,
+          "home": "https://odin-lang.org/",
+          "docs": 229
+        },
+        {
+          "name": "DevDocs: OpenGL",
+          "about": "OpenGL reference documentation",
+          "license": "Copyright © 2011-2014 Khronos Group. Distributed under the Open Publication License, v 1.0.",
+          "noncommercial": false,
+          "home": "https://registry.khronos.org/OpenGL-Refpages/",
+          "docs": 497
+        },
+        {
+          "name": "DevDocs: OpenJDK",
+          "about": "OpenJDK reference documentation",
+          "license": "© 1993, 2025, Oracle and/or its affiliates. All rights reserved. Documentation extracted from Debian's OpenJDK Development Kit package. Licensed under the GNU General Public License, version 2, with the Classpath Exception. Various third party code in OpenJDK is licensed under different licenses (see Debian package). Java and OpenJDK are trademarks or registered trademarks of Oracle and/or its affiliates.",
+          "noncommercial": false,
+          "home": "https://openjdk.java.net/",
+          "docs": 5266
+        },
+        {
+          "name": "DevDocs: OpenLayers",
+          "about": "OpenLayers reference documentation",
+          "license": "© 2005-present, OpenLayers Contributors All rights reserved. Licensed under the BSD 2-Clause License.",
+          "noncommercial": false,
+          "home": "https://openlayers.org/",
+          "docs": 381
+        },
+        {
+          "name": "DevDocs: OpenTofu",
+          "about": "OpenTofu reference documentation",
+          "license": "Copyright (c) The OpenTofu Authors Copyright (c) 2014 HashiCorp, Inc. Mozilla Public License, version 2.0",
+          "noncommercial": false,
+          "home": "https://opentofu.org/",
+          "docs": 323
+        },
+        {
+          "name": "DevDocs: OpenTSDB",
+          "about": "OpenTSDB reference documentation",
+          "license": "© 2010–2016 The OpenTSDB Authors Licensed under the GNU LGPLv2.1+ and GPLv3+ licenses.",
+          "noncommercial": false,
+          "home": "https://opentsdb.net/",
+          "docs": 94
+        },
+        {
+          "name": "DevDocs: Padrino",
+          "about": "Padrino reference documentation",
+          "license": "© 2010–2020 Padrino Licensed under the MIT License.",
+          "noncommercial": false,
+          "home": "http://padrinorb.com/",
+          "docs": 147
+        },
+        {
+          "name": "DevDocs: pandas",
+          "about": "pandas reference documentation",
+          "license": "© 2008–2011, AQR Capital Management, LLC, Lambda Foundry, Inc. and PyData Development Team © 2011–2025, Open source contributors Licensed under the 3-clause BSD License.",
+          "noncommercial": false,
+          "home": "https://pandas.pydata.org/",
+          "docs": 2177
+        },
+        {
+          "name": "DevDocs: Perl",
+          "about": "Perl reference documentation",
+          "license": "© 1993–2026 Larry Wall and others Licensed under the GNU General Public License version 1 or later, or the Artistic License. The Perl logo is a trademark of the Perl Foundation.",
+          "noncommercial": false,
+          "home": "https://www.perl.org/",
+          "docs": 859
+        },
+        {
+          "name": "DevDocs: Phalcon",
+          "about": "Phalcon reference documentation",
+          "license": "© 2011–2026 Phalcon Framework Team Licensed under the BSD 3-Clause License.",
+          "noncommercial": false,
+          "home": "https://phalcon.io/",
+          "docs": 449
+        },
+        {
+          "name": "DevDocs: Phaser",
+          "about": "Phaser reference documentation",
+          "license": "© 2013–2026 Phaser Studio Inc. Licensed under the MIT License.",
+          "noncommercial": false,
+          "home": "https://phaser.io/",
+          "docs": 174
+        },
+        {
+          "name": "DevDocs: Phoenix",
+          "about": "Phoenix reference documentation",
+          "license": "© 2014 Chris McCord. Licensed under the MIT License.",
+          "noncommercial": false,
+          "home": "http://www.phoenixframework.org",
+          "docs": 214
+        },
+        {
+          "name": "DevDocs: PHP",
+          "about": "PHP reference documentation",
+          "license": "© 1997–2026 The PHP Documentation Group Licensed under the Creative Commons Attribution License v3.0 or later.",
+          "noncommercial": false,
+          "home": "https://www.php.net/",
+          "docs": 7793
+        },
+        {
+          "name": "DevDocs: PHPUnit",
+          "about": "PHPUnit reference documentation",
+          "license": "© 2005–2026 Sebastian Bergmann Licensed under the Creative Commons Attribution 3.0 Unported License.",
+          "noncommercial": false,
+          "home": "https://phpunit.de/",
+          "docs": 18
+        },
+        {
+          "name": "DevDocs: Playwright",
+          "about": "Playwright reference documentation",
+          "license": "© 2026 Microsoft Licensed under the Apache License, Version 2.0.",
+          "noncommercial": false,
+          "home": "https://playwright.dev/",
+          "docs": 142
+        },
+        {
+          "name": "DevDocs: PointCloudLibrary",
+          "about": "PointCloudLibrary reference documentation",
+          "license": "© 2009–2012, Willow Garage, Inc. © 2012–, Open Perception, Inc. Licensed under the BSD License.",
+          "noncommercial": false,
+          "home": "https://pointclouds.org/",
+          "docs": 1506
+        },
+        {
+          "name": "DevDocs: Polars",
+          "about": "Polars reference documentation",
+          "license": "© 2020 Ritchie Vink © 2022 Polars contributors Licensed under the MIT License.",
+          "noncommercial": false,
+          "home": "https://pola.rs/",
+          "docs": 930
+        },
+        {
+          "name": "DevDocs: Pony",
+          "about": "Pony reference documentation",
+          "license": "© 2016-2020, The Pony Developers © 2014-2015, Causality Ltd. Licensed under the BSD 2-Clause License.",
+          "noncommercial": false,
+          "home": "https://www.ponylang.io/",
+          "docs": 369
+        },
+        {
+          "name": "DevDocs: PostgreSQL",
+          "about": "PostgreSQL reference documentation",
+          "license": "© 1996–2026 The PostgreSQL Global Development Group Licensed under the PostgreSQL License.",
+          "noncommercial": false,
+          "home": "https://www.postgresql.org/",
+          "docs": 683
+        },
+        {
+          "name": "DevDocs: PowerShell",
+          "about": "PowerShell reference documentation",
+          "license": "© Microsoft Corporation Code licensed under an MIT-style License. Documentation licensed under CC BY 4.0.",
+          "noncommercial": false,
+          "home": "https://learn.microsoft.com/powershell",
+          "docs": 472
+        },
+        {
+          "name": "DevDocs: Prettier",
+          "about": "Prettier reference documentation",
+          "license": "© James Long and contributors. Licensed under the MIT License.",
+          "noncommercial": false,
+          "home": "https://prettier.io/",
+          "docs": 24
+        },
+        {
+          "name": "DevDocs: Pug",
+          "about": "Pug reference documentation",
+          "license": "© Pug authors Licensed under the MIT license.",
+          "noncommercial": false,
+          "home": "https://pugjs.org/",
+          "docs": 19
+        },
+        {
+          "name": "DevDocs: Puppeteer",
+          "about": "Puppeteer reference documentation",
+          "license": "© 2017–2026 Google Inc Licensed under the Apache License 2.0.",
+          "noncommercial": false,
+          "home": "https://pptr.dev/",
+          "docs": 1
+        },
+        {
+          "name": "DevDocs: Pygame",
+          "about": "Pygame reference documentation",
+          "license": "© Pygame Developers. Licensed under the GNU LGPL License version 2.1.",
+          "noncommercial": false,
+          "home": "https://www.pygame.org/",
+          "docs": 40
+        },
+        {
+          "name": "DevDocs: pytest",
+          "about": "pytest reference documentation",
+          "license": "© 2015–2026 Holger Krekel and pytest-dev team Licensed under the MIT License.",
+          "noncommercial": false,
+          "home": "https://pytest.org/",
+          "docs": 49
+        },
+        {
+          "name": "DevDocs: Python",
+          "about": "Python reference documentation",
+          "license": "© 2001 Python Software Foundation Licensed under the PSF License.",
+          "noncommercial": false,
+          "home": "https://www.python.org/",
+          "docs": 514
+        },
+        {
+          "name": "DevDocs: PyTorch",
+          "about": "PyTorch reference documentation",
+          "license": "© 2026, PyTorch Contributors PyTorch has a BSD-style license, as found in the LICENSE file.",
+          "noncommercial": false,
+          "home": "https://pytorch.org/",
+          "docs": 2445
+        },
+        {
+          "name": "DevDocs: Q",
+          "about": "Q reference documentation",
+          "license": "© 2009–2018 Kristopher Michael Kowal Licensed under the MIT License.",
+          "noncommercial": false,
+          "home": "http://documentup.com/kriskowal/q/",
+          "docs": 1
+        },
+        {
+          "name": "DevDocs: Qt",
+          "about": "Qt reference documentation",
+          "license": "© The Qt Company Ltd Licensed under the GNU Free Documentation License, Version 1.3.",
+          "noncommercial": false,
+          "home": "https://www.qt.io",
+          "docs": 4119
+        },
+        {
+          "name": "DevDocs: QUnit",
+          "about": "QUnit reference documentation",
+          "license": "© OpenJS Foundation and contributors. Licensed under the MIT license.",
+          "noncommercial": false,
+          "home": "https://qunitjs.com/",
+          "docs": 79
+        },
+        {
+          "name": "DevDocs: R",
+          "about": "R reference documentation",
+          "license": "Copyright (©) 1999–2012 R Foundation for Statistical Computing. Licensed under the GNU General Public License .",
+          "noncommercial": false,
+          "home": "https://www.r-project.org/",
+          "docs": 2589
+        },
+        {
+          "name": "DevDocs: RabbitMQ",
+          "about": "RabbitMQ reference documentation",
+          "license": "Copyright © 2005-2026 Broadcom. All Rights Reserved. The term “Broadcom” refers to Broadcom Inc. and/or its subsidiaries. Licensed under the Apache License, Version 2.0.",
+          "noncommercial": false,
+          "home": "https://www.rabbitmq.com/",
+          "docs": 153
+        },
+        {
+          "name": "DevDocs: Ruby / Rack",
+          "about": "Ruby / Rack reference documentation",
+          "license": "© 2007-2021 Leah Neukirchen Licensed under the MIT License.",
+          "noncommercial": false,
+          "home": "https://rack.github.io/rack/3.2/index.html",
+          "docs": 76
+        },
+        {
+          "name": "DevDocs: Ruby on Rails",
+          "about": "Ruby on Rails reference documentation",
+          "license": "© 2004–2021 David Heinemeier Hansson. Licensed under the MIT License.",
+          "noncommercial": false,
+          "home": "https://rubyonrails.org/",
+          "docs": 842
+        },
+        {
+          "name": "DevDocs: Ramda",
+          "about": "Ramda reference documentation",
+          "license": "© 2013–2026 Scott Sauyet and Michael Hurley Licensed under the MIT License.",
+          "noncommercial": false,
+          "home": "http://ramdajs.com/",
+          "docs": 1
+        },
+        {
+          "name": "DevDocs: React Bootstrap",
+          "about": "React Bootstrap reference documentation",
+          "license": "© 2014–present Stephen J. Collings, Matthew Honnibal, Pieter Vanderwerff Licensed under the MIT License (MIT).",
+          "noncommercial": false,
+          "home": "https://react-bootstrap.github.io",
+          "docs": 37
+        },
+        {
+          "name": "DevDocs: React Native",
+          "about": "React Native reference documentation",
+          "license": "© 2022 Facebook Inc. Licensed under the Creative Commons Attribution 4.0 International Public License.",
+          "noncommercial": false,
+          "home": "https://reactnative.dev/",
+          "docs": 142
+        },
+        {
+          "name": "DevDocs: React Router",
+          "about": "React Router reference documentation",
+          "license": "© React Training 2015-2019 © Remix Software 2020-2026 Licensed under the MIT License (MIT).",
+          "noncommercial": false,
+          "home": "https://reactrouter.com/",
+          "docs": 96
+        },
+        {
+          "name": "DevDocs: React",
+          "about": "React reference documentation",
+          "license": "© 2013–present Facebook Inc. Licensed under the Creative Commons Attribution 4.0 International Public License.",
+          "noncommercial": false,
+          "home": "https://react.dev/",
+          "docs": 179
+        },
+        {
+          "name": "DevDocs: ReactiveX",
+          "about": "ReactiveX reference documentation",
+          "license": "© ReactiveX contributors Licensed under the Apache License 2.0.",
+          "noncommercial": false,
+          "home": "http://reactivex.io/",
+          "docs": 78
+        },
+        {
+          "name": "DevDocs: Redis",
+          "about": "Redis reference documentation",
+          "license": "© 2006–2026 Redis Ltd. Licensed under the Creative Commons Attribution-ShareAlike License 4.0.",
+          "noncommercial": false,
+          "home": "https://redis.io/",
+          "docs": 463
+        },
+        {
+          "name": "DevDocs: Redux",
+          "about": "Redux reference documentation",
+          "license": "© 2015–2022 Dan Abramov Licensed under the MIT License.",
+          "noncommercial": false,
+          "home": "http://redux.js.org/",
+          "docs": 7
+        },
+        {
+          "name": "DevDocs: Relay",
+          "about": "Relay reference documentation",
+          "license": "© Meta Platforms, Inc. and affiliates. Licensed under the MIT License.",
+          "noncommercial": false,
+          "home": "https://relay.dev/",
+          "docs": 17
+        },
+        {
+          "name": "DevDocs: Requests",
+          "about": "Requests reference documentation",
+          "license": "© 2011-2026 Kenneth Reitz and other contributors Licensed under the Apache license.",
+          "noncommercial": false,
+          "home": "https://requests.readthedocs.io/",
+          "docs": 1
+        },
+        {
+          "name": "DevDocs: RequireJS",
+          "about": "RequireJS reference documentation",
+          "license": "© jQuery Foundation and other contributors Licensed under the MIT License.",
+          "noncommercial": false,
+          "home": "http://requirejs.org/",
+          "docs": 10
+        },
+        {
+          "name": "DevDocs: RethinkDB",
+          "about": "RethinkDB reference documentation",
+          "license": "© RethinkDB contributors Licensed under the Creative Commons Attribution-ShareAlike 3.0 Unported License.",
+          "noncommercial": false,
+          "home": "https://rethinkdb.com/",
+          "docs": 231
+        },
+        {
+          "name": "DevDocs: Ruby",
+          "about": "Ruby reference documentation",
+          "license": "Ruby Core © 1993–2025 Yukihiro Matsumoto Licensed under the Ruby License. Ruby Standard Library © contributors Licensed under their own licenses.",
+          "noncommercial": false,
+          "home": "https://www.ruby-lang.org/",
+          "docs": 421
+        },
+        {
+          "name": "DevDocs: Rust",
+          "about": "Rust reference documentation",
+          "license": "© 2010 The Rust Project Developers Licensed under the Apache License, Version 2.0 or the MIT license, at your option.",
+          "noncommercial": false,
+          "home": "https://www.rust-lang.org/",
+          "docs": 2894
+        },
+        {
+          "name": "DevDocs: RxJS",
+          "about": "RxJS reference documentation",
+          "license": "© 2015–2022 Google, Inc., Netflix, Inc., Microsoft Corp. and contributors. Code licensed under an Apache-2.0 License. Documentation licensed under CC BY 4.0.",
+          "noncommercial": false,
+          "home": "https://rxjs.dev/",
+          "docs": 148
+        },
+        {
+          "name": "DevDocs: SaltStack",
+          "about": "SaltStack reference documentation",
+          "license": "© 2011–2026 VMware, Inc. and the Salt Project contributors. Licensed under the Apache License, Version 2.0.",
+          "noncommercial": false,
+          "home": "https://www.saltproject.io/",
+          "docs": 1281
+        },
+        {
+          "name": "DevDocs: Sanctuary Def",
+          "about": "Sanctuary Def reference documentation",
+          "license": "© 2020 Sanctuary © 2016 Plaid Technologies, Inc. Licensed under the MIT License.",
+          "noncommercial": false,
+          "home": "https://github.com/sanctuary-js/sanctuary-def",
+          "docs": 1
+        },
+        {
+          "name": "DevDocs: Sanctuary Type Classes",
+          "about": "Sanctuary Type Classes reference documentation",
+          "license": "© 2020 Sanctuary © 2016 Plaid Technologies, Inc. Licensed under the MIT License.",
+          "noncommercial": false,
+          "home": "https://github.com/sanctuary-js/sanctuary-type-classes",
+          "docs": 1
+        },
+        {
+          "name": "DevDocs: Sanctuary",
+          "about": "Sanctuary reference documentation",
+          "license": "© 2020 Sanctuary © 2016 Plaid Technologies, Inc. Licensed under the MIT License.",
+          "noncommercial": false,
+          "home": "https://sanctuary.js.org/",
+          "docs": 1
+        },
+        {
+          "name": "DevDocs: Sass",
+          "about": "Sass reference documentation",
+          "license": "© 2006–2026 the Sass team, and numerous contributors Licensed under the MIT License.",
+          "noncommercial": false,
+          "home": "http://sass-lang.com/",
+          "docs": 164
+        },
+        {
+          "name": "DevDocs: Scala",
+          "about": "Scala reference documentation",
+          "license": "© 2002-2022 EPFL, with contributions from Lightbend. Licensed under the Apache License, Version 2.0.",
+          "noncommercial": false,
+          "home": "https://www.scala-lang.org/",
+          "docs": 1896
+        },
+        {
+          "name": "DevDocs: scikit-image",
+          "about": "scikit-image reference documentation",
+          "license": "© 2019 the scikit-image team Licensed under the BSD 3-clause License.",
+          "noncommercial": false,
+          "home": "https://scikit-image.org/",
+          "docs": 36
+        },
+        {
+          "name": "DevDocs: scikit-learn",
+          "about": "scikit-learn reference documentation",
+          "license": "© 2007–2026 The scikit-learn developers Licensed under the 3-clause BSD License.",
+          "noncommercial": false,
+          "home": "https://scikit-learn.org/",
+          "docs": 944
+        },
+        {
+          "name": "DevDocs: Sequelize",
+          "about": "Sequelize reference documentation",
+          "license": "Copyright © 2014–present Sequelize contributors Licensed under the MIT License.",
+          "noncommercial": false,
+          "home": "https://sequelize.org/",
+          "docs": 123
+        },
+        {
+          "name": "DevDocs: Sinon.JS",
+          "about": "Sinon.JS reference documentation",
+          "license": "© 2010–2026 Christian Johansen Licensed under the BSD License.",
+          "noncommercial": false,
+          "home": "https://sinonjs.org/",
+          "docs": 15
+        },
+        {
+          "name": "DevDocs: Socket.IO",
+          "about": "Socket.IO reference documentation",
+          "license": "© 2014–2021 Automattic Licensed under the MIT License.",
+          "noncommercial": false,
+          "home": "https://socket.io/",
+          "docs": 43
+        },
+        {
+          "name": "DevDocs: Spring Boot",
+          "about": "Spring Boot reference documentation",
+          "license": "Copyright © 2012-2026 Broadcom, Inc. and contributors Licensed under the Apache License, Version 2.0.",
+          "noncommercial": false,
+          "home": "https://spring.io/",
+          "docs": 24
+        },
+        {
+          "name": "DevDocs: SQLite",
+          "about": "SQLite reference documentation",
+          "license": "SQLite is in the Public Domain.",
+          "noncommercial": false,
+          "home": "https://sqlite.org/",
+          "docs": 545
+        },
+        {
+          "name": "DevDocs: Statsmodels",
+          "about": "Statsmodels reference documentation",
+          "license": "© 2009–2026 Statsmodels Developers © 2006–2008 Scipy Developers © 2006 Jonathan E. Taylor Licensed under the 3-clause BSD License.",
+          "noncommercial": false,
+          "home": "https://www.statsmodels.org/",
+          "docs": 3460
+        },
+        {
+          "name": "DevDocs: Svelte",
+          "about": "Svelte reference documentation",
+          "license": "© 2016–2025 Rich Harris and contributors Licensed under the MIT License.",
+          "noncommercial": false,
+          "home": "https://svelte.dev/",
+          "docs": 83
+        },
+        {
+          "name": "DevDocs: SVG",
+          "about": "SVG reference documentation",
+          "license": "© 2005–2026 MDN contributors. Licensed under the Creative Commons Attribution-ShareAlike License v2.5 or later.",
+          "noncommercial": false,
+          "home": "https://developer.mozilla.org/en-US/docs/Web/SVG",
+          "docs": 294
+        },
+        {
+          "name": "DevDocs: Symfony",
+          "about": "Symfony reference documentation",
+          "license": "© 2004–2026 Fabien Potencier Licensed under the Creative Commons Attribution-ShareAlike 3.0 Unported License.",
+          "noncommercial": false,
+          "home": "https://symfony.com/",
+          "docs": 2532
+        },
+        {
+          "name": "DevDocs: Tcl/Tk",
+          "about": "Tcl/Tk reference documentation",
+          "license": "Licensed under Tcl/Tk terms",
+          "noncommercial": false,
+          "home": "https://www.tcl-lang.org/",
+          "docs": 275
+        },
+        {
+          "name": "DevDocs: Tcllib",
+          "about": "Tcllib reference documentation",
+          "license": "Licensed under the BSD license",
+          "noncommercial": false,
+          "home": "https://core.tcl-lang.org/tcllib/doc/trunk/embedded/index.md",
+          "docs": 442
+        },
+        {
+          "name": "DevDocs: TensorFlow C++",
+          "about": "TensorFlow C++ reference documentation",
+          "license": "© 2022 The TensorFlow Authors. All rights reserved. Licensed under the Creative Commons Attribution License 4.0. Code samples licensed under the Apache 2.0 License.",
+          "noncommercial": false,
+          "home": "https://devdocs.io",
+          "docs": 913
+        },
+        {
+          "name": "DevDocs: TensorFlow",
+          "about": "TensorFlow reference documentation",
+          "license": "© 2022 The TensorFlow Authors. All rights reserved. Licensed under the Creative Commons Attribution License 4.0. Code samples licensed under the Apache 2.0 License.",
+          "noncommercial": false,
+          "home": "https://www.tensorflow.org/",
+          "docs": 4799
+        },
+        {
+          "name": "DevDocs: Terraform",
+          "about": "Terraform reference documentation",
+          "license": "© 2026 HashiCorp Licensed under the MPL 2.0 License.",
+          "noncommercial": false,
+          "home": "https://www.terraform.io/",
+          "docs": 1108
+        },
+        {
+          "name": "DevDocs: Three.js",
+          "about": "Three.js reference documentation",
+          "license": "© 2010–2026 Three.js Authors Licensed under the MIT License.",
+          "noncommercial": false,
+          "home": "https://threejs.org/",
+          "docs": 302
+        },
+        {
+          "name": "DevDocs: Tokio",
+          "about": "Tokio reference documentation",
+          "license": "MIT License Copyright © Tokio Contributors",
+          "noncommercial": false,
+          "home": "https://tokio.rs/",
+          "docs": 323
+        },
+        {
+          "name": "DevDocs: Trio",
+          "about": "Trio reference documentation",
+          "license": "© 2017 Nathaniel J. Smith Licensed under the MIT License.",
+          "noncommercial": false,
+          "home": "https://trio.readthedocs.io/",
+          "docs": 5
+        },
+        {
+          "name": "DevDocs: Twig",
+          "about": "Twig reference documentation",
+          "license": "© 2009–2018 by the Twig Team Licensed under the three clause BSD license. The Twig logo is © 2010–2020 Symfony",
+          "noncommercial": false,
+          "home": "https://twig.symfony.com/",
+          "docs": 110
+        },
+        {
+          "name": "DevDocs: TypeScript",
+          "about": "TypeScript reference documentation",
+          "license": "© 2012-2026 Microsoft Licensed under the Apache License, Version 2.0.",
+          "noncommercial": false,
+          "home": "https://www.typescriptlang.org",
+          "docs": 79
+        },
+        {
+          "name": "DevDocs: Underscore.js",
+          "about": "Underscore.js reference documentation",
+          "license": "© 2009–2021 Jeremy Ashkenas, DocumentCloud and Investigative Reporters & Editors Licensed under the MIT License.",
+          "noncommercial": false,
+          "home": "https://underscorejs.org",
+          "docs": 1
+        },
+        {
+          "name": "DevDocs: Vagrant",
+          "about": "Vagrant reference documentation",
+          "license": "© 2010–2026 HashiCorp, an IBM Company Licensed under the MIT License.",
+          "noncommercial": false,
+          "home": "https://developer.hashicorp.com/vagrant",
+          "docs": 145
+        },
+        {
+          "name": "DevDocs: Valibot",
+          "about": "Valibot reference documentation",
+          "license": "© Fabian Hiller Licensed under the MIT License.",
+          "noncommercial": false,
+          "home": "https://valibot.dev/",
+          "docs": 809
+        },
+        {
+          "name": "DevDocs: Varnish",
+          "about": "Varnish reference documentation",
+          "license": "Copyright © 2006 Verdens Gang AS Copyright © 2006–2020 Varnish Software AS Licensed under the BSD-2-Clause License.",
+          "noncommercial": false,
+          "home": "https://varnish-cache.org/",
+          "docs": 95
+        },
+        {
+          "name": "DevDocs: Vert.x",
+          "about": "Vert.x reference documentation",
+          "license": "© 2025 Eclipse Vert.x™ Eclipse Vert.x™ is open source and dual-licensed under the Eclipse Public License 2.0 and the Apache License 2.0. Website design by Michel Krämer.",
+          "noncommercial": false,
+          "home": "http://vertx.io",
+          "docs": 97
+        },
+        {
+          "name": "DevDocs: Vite",
+          "about": "Vite reference documentation",
+          "license": "© 2019-present, VoidZero Inc. and Vite contributors Licensed under the MIT License.",
+          "noncommercial": false,
+          "home": "https://vite.dev/",
+          "docs": 41
+        },
+        {
+          "name": "DevDocs: Vitest",
+          "about": "Vitest reference documentation",
+          "license": "© 2021-Present VoidZero Inc. and Vitest contributors Licensed under the MIT License.",
+          "noncommercial": false,
+          "home": "https://vitest.dev/",
+          "docs": 214
+        },
+        {
+          "name": "DevDocs: Vue Router",
+          "about": "Vue Router reference documentation",
+          "license": "© 2014-present Evan You, Eduardo San Martin Morote Licensed under the MIT License.",
+          "noncommercial": false,
+          "home": "https://router.vuejs.org",
+          "docs": 158
+        },
+        {
+          "name": "DevDocs: Vue",
+          "about": "Vue reference documentation",
+          "license": "© 2018-present, Yuxi (Evan) You and Vue contributors Licensed under the MIT License.",
+          "noncommercial": false,
+          "home": "https://vuejs.org/",
+          "docs": 81
+        },
+        {
+          "name": "DevDocs: VueUse",
+          "about": "VueUse reference documentation",
+          "license": "© 2019-present Anthony Fu Licensed under the MIT License.",
+          "noncommercial": false,
+          "home": "https://vueuse.org/",
+          "docs": 283
+        },
+        {
+          "name": "DevDocs: Vuex",
+          "about": "Vuex reference documentation",
+          "license": "© 2015–present Evan You Licensed under the MIT License.",
+          "noncommercial": false,
+          "home": "https://vuex.vuejs.org",
+          "docs": 18
+        },
+        {
+          "name": "DevDocs: Vulkan",
+          "about": "Vulkan reference documentation",
+          "license": "© 2014–2017 Khronos Group Inc. Licensed under the Creative Commons Attribution 4.0 International License. Vulkan and the Vulkan logo are registered trademarks of the Khronos Group Inc.",
+          "noncommercial": false,
+          "home": "https://www.khronos.org/vulkan/",
+          "docs": 1
+        },
+        {
+          "name": "DevDocs: Wagtail",
+          "about": "Wagtail reference documentation",
+          "license": "© 2014-present Torchbox Ltd and individual contributors. All rights are reserved. Licensed under the BSD License.",
+          "noncommercial": false,
+          "home": "https://wagtail.org/",
+          "docs": 121
+        },
+        {
+          "name": "DevDocs: Web Extensions",
+          "about": "Web Extensions reference documentation",
+          "license": "© 2005–2026 MDN contributors. Licensed under the Creative Commons Attribution-ShareAlike License v2.5 or later.",
+          "noncommercial": false,
+          "home": "https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions",
+          "docs": 694
+        },
+        {
+          "name": "DevDocs: webpack",
+          "about": "webpack reference documentation",
+          "license": "© JS Foundation and other contributors Licensed under the Creative Commons Attribution License 4.0.",
+          "noncommercial": false,
+          "home": "https://webpack.js.org/",
+          "docs": 143
+        },
+        {
+          "name": "DevDocs: Werkzeug",
+          "about": "Werkzeug reference documentation",
+          "license": "© 2007 Pallets Licensed under the BSD 3-clause License.",
+          "noncommercial": false,
+          "home": "https://palletsprojects.com/p/werkzeug/",
+          "docs": 37
+        },
+        {
+          "name": "DevDocs: WordPress",
+          "about": "WordPress reference documentation",
+          "license": "© 2003–2026 WordPress Foundation Licensed under the GNU GPLv2+ License.",
+          "noncommercial": false,
+          "home": "https://wordpress.org/",
+          "docs": 10696
+        },
+        {
+          "name": "DevDocs: XSLT & XPath",
+          "about": "XSLT & XPath reference documentation",
+          "license": "© 2005–2026 MDN contributors. Licensed under the Creative Commons Attribution-ShareAlike License v2.5 or later.",
+          "noncommercial": false,
+          "home": "https://devdocs.io",
+          "docs": 108
+        },
+        {
+          "name": "DevDocs: Yarn",
+          "about": "Yarn reference documentation",
+          "license": "© 2016–present Yarn Contributors Licensed under the BSD License.",
+          "noncommercial": false,
+          "home": "https://yarnpkg.com/",
+          "docs": 110
+        },
+        {
+          "name": "DevDocs: Yii",
+          "about": "Yii reference documentation",
+          "license": "© 2008–2017 by Yii Software LLC Licensed under the three clause BSD license.",
+          "noncommercial": false,
+          "home": "http://www.yiiframework.com/",
+          "docs": 661
+        },
+        {
+          "name": "DevDocs: Zig",
+          "about": "Zig reference documentation",
+          "license": "© 2015–2026, Zig contributors Licensed under the MIT License.",
+          "noncommercial": false,
+          "home": "https://ziglang.org/",
+          "docs": 1
+        },
+        {
+          "name": "DevDocs: Zsh",
+          "about": "Zsh reference documentation",
+          "license": "The Z Shell is copyright © 1992–2017 Paul Falstad, Richard Coleman, Zoltán Hidvégi, Andrew Main, Peter Stephenson, Sven Wischnowsky, and others. Licensed under the MIT License.",
+          "noncommercial": false,
+          "home": "https://zsh.sourceforge.io/",
+          "docs": 25
+        },
+        {
+          "name": "Stack Exchange: Unix & Linux",
+          "about": "Questions and answers on Linux and Unix: the shell, commands, system administration, with each post's author",
+          "license": "CC BY-SA 2.5, 3.0 or 4.0 by post date (stackoverflow.com/help/licensing)",
+          "noncommercial": false,
+          "home": "https://unix.stackexchange.com",
+          "docs": 246025
+        },
+        {
+          "name": "Stack Exchange: Ask Ubuntu",
+          "about": "Questions and answers on Ubuntu Linux, with each post's author",
+          "license": "CC BY-SA 2.5, 3.0 or 4.0 by post date (stackoverflow.com/help/licensing)",
+          "noncommercial": false,
+          "home": "https://askubuntu.com",
+          "docs": 425348
+        },
+        {
+          "name": "Stack Exchange: Server Fault",
+          "about": "Questions and answers on servers and networks, with each post's author",
+          "license": "CC BY-SA 2.5, 3.0 or 4.0 by post date (stackoverflow.com/help/licensing)",
+          "noncommercial": false,
+          "home": "https://serverfault.com",
+          "docs": 329149
+        },
+        {
+          "name": "Stack Exchange: Super User",
+          "about": "Questions and answers on computers: Windows, macOS, hardware and software, with each post's author",
+          "license": "CC BY-SA 2.5, 3.0 or 4.0 by post date (stackoverflow.com/help/licensing)",
+          "noncommercial": false,
+          "home": "https://superuser.com",
+          "docs": 516667
+        }
+      ],
+      "size": 7262646272,
+      "sha256": "c812af9b38a04c29ce4c200e760ca7ece8a4ae5e712a83c2f399cc7b582cab59",
+      "parts": [
+        {
+          "url": "https://github.com/acmeyer/almanac/releases/download/pack-developer-docs-2026-12/developer-docs-2026-12.almanac.zst.001",
+          "size": 1992294400,
+          "sha256": "0955b10495ee51a56ff4f81158e0d0ccbd2a4a1129a096b2fcc08bea69c02aff"
+        },
+        {
+          "url": "https://github.com/acmeyer/almanac/releases/download/pack-developer-docs-2026-12/developer-docs-2026-12.almanac.zst.002",
+          "size": 1943416558,
+          "sha256": "e7ca9d76b14c515be49eb021ef258088e69cacf97f5aaba3d2eb396322a718ee"
+        }
+      ]
+    },
+    {
+      "slug": "wikipedia",
+      "name": "Wikipedia",
+      "description": "About a million of the most-read English Wikipedia articles, text only",
+      "version": "2026-12",
+      "license": "CC BY-SA 4.0, Wikipedia contributors",
+      "noncommercial": false,
+      "built": "2026-12-14",
+      "docs": 1157235,
+      "passages": 12666516,
+      "sources": [
+        {
+          "name": "Wikipedia",
+          "about": "About a million of the most-read English Wikipedia articles",
+          "license": "CC BY-SA 4.0, Wikipedia contributors",
+          "noncommercial": false,
+          "home": "https://en.wikipedia.org",
+          "docs": 1157235
+        }
+      ],
+      "size": 14007660544,
+      "sha256": "67fbd0970ffc035cd52be4f97673155c1bc8265f1642ab562b657ba45fdc33ec",
+      "parts": [
+        {
+          "url": "https://github.com/acmeyer/almanac/releases/download/pack-wikipedia-2026-12/wikipedia-2026-12.almanac.zst.001",
+          "size": 1992294400,
+          "sha256": "d3f5d44a216dc3fcb308e3a441f09b58b46eb138823a039de476ace20ea34f4f"
+        },
+        {
+          "url": "https://github.com/acmeyer/almanac/releases/download/pack-wikipedia-2026-12/wikipedia-2026-12.almanac.zst.002",
+          "size": 1992294400,
+          "sha256": "ad299408a9f3cafa4ec48fa707c25eb023ef266a1b7e853ac9e0bbad0a0461e6"
+        },
+        {
+          "url": "https://github.com/acmeyer/almanac/releases/download/pack-wikipedia-2026-12/wikipedia-2026-12.almanac.zst.003",
+          "size": 1992294400,
+          "sha256": "3f183e7d4aedf510f6196279d16e6fecd6816f917112141dc203c464533d54c5"
+        },
+        {
+          "url": "https://github.com/acmeyer/almanac/releases/download/pack-wikipedia-2026-12/wikipedia-2026-12.almanac.zst.004",
+          "size": 1992294400,
+          "sha256": "42c225d905e8c39a45aedab43388197c3a1d0f171ae522d7afb3c304d687ddcf"
+        },
+        {
+          "url": "https://github.com/acmeyer/almanac/releases/download/pack-wikipedia-2026-12/wikipedia-2026-12.almanac.zst.005",
+          "size": 728100801,
+          "sha256": "09876eab0966bdac70cc4f5a8e79b490721dc758e7c922b32fc0b8977d7c60ec"
+        }
+      ]
+    },
+    {
+      "slug": "dictionary",
+      "name": "Dictionary",
+      "description": "Wiktionary: definitions, pronunciations, etymologies and translations for words in many languages",
+      "version": "2026-12",
+      "license": "CC BY-SA 4.0, Wiktionary contributors",
+      "noncommercial": false,
+      "built": "2026-12-14",
+      "docs": 10478495,
+      "passages": 17203162,
+      "sources": [
+        {
+          "name": "Wiktionary",
+          "about": "The English Wiktionary: words in English and many other languages",
+          "license": "CC BY-SA 4.0, Wiktionary contributors",
+          "noncommercial": false,
+          "home": "https://en.wiktionary.org",
+          "docs": 10478495
+        }
+      ],
+      "size": 8838983680,
+      "sha256": "53e75d7c0430fba700c6892176495b48026cd410f49cc801b6863672a9f83b18",
+      "parts": [
+        {
+          "url": "https://github.com/acmeyer/almanac/releases/download/pack-dictionary-2026-12/dictionary-2026-12.almanac.zst.001",
+          "size": 1992294400,
+          "sha256": "0a10bf81fe20192cb3e18fc26f221be91cdc7278928f0ee8901dc99ed5e00935"
+        },
+        {
+          "url": "https://github.com/acmeyer/almanac/releases/download/pack-dictionary-2026-12/dictionary-2026-12.almanac.zst.002",
+          "size": 1806318048,
+          "sha256": "d2d4c9917e081502329d5c1947d799ee6da19f469145fa10a23f339cd50c816e"
+        }
+      ]
+    },
+    {
+      "slug": "wikipedia-full",
+      "name": "Wikipedia (Full)",
+      "description": "Every English Wikipedia article, text only",
+      "version": "2026-12",
+      "license": "CC BY-SA 4.0, Wikipedia contributors",
+      "noncommercial": false,
+      "built": "2026-12-14",
+      "docs": 7478421,
+      "passages": 38198819,
+      "sources": [
+        {
+          "name": "Wikipedia",
+          "about": "Every English Wikipedia article",
+          "license": "CC BY-SA 4.0, Wikipedia contributors",
+          "noncommercial": false,
+          "home": "https://en.wikipedia.org",
+          "docs": 7478421
+        }
+      ],
+      "size": 39767506944,
+      "sha256": "455252a150d169ffcdc1b6e2572114587283d1994055b4493ff4df3bf3979727",
+      "parts": [
+        {
+          "url": "https://github.com/acmeyer/almanac/releases/download/pack-wikipedia-full-2026-12/wikipedia-full-2026-12.almanac.zst.001",
+          "size": 1992294400,
+          "sha256": "ad77bb980499345de4fddfc600064f84602279a3022b23ce872e911229659000"
+        },
+        {
+          "url": "https://github.com/acmeyer/almanac/releases/download/pack-wikipedia-full-2026-12/wikipedia-full-2026-12.almanac.zst.002",
+          "size": 1992294400,
+          "sha256": "109d607c8423fbbe055e58293c5a6466870d055b638a74ab237153492d245ea8"
+        },
+        {
+          "url": "https://github.com/acmeyer/almanac/releases/download/pack-wikipedia-full-2026-12/wikipedia-full-2026-12.almanac.zst.003",
+          "size": 1992294400,
+          "sha256": "0858091e1073031baa471aa4ace6d5ad92ee5332be3dbf1597bd964a6269e5e8"
+        },
+        {
+          "url": "https://github.com/acmeyer/almanac/releases/download/pack-wikipedia-full-2026-12/wikipedia-full-2026-12.almanac.zst.004",
+          "size": 1992294400,
+          "sha256": "89923fc0fd77407a4916bdf793ab0b2a11267622afa309bcb524d6b4e6a9e71c"
+        },
+        {
+          "url": "https://github.com/acmeyer/almanac/releases/download/pack-wikipedia-full-2026-12/wikipedia-full-2026-12.almanac.zst.005",
+          "size": 1992294400,
+          "sha256": "aa09174798ab959420e029ea0d250709b460953f22db4fdceef05b4bad9fb76e"
+        },
+        {
+          "url": "https://github.com/acmeyer/almanac/releases/download/pack-wikipedia-full-2026-12/wikipedia-full-2026-12.almanac.zst.006",
+          "size": 1992294400,
+          "sha256": "882fa46d6ec619cb622981630907e4309e0d3ca1f0b1cbe41ea78bf76e51120a"
+        },
+        {
+          "url": "https://github.com/acmeyer/almanac/releases/download/pack-wikipedia-full-2026-12/wikipedia-full-2026-12.almanac.zst.007",
+          "size": 1992294400,
+          "sha256": "0ef9e4f6ce19f0dc3a30c8d22179fcde4222f216e9990844583f6569986c018c"
+        },
+        {
+          "url": "https://github.com/acmeyer/almanac/releases/download/pack-wikipedia-full-2026-12/wikipedia-full-2026-12.almanac.zst.008",
+          "size": 1992294400,
+          "sha256": "73331d76c5b5b4de61bbaacce090f659f9eff8912a64e6484438cc839e8f76f9"
+        },
+        {
+          "url": "https://github.com/acmeyer/almanac/releases/download/pack-wikipedia-full-2026-12/wikipedia-full-2026-12.almanac.zst.009",
+          "size": 1992294400,
+          "sha256": "f07d60013a3c9ff785aa2d7c3ea51fe0611668401722cb78582aa51464356f21"
+        },
+        {
+          "url": "https://github.com/acmeyer/almanac/releases/download/pack-wikipedia-full-2026-12/wikipedia-full-2026-12.almanac.zst.010",
+          "size": 1992294400,
+          "sha256": "22d961b69239135a1da68f51730291b52803c2772f31c15fa0240249e779b6e1"
+        },
+        {
+          "url": "https://github.com/acmeyer/almanac/releases/download/pack-wikipedia-full-2026-12/wikipedia-full-2026-12.almanac.zst.011",
+          "size": 1992294400,
+          "sha256": "fca93986ebbd83365f592d1c15b0ae775913f0dd3611da99099c46dd6fe1c8bd"
+        },
+        {
+          "url": "https://github.com/acmeyer/almanac/releases/download/pack-wikipedia-full-2026-12/wikipedia-full-2026-12.almanac.zst.012",
+          "size": 1992294400,
+          "sha256": "c5035aa939cc2a40347bf48da850e20eac8d9723f400b5b9c86bd5b63515ac39"
+        },
+        {
+          "url": "https://github.com/acmeyer/almanac/releases/download/pack-wikipedia-full-2026-12/wikipedia-full-2026-12.almanac.zst.013",
+          "size": 80441712,
+          "sha256": "81a1656756ba0f8e3726f3368dee0d914da0137022579edb9e22c93faea44e31"
+        }
+      ]
+    },
+    {
+      "slug": "textbooks-full",
+      "name": "Textbooks (Full)",
+      "description": "Open textbooks: Wikibooks, OpenStax, and the LibreTexts libraries in every subject from K-12 to university",
+      "version": "2026-12",
+      "license": "CC BY-SA (Wikibooks); CC BY or CC BY-NC-SA (OpenStax, by book); mostly CC BY-NC-SA (LibreTexts), with some CK-12 and unlicensed pages",
+      "noncommercial": true,
+      "built": "2026-12-14",
+      "docs": 340955,
+      "passages": 2973500,
+      "sources": [
+        {
+          "name": "Wikibooks",
+          "about": "Open-content textbooks, manuals and guides on every subject, written by volunteers",
+          "license": "CC BY-SA 4.0, Wikibooks contributors",
+          "noncommercial": false,
+          "home": "https://en.wikibooks.org",
+          "docs": 96200
+        },
+        {
+          "name": "OpenStax",
+          "about": "Peer-reviewed college and high school textbooks from OpenStax",
+          "license": "CC BY 4.0, OpenStax (Rice University)",
+          "noncommercial": false,
+          "home": "https://openstax.org/subjects",
+          "docs": 282
+        },
+        {
+          "name": "OpenStax (non-commercial)",
+          "about": "Peer-reviewed college and high school textbooks from OpenStax",
+          "license": "CC BY-NC-SA 4.0 (non-commercial), OpenStax (Rice University)",
+          "noncommercial": true,
+          "home": "https://openstax.org/subjects",
+          "docs": 2005
+        },
+        {
+          "name": "LibreTexts Biology",
+          "about": "Open textbooks in biology from the LibreTexts libraries",
+          "license": "Mostly CC BY-NC-SA (non-commercial), or CC BY and other open licenses; some pages under the CK-12 Curriculum Materials License (educational use only: help.ck12.org/hc/en-us/articles/50990257420955), and some with no license given. Each book's Detailed Licensing page lists its pages' licenses. Converted to text by Almanac.",
+          "noncommercial": true,
+          "home": "https://bio.libretexts.org",
+          "docs": 17469
+        },
+        {
+          "name": "LibreTexts Business",
+          "about": "Open textbooks in business from the LibreTexts libraries",
+          "license": "Mostly CC BY-NC-SA (non-commercial), or CC BY and other open licenses; some pages under the CK-12 Curriculum Materials License (educational use only: help.ck12.org/hc/en-us/articles/50990257420955), and some with no license given. Each book's Detailed Licensing page lists its pages' licenses. Converted to text by Almanac.",
+          "noncommercial": true,
+          "home": "https://biz.libretexts.org",
+          "docs": 19091
+        },
+        {
+          "name": "LibreTexts Chemistry",
+          "about": "Open textbooks in chemistry from the LibreTexts libraries",
+          "license": "Mostly CC BY-NC-SA (non-commercial), or CC BY and other open licenses; some pages under the CK-12 Curriculum Materials License (educational use only: help.ck12.org/hc/en-us/articles/50990257420955), and some with no license given. Each book's Detailed Licensing page lists its pages' licenses. Converted to text by Almanac.",
+          "noncommercial": true,
+          "home": "https://chem.libretexts.org",
+          "docs": 40926
+        },
+        {
+          "name": "LibreTexts Engineering",
+          "about": "Open textbooks in engineering from the LibreTexts libraries",
+          "license": "Mostly CC BY-NC-SA (non-commercial), or CC BY and other open licenses; some pages under the CK-12 Curriculum Materials License (educational use only: help.ck12.org/hc/en-us/articles/50990257420955), and some with no license given. Each book's Detailed Licensing page lists its pages' licenses. Converted to text by Almanac.",
+          "noncommercial": true,
+          "home": "https://eng.libretexts.org",
+          "docs": 15062
+        },
+        {
+          "name": "LibreTexts Geosciences",
+          "about": "Open textbooks in geosciences from the LibreTexts libraries",
+          "license": "Mostly CC BY-NC-SA (non-commercial), or CC BY and other open licenses; some pages under the CK-12 Curriculum Materials License (educational use only: help.ck12.org/hc/en-us/articles/50990257420955), and some with no license given. Each book's Detailed Licensing page lists its pages' licenses. Converted to text by Almanac.",
+          "noncommercial": true,
+          "home": "https://geo.libretexts.org",
+          "docs": 7780
+        },
+        {
+          "name": "LibreTexts Humanities",
+          "about": "Open textbooks in humanities from the LibreTexts libraries",
+          "license": "Mostly CC BY-NC-SA (non-commercial), or CC BY and other open licenses; some pages under the CK-12 Curriculum Materials License (educational use only: help.ck12.org/hc/en-us/articles/50990257420955), and some with no license given. Each book's Detailed Licensing page lists its pages' licenses. Converted to text by Almanac.",
+          "noncommercial": true,
+          "home": "https://human.libretexts.org",
+          "docs": 45495
+        },
+        {
+          "name": "LibreTexts K-12 Education",
+          "about": "Open textbooks in k-12 education from the LibreTexts libraries",
+          "license": "Mostly CC BY-NC-SA (non-commercial), or CC BY and other open licenses; some pages under the CK-12 Curriculum Materials License (educational use only: help.ck12.org/hc/en-us/articles/50990257420955), and some with no license given. Each book's Detailed Licensing page lists its pages' licenses. Converted to text by Almanac.",
+          "noncommercial": true,
+          "home": "https://k12.libretexts.org",
+          "docs": 3559
+        },
+        {
+          "name": "LibreTexts Mathematics",
+          "about": "Open textbooks in mathematics from the LibreTexts libraries",
+          "license": "Mostly CC BY-NC-SA (non-commercial), or CC BY and other open licenses; some pages under the CK-12 Curriculum Materials License (educational use only: help.ck12.org/hc/en-us/articles/50990257420955), and some with no license given. Each book's Detailed Licensing page lists its pages' licenses. Converted to text by Almanac.",
+          "noncommercial": true,
+          "home": "https://math.libretexts.org",
+          "docs": 20831
+        },
+        {
+          "name": "LibreTexts Medicine",
+          "about": "Open textbooks in medicine from the LibreTexts libraries",
+          "license": "Mostly CC BY-NC-SA (non-commercial), or CC BY and other open licenses; some pages under the CK-12 Curriculum Materials License (educational use only: help.ck12.org/hc/en-us/articles/50990257420955), and some with no license given. Each book's Detailed Licensing page lists its pages' licenses. Converted to text by Almanac.",
+          "noncommercial": true,
+          "home": "https://med.libretexts.org",
+          "docs": 14696
+        },
+        {
+          "name": "LibreTexts Physics",
+          "about": "Open textbooks in physics from the LibreTexts libraries",
+          "license": "Mostly CC BY-NC-SA (non-commercial), or CC BY and other open licenses; some pages under the CK-12 Curriculum Materials License (educational use only: help.ck12.org/hc/en-us/articles/50990257420955), and some with no license given. Each book's Detailed Licensing page lists its pages' licenses. Converted to text by Almanac.",
+          "noncommercial": true,
+          "home": "https://phys.libretexts.org",
+          "docs": 11479
+        },
+        {
+          "name": "LibreTexts Social Sciences",
+          "about": "Open textbooks in social sciences from the LibreTexts libraries",
+          "license": "Mostly CC BY-NC-SA (non-commercial), or CC BY and other open licenses; some pages under the CK-12 Curriculum Materials License (educational use only: help.ck12.org/hc/en-us/articles/50990257420955), and some with no license given. Each book's Detailed Licensing page lists its pages' licenses. Converted to text by Almanac.",
+          "noncommercial": true,
+          "home": "https://socialsci.libretexts.org",
+          "docs": 33162
+        },
+        {
+          "name": "LibreTexts Statistics",
+          "about": "Open textbooks in statistics from the LibreTexts libraries",
+          "license": "Mostly CC BY-NC-SA (non-commercial), or CC BY and other open licenses; some pages under the CK-12 Curriculum Materials License (educational use only: help.ck12.org/hc/en-us/articles/50990257420955), and some with no license given. Each book's Detailed Licensing page lists its pages' licenses. Converted to text by Almanac.",
+          "noncommercial": true,
+          "home": "https://stats.libretexts.org",
+          "docs": 5984
+        },
+        {
+          "name": "LibreTexts Workforce",
+          "about": "Open textbooks in workforce from the LibreTexts libraries",
+          "license": "Mostly CC BY-NC-SA (non-commercial), or CC BY and other open licenses; some pages under the CK-12 Curriculum Materials License (educational use only: help.ck12.org/hc/en-us/articles/50990257420955), and some with no license given. Each book's Detailed Licensing page lists its pages' licenses. Converted to text by Almanac.",
+          "noncommercial": true,
+          "home": "https://workforce.libretexts.org",
+          "docs": 6934
+        }
+      ],
+      "size": 3515297792,
+      "sha256": "fb4cadfef7541c7865b5d3c8b6399f7df1e849f08bc7a7924adf89c5572ef5c7",
+      "parts": [
+        {
+          "url": "https://github.com/acmeyer/almanac/releases/download/pack-textbooks-full-2026-12/textbooks-full-2026-12.almanac.zst.001",
+          "size": 1815915782,
+          "sha256": "0bd4c8e197523a2a237eb1baa9e414b250b9f566947cef8a7ebff289308ce68b"
+        }
+      ]
+    },
+    {
+      "slug": "flying",
+      "name": "Flying",
+      "description": "How to fly a small airplane: the FAA's pilot handbooks, the AIM, weather, the rules for pilots, test standards and pilots' questions and answers",
+      "version": "2026-12",
+      "license": "Mostly public domain (U.S. government); also CC BY-SA",
+      "noncommercial": false,
+      "built": "2026-12-14",
+      "docs": 27543,
+      "passages": 144204,
+      "sources": [
+        {
+          "name": "FAA pilot handbooks and the AIM",
+          "about": "The Pilot's Handbook of Aeronautical Knowledge and the Airplane Flying Handbook, with their MOSAIC addenda; the Aviation Weather, Risk Management and Weight and Balance handbooks; the glider, weight-shift control and powered parachute handbooks and the Rotorcraft Flying Handbook (helicopters and gyroplanes); Plane Sense, on owning an aircraft; the Aeronautical Information Manual; and the Aeronautical Chart Users' Guide",
+          "license": "Public domain (U.S. government work, 17 U.S.C. 105)",
+          "noncommercial": false,
+          "home": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation",
+          "docs": 225
+        },
+        {
+          "name": "Balloon Flying Handbook",
+          "about": "The FAA's Balloon Flying Handbook (FAA-H-8083-11B), a document per chapter, and its two balloon safety tips",
+          "license": "Public domain (U.S. government work, 17 U.S.C. 105)",
+          "noncommercial": false,
+          "home": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/Balloon_Flying_Handbook",
+          "docs": 21
+        },
+        {
+          "name": "FAA test standards",
+          "about": "What the practical test checks: the Private Pilot Airplane ACS and its companion guide, and the recreational, sport and private pilot practical test standards for other aircraft",
+          "license": "Public domain (U.S. government work, 17 U.S.C. 105)",
+          "noncommercial": false,
+          "home": "https://www.faa.gov/training_testing/testing/acs",
+          "docs": 72
+        },
+        {
+          "name": "FAA pilot safety brochures",
+          "about": "The FAA Civil Aerospace Medical Institute's brochures on hypoxia, spatial disorientation, carbon monoxide, medications, fatigue, vision and other health matters for pilots",
+          "license": "Public domain (U.S. government work, 17 U.S.C. 105)",
+          "noncommercial": false,
+          "home": "https://www.faa.gov/pilots/safety/pilotsafetybrochures",
+          "docs": 27
+        },
+        {
+          "name": "Federal Aviation Regulations",
+          "about": "The rules for pilots and light aircraft, as of 2026-12-01: 14 CFR Part 1 (definitions), the Part 61 subparts for student, recreational, private and sport pilots, Part 68 (BasicMed), Part 91 subparts A-E (general operating and flight rules), Part 103 (ultralights) and 49 CFR Part 830 (reporting accidents)",
+          "license": "Public domain (U.S. government work, 17 U.S.C. 105)",
+          "noncommercial": false,
+          "home": "https://www.ecfr.gov",
+          "docs": 15
+        },
+        {
+          "name": "Stack Exchange: Aviation",
+          "about": "Questions and answers on flying, aircraft, airspace, weather and pilot training, with each post's author",
+          "license": "CC BY-SA 2.5, 3.0 or 4.0 by post date (stackoverflow.com/help/licensing)",
+          "noncommercial": false,
+          "home": "https://aviation.stackexchange.com",
+          "docs": 27183
+        }
+      ],
+      "size": 186257408,
+      "sha256": "058a75cee06e87dee52fb0f4af740bec1eecbdc5bd6d9fab59d8973c2b298644",
+      "parts": [
+        {
+          "url": "https://github.com/acmeyer/almanac/releases/download/pack-flying-2026-12/flying-2026-12.almanac.zst.001",
+          "size": 108330840,
+          "sha256": "4f8ff4c63ea6c91f1ce1728a41a60a2133349e393a5b9afffb4f0443c301cb9f"
+        }
+      ]
+    }
+  ]
+}

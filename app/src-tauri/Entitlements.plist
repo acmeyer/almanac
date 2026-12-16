@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <!-- The app and the almanac command load PDFium from Contents/Frameworks. Under the hardened
+       runtime, macOS loads only libraries signed by the same team, and an ad-hoc signature has
+       none, so without this PDFium never loads and PDFs can't be read. -->
+  <key>com.apple.security.cs.disable-library-validation</key>
+  <true/>
+  <!-- The microphone button: under the hardened runtime, an app can record only with this. -->
+  <key>com.apple.security.device.audio-input</key>
+  <true/>
+</dict>
+</plist>

@@ -1,0 +1,30 @@
+{
+  "name": "almanac-app",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Almanac's desktop app: the window, over the Rust commands in src-tauri",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "check": "tsc --noEmit",
+    "selftest": "node scripts/selftest.mjs",
+    "bundle": "node scripts/bundle.mjs",
+    "tauri": "tauri"
+  },
+  "dependencies": {
+    "@preact/signals": "2.12.0",
+    "@tauri-apps/api": "2.13.0",
+    "@tauri-apps/plugin-dialog": "2.9.0",
+    "@tauri-apps/plugin-opener": "2.7.3",
+    "dompurify": "3.5.1",
+    "marked": "18.4.1",
+    "preact": "11.3.0"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "2.13.1",
+    "typescript": "7.0.2",
+    "vite": "8.4.2"
+  }
+}

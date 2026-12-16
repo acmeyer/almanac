@@ -1,0 +1,57 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Almanac",
+  "identifier": "io.github.acmeyer.almanac",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "Almanac",
+        "width": 1120,
+        "height": 780,
+        "minWidth": 760,
+        "minHeight": 520,
+        "visible": false,
+        "titleBarStyle": "Overlay",
+        "hiddenTitle": true
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; connect-src ipc: http://ipc.localhost"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "category": "Productivity",
+    "shortDescription": "An AI assistant that runs entirely on your computer",
+    "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.icns", "icons/icon.ico"],
+    "resources": {
+      "../../LICENSE": "LICENSE",
+      "../../THIRD_PARTY_NOTICES.md": "THIRD_PARTY_NOTICES.md",
+      "../../engine/LLAMA_CPP_VENDOR_LICENSES.txt": "LLAMA_CPP_VENDOR_LICENSES.txt",
+      "../../engine/LLAMA_CPP_LICENSE.txt": "LLAMA_CPP_LICENSE.txt",
+      "../../engine/bin/PDFIUM_LICENSES.txt": "PDFIUM_LICENSES.txt"
+    },
+    "externalBin": ["../../engine/bin/llama-server"],
+    "macOS": {
+      "minimumSystemVersion": "13.3",
+      "frameworks": ["../../engine/bin/libpdfium.dylib"],
+      "signingIdentity": "-",
+      "entitlements": "./Entitlements.plist"
+    }
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDIyODg2REU1N0UxMTlENTAKUldSUW5SRis1VzJJSWdWcVlkQm9sVVVKRUpuRTBPaGNocnFPZG9RbzYxbWRmemxKaTkreDkwMlIK",
+      "endpoints": ["https://github.com/acmeyer/almanac/releases/latest/download/latest.json"],
+      "requireSignedVersion": true,
+      "windows": { "installMode": "passive" }
+    }
+  }
+}

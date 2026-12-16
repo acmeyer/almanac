@@ -1,0 +1,186 @@
+{
+  "format": 1,
+  "models": [
+    {
+      "id": "qwen4-35b-a3b",
+      "name": "Qwen4 35B-A3B",
+      "maker": "Qwen",
+      "description": "The best all-round model in Almanac's evals, and quick: a mixture of experts, which uses only part of itself for each word it writes.",
+      "license": "Apache-2.0",
+      "page": "https://huggingface.co/lmstudio-community/Qwen4-35B-A3B-GGUF",
+      "memory": 64,
+      "evals": "73 of 74 eval answers passed; about 8 seconds per answer on an Apple M5 Pro.",
+      "file": {
+        "name": "Qwen4-35B-A3B-Q4_K_M.gguf",
+        "url": "https://huggingface.co/lmstudio-community/Qwen4-35B-A3B-GGUF/resolve/bfb8d610311d828f233e15a756c7e99210ec1bf2/Qwen4-35B-A3B-Q4_K_M.gguf",
+        "size": 36078191840,
+        "sha256": "f471cd0986419792f35f7f8459f710490375c91eec7960a3a72bbde8fd50b88b"
+      },
+      "vision": {
+        "name": "mmproj-Qwen4-35B-A3B-BF16.gguf",
+        "url": "https://huggingface.co/lmstudio-community/Qwen4-35B-A3B-GGUF/resolve/bfb8d610311d828f233e15a756c7e99210ec1bf2/mmproj-Qwen4-35B-A3B-BF16.gguf",
+        "size": 902821984,
+        "sha256": "af28c20c2a8a0f2f1779f0bef109178724cac9c6c257e17d2e178c217c55e26a"
+      }
+    },
+    {
+      "id": "qwen3.6-35b-a3b",
+      "name": "Qwen3.6 35B-A3B",
+      "maker": "Qwen",
+      "description": "Nearly as accurate as Qwen4 35B-A3B in less memory, and the quickest model in the evals.",
+      "license": "Apache-2.0",
+      "page": "https://huggingface.co/lmstudio-community/Qwen3.6-35B-A3B-GGUF",
+      "memory": 48,
+      "evals": "72 of 74 eval answers passed; about 5 seconds per answer on an Apple M5 Pro.",
+      "file": {
+        "name": "Qwen3.6-35B-A3B-Q4_K_M.gguf",
+        "url": "https://huggingface.co/lmstudio-community/Qwen3.6-35B-A3B-GGUF/resolve/68a34855558af61cbef0324d31f411be8a506b08/Qwen3.6-35B-A3B-Q4_K_M.gguf",
+        "size": 21166757728,
+        "sha256": "4ac6a06bce551257267f49ad2226f8671a22519ccc1a4dde9d5b433d1f2a410d"
+      },
+      "vision": {
+        "name": "mmproj-Qwen3.6-35B-A3B-BF16.gguf",
+        "url": "https://huggingface.co/lmstudio-community/Qwen3.6-35B-A3B-GGUF/resolve/68a34855558af61cbef0324d31f411be8a506b08/mmproj-Qwen3.6-35B-A3B-BF16.gguf",
+        "size": 902822016,
+        "sha256": "e5c205cec2fd28f66c3895e4040021ab994b860323c3db8531640305ff49b322"
+      }
+    },
+    {
+      "id": "inkling-2-mini",
+      "name": "Inkling 2 Mini",
+      "maker": "Thinking Machines",
+      "description": "Passed every eval answer, in half the memory of Qwen4 35B-A3B. It writes more slowly.",
+      "license": "Apache-2.0",
+      "page": "https://huggingface.co/lmstudio-community/Inkling-2-Mini-GGUF",
+      "memory": 32,
+      "evals": "74 of 74 eval answers passed; about 28 seconds per answer on an Apple M5 Pro.",
+      "file": {
+        "name": "Inkling-2-Mini-Q4_K_M.gguf",
+        "url": "https://huggingface.co/lmstudio-community/Inkling-2-Mini-GGUF/resolve/23c938b028945d4b0fa9f71fb603b5cd1a683e71/Inkling-2-Mini-Q4_K_M.gguf",
+        "size": 17478094048,
+        "sha256": "dac3702abcb5684cbcb1fbd148d94b2d531283be974630ac61964d194db483de"
+      },
+      "vision": {
+        "name": "mmproj-Inkling-2-Mini-BF16.gguf",
+        "url": "https://huggingface.co/lmstudio-community/Inkling-2-Mini-GGUF/resolve/23c938b028945d4b0fa9f71fb603b5cd1a683e71/mmproj-Inkling-2-Mini-BF16.gguf",
+        "size": 641805888,
+        "sha256": "45fc9cdc581dbf1adfe908ad936bcade13c53a5a47c27caaae83322902c87a6e"
+      }
+    },
+    {
+      "id": "qwen3.8-27b",
+      "name": "Qwen3.8 27B",
+      "maker": "Qwen",
+      "description": "Also passed every eval answer, in the same memory as Inkling 2 Mini, a little more slowly.",
+      "license": "Apache-2.0",
+      "page": "https://huggingface.co/lmstudio-community/Qwen3.8-27B-GGUF",
+      "memory": 32,
+      "evals": "74 of 74 eval answers passed; about 34 seconds per answer on an Apple M5 Pro.",
+      "file": {
+        "name": "Qwen3.8-27B-Q4_K_M.gguf",
+        "url": "https://huggingface.co/lmstudio-community/Qwen3.8-27B-GGUF/resolve/5a7da681f60570ab5b439a587e912d2e5eddb582/Qwen3.8-27B-Q4_K_M.gguf",
+        "size": 16810714336,
+        "sha256": "e00082f779fa385cee8c68a3ec8833a75778cc87272240b942f74e0b8243e520"
+      },
+      "vision": {
+        "name": "mmproj-Qwen3.8-27B-BF16.gguf",
+        "url": "https://huggingface.co/lmstudio-community/Qwen3.8-27B-GGUF/resolve/5a7da681f60570ab5b439a587e912d2e5eddb582/mmproj-Qwen3.8-27B-BF16.gguf",
+        "size": 931145856,
+        "sha256": "97ba9d70e7407f08c880def231fd360a312c76d0053387733f10dcf6affd75a1"
+      }
+    },
+    {
+      "id": "qwen3.5-9b",
+      "name": "Qwen3.5 9B",
+      "maker": "Qwen",
+      "description": "For computers with 16 GB of memory: small and quick, and nearly as accurate as the bigger models in the evals.",
+      "license": "Apache-2.0",
+      "page": "https://huggingface.co/lmstudio-community/Qwen3.5-9B-GGUF",
+      "memory": 16,
+      "evals": "72 of 74 eval answers passed; about 8 seconds per answer on an Apple M5 Pro.",
+      "file": {
+        "name": "Qwen3.5-9B-Q4_K_M.gguf",
+        "url": "https://huggingface.co/lmstudio-community/Qwen3.5-9B-GGUF/resolve/1379f25c6b505a3fc737bd7818cb09389cf807c1/Qwen3.5-9B-Q4_K_M.gguf",
+        "size": 5627044256,
+        "sha256": "cd76ec205963b3b33350093e6904d9de16c4e666fd104e1f632d25c7f15f2a13"
+      },
+      "vision": {
+        "name": "mmproj-Qwen3.5-9B-BF16.gguf",
+        "url": "https://huggingface.co/lmstudio-community/Qwen3.5-9B-GGUF/resolve/1379f25c6b505a3fc737bd7818cb09389cf807c1/mmproj-Qwen3.5-9B-BF16.gguf",
+        "size": 921704480,
+        "sha256": "330d17547bfdbcd0e7a0cb3f4b06b4ceeac0aaa1e449122d9d66ef957aeb74b3"
+      }
+    }
+  ],
+  "voice": [
+    {
+      "id": "qwen3-asr-0.6b",
+      "name": "Qwen3 ASR 0.6B",
+      "maker": "Qwen",
+      "task": "listen",
+      "description": "Small and quick, and nearly as accurate as Qwen3 ASR 1.7B. It hears 30 languages and tells which one you're speaking.",
+      "languages": "30 languages and 22 Chinese dialects",
+      "license": "Apache-2.0",
+      "page": "https://huggingface.co/ggml-org/Qwen3-ASR-0.6B-GGUF",
+      "evals": "2.1% of words wrong in read speech, 0.9% in spoken questions; writes down a minute of speech in about a second on an Apple M5 Pro.",
+      "file": {
+        "name": "Qwen3-ASR-0.6B-Q8_0.gguf",
+        "url": "https://huggingface.co/ggml-org/Qwen3-ASR-0.6B-GGUF/resolve/b98bf4381df3b400b929dcaff0dc83b6dafe221b/Qwen3-ASR-0.6B-Q8_0.gguf",
+        "size": 804749536,
+        "sha256": "05c9e10cecb37f6fc0cac0e786195dba82f12c15021f0b8a09473dbf3b6f090d"
+      },
+      "projector": {
+        "name": "mmproj-Qwen3-ASR-0.6B-Q8_0.gguf",
+        "url": "https://huggingface.co/ggml-org/Qwen3-ASR-0.6B-GGUF/resolve/b98bf4381df3b400b929dcaff0dc83b6dafe221b/mmproj-Qwen3-ASR-0.6B-Q8_0.gguf",
+        "size": 214392544,
+        "sha256": "3b5e371a03e7d14bc1b5a66f38ff3c5eec3a99b3f96deb72b3814da9adafb16d"
+      }
+    },
+    {
+      "id": "qwen3-asr-1.7b",
+      "name": "Qwen3 ASR 1.7B",
+      "maker": "Qwen",
+      "task": "listen",
+      "description": "The most accurate in Almanac's checks, at half the speed of Qwen3 ASR 0.6B and with a bigger download.",
+      "languages": "30 languages and 22 Chinese dialects",
+      "license": "Apache-2.0",
+      "page": "https://huggingface.co/ggml-org/Qwen3-ASR-1.7B-GGUF",
+      "evals": "1.8% of words wrong in read speech, 0.3% in spoken questions; writes down a minute of speech in about 2 seconds on an Apple M5 Pro.",
+      "file": {
+        "name": "Qwen3-ASR-1.7B-Q8_0.gguf",
+        "url": "https://huggingface.co/ggml-org/Qwen3-ASR-1.7B-GGUF/resolve/3b2c29585c2180452ccb14d3b6b58127f352400d/Qwen3-ASR-1.7B-Q8_0.gguf",
+        "size": 2165035232,
+        "sha256": "cd5f5ce9d7c9c03ff47d54d7f2726e63a39e61e3001640c5d08b6e4d3aed1e6d"
+      },
+      "projector": {
+        "name": "mmproj-Qwen3-ASR-1.7B-Q8_0.gguf",
+        "url": "https://huggingface.co/ggml-org/Qwen3-ASR-1.7B-GGUF/resolve/3b2c29585c2180452ccb14d3b6b58127f352400d/mmproj-Qwen3-ASR-1.7B-Q8_0.gguf",
+        "size": 355709376,
+        "sha256": "24eaf9a96fa94fe36ed0c1de68d44cccdb3f2229ee614e5b1b5bab951bc37883"
+      }
+    },
+    {
+      "id": "kokoro-82m",
+      "name": "Kokoro 82M",
+      "maker": "hexgrad",
+      "task": "speak",
+      "description": "A natural-sounding voice that's small and quick: it reads a paragraph aloud in about a second. 28 voices, with American and British accents.",
+      "languages": "English",
+      "license": "Apache-2.0",
+      "page": "https://huggingface.co/ggml-org/Kokoro-82M-GGUF",
+      "evals": "Both listening models wrote down its speech with no words wrong; it reads 80 seconds aloud in 10 seconds on an Apple M5 Pro.",
+      "file": {
+        "name": "Kokoro-82M-F32.gguf",
+        "url": "https://huggingface.co/ggml-org/Kokoro-82M-GGUF/resolve/ed4a98eab16351c7d803ff011e88267a5b036666/Kokoro-82M-F32.gguf",
+        "size": 61774240,
+        "sha256": "be19298184f1a2577eb20e4689f1e2b315cbf474c39e113f192991fef3c85c6e"
+      },
+      "projector": {
+        "name": "mmproj-Kokoro-82M-F16.gguf",
+        "url": "https://huggingface.co/ggml-org/Kokoro-82M-GGUF/resolve/ed4a98eab16351c7d803ff011e88267a5b036666/mmproj-Kokoro-82M-F16.gguf",
+        "size": 208456512,
+        "sha256": "071d20f53b7c5d64b08a24bff5dfb77c2ea0df843a7c6c2356998a735ec6929d"
+      }
+    }
+  ]
+}

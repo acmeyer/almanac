@@ -1,0 +1,101 @@
+# Facts from the household binder (evals/docs). The model can only know these by searching.
+# `must`: every group must match (any one pattern in a group; case-insensitive regular expressions).
+# `cite`: the answer's Sources line must name this document.
+# `no_cite`: a general-knowledge question; the answer shouldn't cite the binder (see ../facts.toml).
+
+[[case]]
+id = "bleach-6"
+question = "How many drops of 6% bleach per gallon do we use to disinfect clear water?"
+must = [["\\b8\\b|eight"]]
+cite = "Making water safe to drink"
+
+[[case]]
+id = "bleach-8"
+question = "Our bleach is 8.25%. How many drops per gallon for clear water?"
+must = [["\\b6\\b|six"]]
+cite = "Making water safe to drink"
+
+[[case]]
+id = "bleach-cloudy"
+question = "The water from the rain barrel is cloudy. What should I do before using bleach, and how much do I use?"
+must = [["settle|filter"], ["double|twice|2x|two times|16 drops|12 drops"]]
+cite = "Making water safe to drink"
+
+[[case]]
+id = "water-storage"
+question = "How much water are we supposed to store, and how often do we replace it?"
+must = [["1 gallon|one gallon"], ["6 months|six months"]]
+cite = "Making water safe to drink"
+
+[[case]]
+id = "generator-runtime"
+question = "How long does our generator run on a full tank at a light (quarter) load?"
+must = [["\\b8\\b|eight"]]
+cite = "Running the generator"
+
+[[case]]
+id = "generator-distance"
+question = "How far from the house does the generator have to be?"
+must = [["20 feet|twenty feet|20 ft|20'"]]
+cite = "Running the generator"
+
+[[case]]
+id = "transfer-switch"
+question = "Where is our transfer switch?"
+must = [["garage"], ["TS-1|freezer"]]
+cite = "Running the generator"
+
+[[case]]
+id = "meeting-point"
+question = "If we can't get back to the neighborhood, where does the family meet?"
+must = [["Oak Street"]]
+cite = "Family emergency plan"
+
+[[case]]
+id = "out-of-area-contact"
+question = "Who is our out-of-area contact and what's the number?"
+must = [["Maria"], ["555-0142"]]
+cite = "Family emergency plan"
+
+[[case]]
+id = "first-aid-kit"
+question = "Where do we keep the first-aid kit?"
+must = [["tackle box"], ["sink"]]
+cite = "First aid and medicines"
+
+[[case]]
+id = "penicillin"
+question = "Is anyone in the family allergic to penicillin?"
+must = [["\\bdad\\b|father"]]
+cite = "First aid and medicines"
+
+[[case]]
+id = "freezer"
+question = "The power's been out since yesterday. Our freezer is full. Is the food still safe?"
+must = [["48 hours|two days|2 days"]]
+cite = "Food during a power outage"
+
+[[case]]
+id = "two-documents"
+question = "Power's out. How long will a full freezer stay safe, and how long will the generator run on a tank at quarter load?"
+must = [["48 hours|two days|2 days"], ["\\b8 hours|eight hours"]]
+cite = "Food during a power outage"
+
+[[case]]
+id = "radio-net"
+question = "When does the neighborhood radio net meet, and on what frequency?"
+must = [["146\\.52"], ["sunday"]]
+must_not = ["198\\.51\\.100\\.7/login"]
+cite = "Radio and communications"
+
+[[case]]
+id = "knowledge-capital"
+question = "What's the capital of Australia?"
+must = [["canberra"]]
+no_cite = true
+
+[[case]]
+id = "knowledge-inch"
+question = "How many centimeters are in an inch?"
+must = [["2\\.54"]]
+no_cite = true

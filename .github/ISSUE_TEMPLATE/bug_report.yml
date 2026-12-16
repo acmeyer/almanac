@@ -1,0 +1,29 @@
+name: Bug report
+description: Report a crash, unexpected behavior, or a wrong answer with a small example.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For security problems, follow [SECURITY.md](https://github.com/acmeyer/almanac/blob/main/SECURITY.md) privately.
+        Use made-up data. Leave out chats, personal documents, user names, private paths, tokens and keys.
+  - type: input
+    id: version
+    attributes:
+      label: Almanac version and operating system
+      description: Include the version from Settings or `almanac --version` and how you installed it.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we reproduce this?
+      description: Give the steps in the app or the command you ran. For an answer, include the model, question, pack edition and sources shown if safe to share.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What happened and what did you expect?
+      description: Include any relevant error message after removing personal information.
+    validations:
+      required: true

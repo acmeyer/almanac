@@ -1,0 +1,92 @@
+# Food and homesteading: Q&A sites, recipes and the USDA canning guide.
+slug = "food"
+name = "Food and homesteading"
+description = "Cooking, recipes, preserving, gardening, homebrewing and animals"
+version = "2026-12"
+license = "CC BY-SA (Stack Exchange, Wikibooks), public domain (USDA, Public Domain Recipes)"
+
+[[sources]]
+name = "Stack Exchange: Seasoned Advice"
+about = "Questions and answers on cooking, with each post's author"
+license = "CC BY-SA 2.5, 3.0 or 4.0 by post date (stackoverflow.com/help/licensing)"
+home = "https://cooking.stackexchange.com"
+url = "https://download.kiwix.org/zim/stack_exchange/cooking.stackexchange.com_en_all_2026-10.zim"
+sha256 = "b5dc3a79b681be1afea32dd65e837c604e7dd7072f51622414a7a1d61fc52541"
+link = "https://cooking.stackexchange.com/{path}"
+include = ["^questions/[0-9]+/"]
+drop = [".s-user-card--rep", ".s-user-card--awards", ".s-avatar", ".votecell", ".comment-score", ".comment-actions", ".user-gravatar32", ".post-taglist"]
+
+[[sources]]
+name = "Stack Exchange: Gardening & Landscaping"
+about = "Questions and answers on growing food and plants, with each post's author"
+license = "CC BY-SA 2.5, 3.0 or 4.0 by post date (stackoverflow.com/help/licensing)"
+home = "https://gardening.stackexchange.com"
+url = "https://download.kiwix.org/zim/stack_exchange/gardening.stackexchange.com_en_all_2026-10.zim"
+sha256 = "8079b77ba40d830c31cdfa0e3f43a100e9d9488d856b10ffb3aca4e829594e6e"
+link = "https://gardening.stackexchange.com/{path}"
+include = ["^questions/[0-9]+/"]
+drop = [".s-user-card--rep", ".s-user-card--awards", ".s-avatar", ".votecell", ".comment-score", ".comment-actions", ".user-gravatar32", ".post-taglist"]
+
+[[sources]]
+name = "Stack Exchange: Homebrewing"
+about = "Questions and answers on brewing beer, wine, cider and mead, with each post's author"
+license = "CC BY-SA 2.5, 3.0 or 4.0 by post date (stackoverflow.com/help/licensing)"
+home = "https://homebrew.stackexchange.com"
+url = "https://download.kiwix.org/zim/stack_exchange/homebrew.stackexchange.com_en_all_2026-10.zim"
+sha256 = "d7598765626dd1f8c556173e76720aabbeecf2f2fbdf95f96ed78863032ea07c"
+link = "https://homebrew.stackexchange.com/{path}"
+include = ["^questions/[0-9]+/"]
+drop = [".s-user-card--rep", ".s-user-card--awards", ".s-avatar", ".votecell", ".comment-score", ".comment-actions", ".user-gravatar32", ".post-taglist"]
+
+[[sources]]
+name = "Stack Exchange: Pets"
+about = "Questions and answers on keeping animals, with each post's author"
+license = "CC BY-SA 2.5, 3.0 or 4.0 by post date (stackoverflow.com/help/licensing)"
+home = "https://pets.stackexchange.com"
+url = "https://download.kiwix.org/zim/stack_exchange/pets.stackexchange.com_en_all_2026-10.zim"
+sha256 = "254999358d964a0cb851731456d56b4f7a5e4be11a3ea9c0e8e84f58604d69fe"
+link = "https://pets.stackexchange.com/{path}"
+include = ["^questions/[0-9]+/"]
+drop = [".s-user-card--rep", ".s-user-card--awards", ".s-avatar", ".votecell", ".comment-score", ".comment-actions", ".user-gravatar32", ".post-taglist"]
+
+[[sources]]
+name = "Public Domain Recipes"
+about = "Recipes contributed to the public domain"
+license = "Public domain: the site says all its recipes are public domain, and releases the site under the Unlicense"
+home = "https://publicdomainrecipes.com"
+url = "https://download.kiwix.org/zim/zimit/publicdomainrecipes.com_en_all_2026-11.zim"
+sha256 = "dc1593da2f990c31b583b4d00e3219d8efae6f2f1f51629f2d3d5a79d4984839"
+link = "https://{path}"
+include = ["^publicdomainrecipes\\.com/"]
+# Tag pages only list recipes by name.
+exclude = ["^publicdomainrecipes\\.com/tags/"]
+
+[[sources]]
+name = "Wikibooks Cookbook"
+about = "Wikibooks' cookbook: recipes, ingredients, techniques and cuisines"
+license = "CC BY-SA 4.0, Wikibooks contributors"
+home = "https://en.wikibooks.org/wiki/Cookbook:Table_of_Contents"
+url = "https://download.kiwix.org/zim/wikibooks/wikibooks_en_all_nopic_2026-10.zim"
+sha256 = "bda3410005656daeb523c81774e151b750cd5a8828f081ded0848cd7fdccba7c"
+link = "https://en.wikibooks.org/wiki/{path}"
+include = ["^Cookbook:"]
+
+[[sources]]
+name = "USDA Complete Guide to Home Canning"
+about = "Safe canning of fruit, tomatoes, vegetables, meat and pickles, and avoiding botulism"
+license = "Public domain (USDA)"
+home = "https://nchfp.uga.edu/resources/category/usda-guide"
+url = "https://download.kiwix.org/zim/other/usda-2015_en_2025-04.zim"
+sha256 = "089738e934f54c3b0343a01b1d93364b953d9fd40f53f62d0656973340cc4081"
+link = "https://nchfp.uga.edu/resources/category/usda-guide"
+types = ["application/pdf"]
+
+[sources.titles]
+"files/INTRO_HomeCanrev0715.pdf" = "USDA Complete Guide to Home Canning: Introduction"
+"files/GUIDE01_HomeCan_rev0715.pdf" = "USDA Home Canning Guide 1: Principles of Home Canning"
+"files/GUIDE02_HomeCan_rev0715.pdf" = "USDA Home Canning Guide 2: Fruit and Fruit Products"
+"files/GUIDE03_HomeCan_rev0715.pdf" = "USDA Home Canning Guide 3: Tomatoes and Tomato Products"
+"files/GUIDE04_HomeCan_rev0715.pdf" = "USDA Home Canning Guide 4: Vegetables and Vegetable Products"
+"files/GUIDE05_HomeCan_rev0715.pdf" = "USDA Home Canning Guide 5: Poultry, Red Meats and Seafoods"
+"files/GUIDE06_HomeCan_rev0715.pdf" = "USDA Home Canning Guide 6: Fermented Foods and Pickled Vegetables"
+"files/GUIDE07_HomeCan_rev0715.pdf" = "USDA Home Canning Guide 7: Jams and Jellies"

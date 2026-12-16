@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3A7D69"/>
+      <stop offset="1" stop-color="#1D4A3E"/>
+    </linearGradient>
+    <linearGradient id="moon" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FBF3DF"/>
+      <stop offset="1" stop-color="#EAD9B0"/>
+    </linearGradient>
+    <mask id="cut">
+      <rect width="1024" height="1024" fill="#fff"/>
+      <circle cx="604" cy="404" r="200" fill="#000"/>
+    </mask>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#000" flood-opacity="0.28"/>
+    </filter>
+  </defs>
+  <rect x="100" y="100" width="824" height="824" rx="186" fill="url(#bg)" filter="url(#shadow)"/>
+  <circle cx="500" cy="500" r="236" fill="url(#moon)" mask="url(#cut)"/>
+  <path d="M700 270 L716 314 L760 330 L716 346 L700 390 L684 346 L640 330 L684 314 Z" fill="#FBF3DF"/>
+  <path d="M760 470 L768 492 L790 500 L768 508 L760 530 L752 508 L730 500 L752 492 Z" fill="#FBF3DF" opacity="0.85"/>
+</svg>

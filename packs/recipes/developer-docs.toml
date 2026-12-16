@@ -1,0 +1,2223 @@
+# Developer docs: DevDocs references (devdocs.io) as Kiwix publishes them, and Stack Exchange Q&A.
+# Left out for copyright: gnuplot (its license withholds the right to distribute modified
+# versions), Tailwind CSS (its documentation isn't under an open license) and the POSIX man pages.
+slug = "developer-docs"
+name = "Developer docs"
+description = "Reference documentation for about 240 programming languages, libraries and tools, and Q&A on Linux, servers and computers"
+version = "2026-12"
+license = "Each reference keeps its project's license (most are open licenses such as MIT, Apache, CC BY or CC BY-SA); Stack Exchange posts are CC BY-SA"
+
+[[sources]]
+name = "DevDocs: Angular"
+about = "Angular reference documentation"
+license = "Super-powered by Google ©2010–2025. Code licensed under an MIT-style License. Documentation licensed under CC BY 4.0."
+home = "https://angular.dev/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_angular_2026-08.zim"
+sha256 = "939ef8a328594f7baa277f0484058d544a5d49183c7c0eabd83a251bfc63f435"
+link = "https://devdocs.io/angular/{path}"
+
+[[sources]]
+name = "DevDocs: Angular.js"
+about = "Angular.js reference documentation"
+license = "© 2010–2020 Google, Inc. Licensed under the Creative Commons Attribution License 3.0."
+home = "https://devdocs.io"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_angularjs_2026-10.zim"
+sha256 = "6f90b46064eeb4bb3a183f8408bc9a84ba298e60ae6279fd7ea15bf7a0a9d039"
+link = "https://devdocs.io/angularjs/{path}"
+
+[[sources]]
+name = "DevDocs: Ansible"
+about = "Ansible reference documentation"
+license = "© 2012–2018 Michael DeHaan © 2018–2025 Red Hat, Inc. Licensed under the GNU General Public License version 3."
+home = "https://www.ansible.com/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_ansible_2026-10.zim"
+sha256 = "b5b124f507a5e27e5ee45e5480e8cb38830f066ff37b69eaa0c46ab3e666e0e4"
+link = "https://devdocs.io/ansible/{path}"
+
+[[sources]]
+name = "DevDocs: Apache HTTP Server"
+about = "Apache HTTP Server reference documentation"
+license = "© 2018 The Apache Software Foundation Licensed under the Apache License, Version 2.0."
+home = "https://httpd.apache.org/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_apache-http-server_2026-10.zim"
+sha256 = "e0c8bb45e9e7040cdf9ddd0d75e47aaabde1782c9cd71d6c68c17318a97b1ed5"
+link = "https://devdocs.io/apache_http_server/{path}"
+
+[[sources]]
+name = "DevDocs: Apache Pig"
+about = "Apache Pig reference documentation"
+license = "© 2007–2017 Apache Software Foundation Licensed under the Apache Software License version 2.0."
+home = "https://pig.apache.org/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_apache-pig_2026-10.zim"
+sha256 = "131e3dd861829d98ecbd82291eadb2334086dfeca94bec36c4ca31a1149177d2"
+link = "https://devdocs.io/apache_pig/{path}"
+
+[[sources]]
+name = "DevDocs: Astro"
+about = "Astro reference documentation"
+license = "© 2021 Fred K. Schott Licensed under the MIT License."
+home = "https://docs.astro.build/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_astro_2026-10.zim"
+sha256 = "82a624e1c2999d5dce062207e852eb84ae5114b4ff7ac5234397af63b777495d"
+link = "https://devdocs.io/astro/{path}"
+
+[[sources]]
+name = "DevDocs: Async"
+about = "Async reference documentation"
+license = "© 2010–2018 Caolan McMahon Licensed under the MIT License."
+home = "https://caolan.github.io/async/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_async_2026-05.zim"
+sha256 = "29ba6b44cb0d05c0dfbeee301f1ec1e658a6fc209e24f6ba37574d6e7f548b31"
+link = "https://devdocs.io/async/{path}"
+
+[[sources]]
+name = "DevDocs: Axios"
+about = "Axios reference documentation"
+license = "© 2020-present John Jakob \"Jake\" Sarjeant Licensed under the MIT License."
+home = "https://axios.rest/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_axios_2026-11.zim"
+sha256 = "c17a3eb76b5255502914586ca6729f45b6072bcf9def63e2e6adfca999622ac5"
+link = "https://devdocs.io/axios/{path}"
+
+[[sources]]
+name = "DevDocs: Babel"
+about = "Babel reference documentation"
+license = "© 2014-present Sebastian McKenzie Licensed under the MIT License."
+home = "https://babeljs.io/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_babel_2026-10.zim"
+sha256 = "6b9c621df925525d391e952366ac54313873877fc81f7356b436614b3671f510"
+link = "https://devdocs.io/babel/{path}"
+
+[[sources]]
+name = "DevDocs: Backbone.js"
+about = "Backbone.js reference documentation"
+license = "© 2010–2024 Jeremy Ashkenas, DocumentCloud Licensed under the MIT License."
+home = "https://backbonejs.org/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_backbone_2026-10.zim"
+sha256 = "636839614a8f5e5b1ba8185464cdfb1100c20488cd44d3d35e4581f2e543a122"
+link = "https://devdocs.io/backbone/{path}"
+
+[[sources]]
+name = "DevDocs: Bash"
+about = "Bash reference documentation"
+license = "Copyright © 2000, 2001, 2002, 2007, 2008 Free Software Foundation, Inc. Licensed under the GNU Free Documentation License."
+home = "https://www.gnu.org/software/bash/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_bash_2026-10.zim"
+sha256 = "ea4afb04ddf90f31363829ef9fa2485405dc05bd1fc62b4626245fe70c24735d"
+link = "https://devdocs.io/bash/{path}"
+
+[[sources]]
+name = "DevDocs: Bazel"
+about = "Bazel reference documentation"
+license = "Licensed under the Creative Commons Attribution 4.0 License, and code samples are licensed under the Apache 2.0 License."
+home = "https://devdocs.io"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_bazel_2026-10.zim"
+sha256 = "0b568358b3a29883182855e6378448382f50e96ff18ee716d1c13fd0cb061eec"
+link = "https://devdocs.io/bazel/{path}"
+
+[[sources]]
+name = "DevDocs: Bluebird"
+about = "Bluebird reference documentation"
+license = "© 2013–2018 Petka Antonov Licensed under the MIT License."
+home = "http://bluebirdjs.com/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_bluebird_2026-10.zim"
+sha256 = "1b72e9091f2486d3fa9892585c34d9a7e0c0348f2bcd5cb5be28c0eb39331812"
+link = "https://devdocs.io/bluebird/{path}"
+
+[[sources]]
+name = "DevDocs: Bootstrap"
+about = "Bootstrap reference documentation"
+license = "© 2011–2026 The Bootstrap Authors Code licensed under the MIT License. Documentation licensed under the Creative Commons Attribution License v3.0."
+home = "https://getbootstrap.com/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_bootstrap_2026-10.zim"
+sha256 = "063b1d370ea238e2d0aef48da68cb87808f464c0bb3c3c5166421c732e9b7851"
+link = "https://devdocs.io/bootstrap/{path}"
+
+[[sources]]
+name = "DevDocs: Bottle"
+about = "Bottle reference documentation"
+license = "© 2009–2017 Marcel Hellkamp Licensed under the MIT License."
+home = "https://bottlepy.org/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_bottle_2026-10.zim"
+sha256 = "25d1824d011199639b72e3f4531823ad1353e9be5f06843a69750efd9e3e46bb"
+link = "https://devdocs.io/bottle/{path}"
+
+[[sources]]
+name = "DevDocs: Bower"
+about = "Bower reference documentation"
+license = "© 2018 Bower contributors Licensed under the MIT License."
+home = "https://bower.io/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_bower_2026-10.zim"
+sha256 = "41d35bdbe568e7b377c2f04a12307085804f654c43bbdfdcd9f74304c313130f"
+link = "https://devdocs.io/bower/{path}"
+
+[[sources]]
+name = "DevDocs: Support Tables"
+about = "Support Tables reference documentation"
+license = "© 2020 Alexis Deveria Licensed under the Creative Commons Attribution 4.0 International License."
+home = "https://devdocs.io"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_browser-support-tables_2026-10.zim"
+sha256 = "e59538b996f88fea8973563f77b28f56adc1509d46f947413724f8cf27591343"
+link = "https://devdocs.io/browser_support_tables/{path}"
+
+[[sources]]
+name = "DevDocs: Bun"
+about = "Bun reference documentation"
+license = "© bun.com, oven-sh, Jarred Sumner Licensed under the MIT License."
+home = "https://bun.com/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_bun_2026-10.zim"
+sha256 = "6e178e194901941d795c11732a138fee6b94f6baa6199c411e6210bd71d53240"
+link = "https://devdocs.io/bun/{path}"
+
+[[sources]]
+name = "DevDocs: C"
+about = "C reference documentation"
+license = "© cppreference.com Licensed under the Creative Commons Attribution-ShareAlike Unported License v3.0."
+home = "https://devdocs.io"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_c_2026-10.zim"
+sha256 = "5b5c00cd83c0cbfc7e89220721afbbc15ce82210d62229ac3639a169a3352431"
+link = "https://devdocs.io/c/{path}"
+
+[[sources]]
+name = "DevDocs: CakePHP"
+about = "CakePHP reference documentation"
+license = "© 2005–present The Cake Software Foundation, Inc. Licensed under the MIT License. CakePHP is a registered trademark of Cake Software Foundation, Inc. We are not endorsed by or affiliated with CakePHP."
+home = "https://cakephp.org/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_cakephp_2026-05.zim"
+sha256 = "774feef2946f602b5eb1c232d13028a508fbb4c7fa290b4bc85dd24677fa3f83"
+link = "https://devdocs.io/cakephp/{path}"
+
+[[sources]]
+name = "DevDocs: Celery"
+about = "Celery reference documentation"
+license = "Copyright © 2017-2026 Asif Saif Uddin, core team & contributors. All rights reserved. Celery is licensed under The BSD License (3 Clause, also known as the new BSD license). The license is an OSI approved Open Source license and is GPL-compatible."
+home = "https://docs.celeryq.dev"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_celery_2026-10.zim"
+sha256 = "8aaac84a489e5a53edf3f1243d97d74c9b64fc93766ad128a7da2d904636a1d6"
+link = "https://devdocs.io/celery/{path}"
+
+[[sources]]
+name = "DevDocs: Chai"
+about = "Chai reference documentation"
+license = "© 2011–2026 Chai.js Assertion Library Licensed under the MIT License."
+home = "https://www.chaijs.com/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_chai_2026-10.zim"
+sha256 = "0fcc73f29e6d6fb55b798ac0cb40b8b957f1cc038999ff0488c2810931d4b58c"
+link = "https://devdocs.io/chai/{path}"
+
+[[sources]]
+name = "DevDocs: Chef"
+about = "Chef reference documentation"
+license = "© Chef Software, Inc. Licensed under the Creative Commons Attribution 3.0 Unported License. The Chef™ Mark and Chef Logo are either registered trademarks/service marks or trademarks/service marks of Chef, in the United States and other countries and are used with Chef Inc's permission. We are not affiliated with, endorsed or sponsored by Chef Inc."
+home = "https://www.chef.io/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_chef_2026-10.zim"
+sha256 = "a5aee8dc25a29a57eca8ea6e48895828f38537e87437c5ef1a2d224f57ce7491"
+link = "https://devdocs.io/chef/{path}"
+
+[[sources]]
+name = "DevDocs: click"
+about = "click reference documentation"
+license = "© Copyright 2014 Pallets. Licensed under the BSD 3-Clause License. We are not supported nor endorsed by Pallets."
+home = "https://click.palletsprojects.com/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_click_2026-10.zim"
+sha256 = "aeb0dbf9eed108644c1e16a1a8dcf0f73609084714bce5be8adb6adf65593ffb"
+link = "https://devdocs.io/click/{path}"
+
+[[sources]]
+name = "DevDocs: Clojure"
+about = "Clojure reference documentation"
+license = "© Rich Hickey Licensed under the Eclipse Public License 1.0."
+home = "https://clojure.org"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_clojure_2026-08.zim"
+sha256 = "8fa6a6a41cc70b6d75856179bf29c5d66f8910ec31ef9347aef8eeb142ae0b6e"
+link = "https://devdocs.io/clojure/{path}"
+
+[[sources]]
+name = "DevDocs: CMake"
+about = "CMake reference documentation"
+license = "© 2000–2026 Kitware, Inc. and Contributors Licensed under the BSD 3-clause License."
+home = "https://cmake.org/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_cmake_2026-10.zim"
+sha256 = "4e63b77c6193b30e73863a15f6db1ff2fd257b8cc630288a507c4c1164a35667"
+link = "https://devdocs.io/cmake/{path}"
+
+[[sources]]
+name = "DevDocs: Codeception"
+about = "Codeception reference documentation"
+license = "© 2011 Michael Bodnarchuk and contributors Licensed under the MIT License."
+home = "https://codeception.com/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_codeception_2026-10.zim"
+sha256 = "37e70909a8f372727d9f6409190ff2bde8fe6586c9d0f2ecab276d1bf5a0f1fc"
+link = "https://devdocs.io/codeception/{path}"
+
+[[sources]]
+name = "DevDocs: CodeceptJS"
+about = "CodeceptJS reference documentation"
+license = "© 2015 DavertMik <davert@codegyre.com> (http://codegyre.com) Licensed under the MIT License."
+home = "https://codecept.io/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_codeceptjs_2026-10.zim"
+sha256 = "19e95736e5b451d4a23724f191e567789326789db3edd0b4543841ee5737253f"
+link = "https://devdocs.io/codeceptjs/{path}"
+
+[[sources]]
+name = "DevDocs: CodeIgniter"
+about = "CodeIgniter reference documentation"
+license = "© 2014–2021 British Columbia Institute of Technology Licensed under the MIT License."
+home = "https://codeigniter.com/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_codeigniter_2026-10.zim"
+sha256 = "16b68680e32ef6946ab1dc923dc1bbae378c50598598793992c24cb204c119e6"
+link = "https://devdocs.io/codeigniter/{path}"
+
+[[sources]]
+name = "DevDocs: CoffeeScript"
+about = "CoffeeScript reference documentation"
+license = "© 2009–2022 Jeremy Ashkenas Licensed under the MIT License."
+home = "https://coffeescript.org"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_coffeescript_2026-10.zim"
+sha256 = "d11bb6d230d12452fb0a5f022af3fbaff28b81dd4a4ff539860801f23cc525be"
+link = "https://devdocs.io/coffeescript/{path}"
+
+[[sources]]
+name = "DevDocs: ColdFusion"
+about = "ColdFusion reference documentation"
+license = "© 2012–present Foundeo, Inc. and the CFDocs contributors. Licensed under the MIT License. ColdFusion is a trademark of Adobe Systems Incorporated."
+home = "https://cfdocs.org/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_coldfusion_2026-10.zim"
+sha256 = "b4bc6e946b79647cfa84ab06c4eb8df01d742a9cb27ef00c4caa9eaac8982def"
+link = "https://devdocs.io/coldfusion/{path}"
+
+[[sources]]
+name = "DevDocs: Composer"
+about = "Composer reference documentation"
+license = "© Nils Adermann, Jordi Boggiano Licensed under the MIT License."
+home = "https://getcomposer.org"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_composer_2026-10.zim"
+sha256 = "4d73b19888e9039a35d67a2ae8d79c4551d66353374a1df18b03e1d0d093c725"
+link = "https://devdocs.io/composer/{path}"
+
+[[sources]]
+name = "DevDocs: Cordova"
+about = "Cordova reference documentation"
+license = "© 2012, 2013, 2015 The Apache Software Foundation Licensed under the Apache License 2.0."
+home = "https://cordova.apache.org/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_cordova_2026-10.zim"
+sha256 = "3345704851509a7eba4c46b7c92a840d1e4f612436edd780b0e2baeb855c0317"
+link = "https://devdocs.io/cordova/{path}"
+
+[[sources]]
+name = "DevDocs: CouchDB"
+about = "CouchDB reference documentation"
+license = "Copyright © 2025 The Apache Software Foundation — Licensed under the Apache License 2.0"
+home = "https://couchdb.apache.org/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_couchdb_2026-10.zim"
+sha256 = "2063e03506fca1d9292871d20671f14e978d57c363a1b925214781f7c947d84e"
+link = "https://devdocs.io/couchdb/{path}"
+
+[[sources]]
+name = "DevDocs: C++"
+about = "C++ reference documentation"
+license = "© cppreference.com Licensed under the Creative Commons Attribution-ShareAlike Unported License v3.0."
+home = "https://devdocs.io"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_cpp_2026-10.zim"
+sha256 = "ee485e3551b3b8fcd7690126ddfd8d96a63b8c85b7bd81c6cb34a89a1a0a0179"
+link = "https://devdocs.io/cpp/{path}"
+
+[[sources]]
+name = "DevDocs: Crystal"
+about = "Crystal reference documentation"
+license = "© 2012–2026 Manas Technology Solutions. Licensed under the Apache License, Version 2.0."
+home = "https://crystal-lang.org/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_crystal_2026-10.zim"
+sha256 = "7add93373a0cc9f842be3cdde37db95244deb8029b12878cebeba9dbc3bbd942"
+link = "https://devdocs.io/crystal/{path}"
+
+[[sources]]
+name = "DevDocs: CSS"
+about = "CSS reference documentation"
+license = "© 2005–2026 MDN contributors. Licensed under the Creative Commons Attribution-ShareAlike License v2.5 or later."
+home = "https://developer.mozilla.org/en-US/docs/Web/CSS"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_css_2026-10.zim"
+sha256 = "3f286000670d80d013d0385c580ef13b9307a2065bd3be0cf7d6cf792c00bab2"
+link = "https://devdocs.io/css/{path}"
+
+[[sources]]
+name = "DevDocs: Cycle.js"
+about = "Cycle.js reference documentation"
+license = "© 2014–present Cycle.js contributors. Licensed under the MIT License."
+home = "https://cycle.js.org/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_cyclejs_2026-10.zim"
+sha256 = "88f0a9d1f2128b7fa6a2c76492c673a309a443f2e32b48ace73a89c1558534d0"
+link = "https://devdocs.io/cyclejs/{path}"
+
+[[sources]]
+name = "DevDocs: Cypress"
+about = "Cypress reference documentation"
+license = "© 2017–2026 Cypress.io Licensed under the MIT License."
+home = "https://www.cypress.io/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_cypress_2026-10.zim"
+sha256 = "ad2f6369774cec9cb87b7a2a86f5990bf509cb2674d9044b4a080b69a06bd4ad"
+link = "https://devdocs.io/cypress/{path}"
+
+[[sources]]
+name = "DevDocs: D3.js"
+about = "D3.js reference documentation"
+license = "© 2010–2026 Michael Bostock Licensed under the BSD License."
+home = "https://d3js.org/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_d3_2026-10.zim"
+sha256 = "7c68fa18329a3b9b26886bb17ced52123f833b56756fb23f80c3171ee11e4f7f"
+link = "https://devdocs.io/d3/{path}"
+
+[[sources]]
+name = "DevDocs: D"
+about = "D reference documentation"
+license = "© 1999–2021 The D Language Foundation Licensed under the Boost License 1.0."
+home = "https://dlang.org/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_d_2026-10.zim"
+sha256 = "6b01ac8fe1a813f78d1ec6d1f808920f32e40a35730dd273aa79105c813ba215"
+link = "https://devdocs.io/d/{path}"
+
+[[sources]]
+name = "DevDocs: Dart"
+about = "Dart reference documentation"
+license = "© 2012 the Dart project authors Licensed under the BSD 3-Clause \"New\" or \"Revised\" License."
+home = "https://dart.dev/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_dart_2026-10.zim"
+sha256 = "3bbcf57ca3af858a6d6b76d612eb055fced2fc4209188eaeb47520be4b7ecba5"
+link = "https://devdocs.io/dart/{path}"
+
+[[sources]]
+name = "DevDocs: date-fns"
+about = "date-fns reference documentation"
+license = "© 2021 Sasha Koss and Lesha Koss Licensed under the MIT License."
+home = "https://date-fns.org/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_date-fns_2026-10.zim"
+sha256 = "0fdf540e1a200b7dd07e87f83b66935140565605ca4fd6389b0ab754f623becb"
+link = "https://devdocs.io/date_fns/{path}"
+
+[[sources]]
+name = "DevDocs: Deno"
+about = "Deno reference documentation"
+license = "© 2018–2025 the Deno authors Licensed under the MIT License."
+home = "https://deno.com/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_deno_2026-11.zim"
+sha256 = "82600b521cf2a708dd640fadde356208435c7c627b5159830e690b37020af06b"
+link = "https://devdocs.io/deno/{path}"
+
+[[sources]]
+name = "DevDocs: Django REST Framework"
+about = "Django REST Framework reference documentation"
+license = "Copyright © 2011–present Encode OSS Ltd. Licensed under the BSD License."
+home = "https://www.django-rest-framework.org/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_django-rest-framework_2026-10.zim"
+sha256 = "23253c0942403f2f8560313c6083f065557f9cffdf3352b75d38dc191d34307b"
+link = "https://devdocs.io/django_rest_framework/{path}"
+
+[[sources]]
+name = "DevDocs: Django"
+about = "Django reference documentation"
+license = "© Django Software Foundation and individual contributors Licensed under the BSD License."
+home = "https://www.djangoproject.com/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_django_2026-10.zim"
+sha256 = "e23f30860fd4c9fa1d818d872dba7106804d9c202eca7d77df25daf8c5ff0851"
+link = "https://devdocs.io/django/{path}"
+
+[[sources]]
+name = "DevDocs: Docker"
+about = "Docker reference documentation"
+license = "© 2019 Docker, Inc. Licensed under the Apache License, Version 2.0. Docker and the Docker logo are trademarks or registered trademarks of Docker, Inc. in the United States and/or other countries. Docker, Inc. and other parties may also have trademark rights in other terms used herein."
+home = "https://docker.com/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_docker_2026-10.zim"
+sha256 = "3deccfa4bdac936c1377aef585414636695f8d67bf75302c6d7af130a29ee76c"
+link = "https://devdocs.io/docker/{path}"
+
+[[sources]]
+name = "DevDocs: Dojo"
+about = "Dojo reference documentation"
+license = "© 2005–2017 JS Foundation Licensed under the AFL 2.1 and BSD 3-Clause licenses."
+home = "http://dojotoolkit.org"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_dojo_2026-10.zim"
+sha256 = "f463c5aa654d5a34015296496d1a07d2ba6ee4c4f10a40e102347f370280a96a"
+link = "https://devdocs.io/dojo/{path}"
+
+[[sources]]
+name = "DevDocs: Web APIs"
+about = "Web APIs reference documentation"
+license = "© 2005–2026 MDN contributors. Licensed under the Creative Commons Attribution-ShareAlike License v2.5 or later."
+home = "https://developer.mozilla.org/en-US/docs/Web/API"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_dom_2026-11.zim"
+sha256 = "fa62abc50da6f33808a8211f865a1fd4bf4add4830f808f3e768ae7663800c7d"
+link = "https://devdocs.io/dom/{path}"
+
+[[sources]]
+name = "DevDocs: Drupal"
+about = "Drupal reference documentation"
+license = "© 2001–2016 by the original authors Licensed under the GNU General Public License, version 2 and later. Drupal is a registered trademark of Dries Buytaert."
+home = "https://www.drupal.org/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_drupal_2026-10.zim"
+sha256 = "ae64280fd0c451be51a5827fad729c3debfbd3bfe9704835b8ed8be70963b505"
+link = "https://devdocs.io/drupal/{path}"
+
+[[sources]]
+name = "DevDocs: DuckDB"
+about = "DuckDB reference documentation"
+license = "© Copyright 2018–2024 Stichting DuckDB Foundation Licensed under the MIT License."
+home = "https://duckdb.org/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_duckdb_2026-10.zim"
+sha256 = "fcfe9dcb6f4405439a0f47835b69a09327106de064cb308edbb3ce3d21ada9d8"
+link = "https://devdocs.io/duckdb/{path}"
+
+[[sources]]
+name = "DevDocs: Eigen3"
+about = "Eigen3 reference documentation"
+license = "© Eigen. Licensed under the MPL2 License."
+home = "https://eigen.tuxfamily.org"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_eigen3_2026-10.zim"
+sha256 = "2e09e3597bb8aa89b19b85f850b874d841a3d0ebdcbe80c875ba37164c60e61e"
+link = "https://devdocs.io/eigen3/{path}"
+
+[[sources]]
+name = "DevDocs: Electron"
+about = "Electron reference documentation"
+license = "© GitHub Inc. Licensed under the MIT license."
+home = "https://www.electronjs.org/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_electron_2026-10.zim"
+sha256 = "3da7288d41c50717758e4fda7cee386590ba94394d1df839a6186de6e3c1031e"
+link = "https://devdocs.io/electron/{path}"
+
+[[sources]]
+name = "DevDocs: Elisp"
+about = "Elisp reference documentation"
+license = "Copyright © 1990-1996, 1998-2026 Free Software Foundation, Inc. Licensed under the GNU GPL license."
+home = "https://www.gnu.org/software/emacs/manual/elisp"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_elisp_2026-10.zim"
+sha256 = "1618d46b790a2e2efe394860421b1d0a2480e1165c987d6ff91a39759c6953b9"
+link = "https://devdocs.io/elisp/{path}"
+
+[[sources]]
+name = "DevDocs: Elixir"
+about = "Elixir reference documentation"
+license = "© 2012-2026 The Elixir Team Licensed under the Apache License, Version 2.0."
+home = "https://elixir-lang.org/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_elixir_2026-10.zim"
+sha256 = "6409868bcd9b661abcf2a3a34af8d779a3b16838706ac7a4d5f7095aa4bf944a"
+link = "https://devdocs.io/elixir/{path}"
+
+[[sources]]
+name = "DevDocs: Ember.js"
+about = "Ember.js reference documentation"
+license = "© 2022 Yehuda Katz, Tom Dale and Ember.js contributors Licensed under the MIT License."
+home = "https://emberjs.com/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_ember_2026-10.zim"
+sha256 = "10a54af6c13efb193e8bb32764b86bbaa709e5e11dcffa5c3401ecfef72e7891"
+link = "https://devdocs.io/ember/{path}"
+
+[[sources]]
+name = "DevDocs: Enzyme"
+about = "Enzyme reference documentation"
+license = "© 2015 Airbnb, Inc. Licensed under the MIT License."
+home = "https://devdocs.io"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_enzyme_2026-10.zim"
+sha256 = "71ebb538aa0d84fb55bfae50f17f4cfa9a264897b6fdf5bfa929274c6a31aa68"
+link = "https://devdocs.io/enzyme/{path}"
+
+[[sources]]
+name = "DevDocs: Erlang"
+about = "Erlang reference documentation"
+license = "© 2010–2026 Ericsson AB Licensed under the Apache License, Version 2.0."
+home = "https://www.erlang.org/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_erlang_2026-11.zim"
+sha256 = "fac485a0e71954f8d900e17780e4e77cf2f25c16c38182c15f4a169763c73062"
+link = "https://devdocs.io/erlang/{path}"
+
+[[sources]]
+name = "DevDocs: es-toolkit"
+about = "es-toolkit reference documentation"
+license = "© 2024-2026, Viva Republica Licensed under the MIT License."
+home = "https://es-toolkit.dev"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_es-toolkit_2026-10.zim"
+sha256 = "7af1d776146500cc60f183617b66762f0334eebde9d37b8e55fae02412681d2c"
+link = "https://devdocs.io/es_toolkit/{path}"
+
+[[sources]]
+name = "DevDocs: esbuild"
+about = "esbuild reference documentation"
+license = "© 2020 Evan Wallace Licensed under the MIT License."
+home = "https://esbuild.github.io/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_esbuild_2026-10.zim"
+sha256 = "3cc0dc47a8fea9652e48c5764344261574248e7afbba73a81e3d36b264cc79b7"
+link = "https://devdocs.io/esbuild/{path}"
+
+[[sources]]
+name = "DevDocs: ESLint"
+about = "ESLint reference documentation"
+license = "© OpenJS Foundation and other contributors Licensed under the MIT License."
+home = "https://eslint.org/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_eslint_2026-10.zim"
+sha256 = "29ba2a560d74f21b898042a982b92c23707079935a1d9ecf303f9a70d2ee6b71"
+link = "https://devdocs.io/eslint/{path}"
+
+[[sources]]
+name = "DevDocs: Express"
+about = "Express reference documentation"
+license = "© 2017–2026 StrongLoop, IBM, and other expressjs.com contributors. Licensed under the Creative Commons Attribution-ShareAlike License v3.0."
+home = "https://expressjs.com/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_express_2026-11.zim"
+sha256 = "fcd67f8d6459f93a5ab0e4f6b34b453767e8a3bf41be60c50babd5a3310c38a9"
+link = "https://devdocs.io/express/{path}"
+
+[[sources]]
+name = "DevDocs: Falcon"
+about = "Falcon reference documentation"
+license = "© 2019 by Falcon contributors Licensed under the Apache License, Version 2.0."
+home = "https://falconframework.org/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_falcon_2026-10.zim"
+sha256 = "0fb8beb73a515b499ea382dab2279c1c9c87c33a0547c7cce268955b8bb4b9b4"
+link = "https://devdocs.io/falcon/{path}"
+
+[[sources]]
+name = "DevDocs: FastAPI"
+about = "FastAPI reference documentation"
+license = "© 2018 Sebastián Ramírez Licensed under the MIT License."
+home = "https://fastapi.tiangolo.com/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_fastapi_2026-10.zim"
+sha256 = "e01d42a555a67479d31fc402d277c755106a34f9935108b4af7e038e47197a4e"
+link = "https://devdocs.io/fastapi/{path}"
+
+[[sources]]
+name = "DevDocs: Fish"
+about = "Fish reference documentation"
+license = "© 2005-2009 Axel Liljencrantz, 2009-2026 fish-shell contributors Licensed under the GNU General Public License, version 2."
+home = "https://fishshell.com/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_fish_2026-10.zim"
+sha256 = "ceb2506978359436cc8867649b0864d91fd5c100832995f687c094f47e78c73c"
+link = "https://devdocs.io/fish/{path}"
+
+[[sources]]
+name = "DevDocs: Flask"
+about = "Flask reference documentation"
+license = "© 2010 Pallets Licensed under the BSD 3-clause License."
+home = "https://palletsprojects.com/p/flask/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_flask_2026-10.zim"
+sha256 = "040ace8aaf1a1bbdde2b6dcf2d5eab0043c510f0495237d2fdfd0604e86889ef"
+link = "https://devdocs.io/flask/{path}"
+
+[[sources]]
+name = "DevDocs: Flow"
+about = "Flow reference documentation"
+license = "© 2013–present Facebook Inc. Licensed under the MIT License."
+home = "https://flow.org/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_flow_2026-10.zim"
+sha256 = "ff9a8748591fbfad687de00119cf560d4bf709eccf3318a2a938e2798c8f6d58"
+link = "https://devdocs.io/flow/{path}"
+
+[[sources]]
+name = "DevDocs: Fluture"
+about = "Fluture reference documentation"
+license = "© 2020 Aldwin Vlasblom Licensed under the MIT License."
+home = "https://github.com/fluture-js/Fluture"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_fluture_2026-10.zim"
+sha256 = "f7801cb8e101ae32a903f1aff1948b527af0a4a2fd4dd8606dae81838e0d17e9"
+link = "https://devdocs.io/fluture/{path}"
+
+[[sources]]
+name = "DevDocs: GCC"
+about = "GCC reference documentation"
+license = "© Free Software Foundation Licensed under the GNU Free Documentation License, Version 1.3."
+home = "https://gcc.gnu.org/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_gcc_2026-10.zim"
+sha256 = "9aae80fea3098ea19d10a8cdcf5fdba9fb9c18ea354aa8921e2883a20214dfb7"
+link = "https://devdocs.io/gcc/{path}"
+
+[[sources]]
+name = "DevDocs: Git"
+about = "Git reference documentation"
+license = "© 2005–2026 Linus Torvalds and others Licensed under the GNU General Public License version 2."
+home = "https://git-scm.com/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_git_2026-10.zim"
+sha256 = "9f458df135af723d54279b0a55cffe8428b4f6453adeeef830635a01f63f5a6a"
+link = "https://devdocs.io/git/{path}"
+
+[[sources]]
+name = "DevDocs: GnuCOBOL"
+about = "GnuCOBOL reference documentation"
+license = "Copyright © 2000, 2001, 2002, 2007, 2008 Free Software Foundation, Inc. Licensed under the GNU Free Documentation License."
+home = "https://gnucobol.sourceforge.io/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_gnu-cobol_2026-10.zim"
+sha256 = "b3b4b2ff77f55a8e25d973e31a2f5ef3964098785d965b85541d9d52e4cc6cf1"
+link = "https://devdocs.io/gnu_cobol/{path}"
+
+[[sources]]
+name = "DevDocs: GNU Fortran"
+about = "GNU Fortran reference documentation"
+license = "© Free Software Foundation Licensed under the GNU Free Documentation License, Version 1.3."
+home = "https://gcc.gnu.org/fortran/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_gnu-fortran_2026-10.zim"
+sha256 = "26b7e009d98609962403ce4c553671d8b73165a590d5af12f33264a46d135813"
+link = "https://devdocs.io/gnu_fortran/{path}"
+
+[[sources]]
+name = "DevDocs: GNU Make"
+about = "GNU Make reference documentation"
+license = "Copyright © 1988, 1989, 1990, 1991, 1992, 1993, 1994, 1995, 1996, 1997, 1998, 1999, 2000, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022 Free Software Foundation, Inc. Licensed under the GNU Free Documentation License."
+home = "https://www.gnu.org/software/make/manual/html_node/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_gnu-make_2026-10.zim"
+sha256 = "582c6e3e1e37bdcef1e5d5be2789a7214ba685179d6755631f1dee2b85138388"
+link = "https://devdocs.io/gnu_make/{path}"
+
+[[sources]]
+name = "DevDocs: Go"
+about = "Go reference documentation"
+license = "© Google, Inc. Licensed under the Creative Commons Attribution License 3.0."
+home = "https://golang.org/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_go_2026-10.zim"
+sha256 = "ce9ac3fa1b480e4707e53ecabb8b1e98764bd806cafb8d562bc15fe0e05accf8"
+link = "https://devdocs.io/go/{path}"
+
+[[sources]]
+name = "DevDocs: Godot"
+about = "Godot reference documentation"
+license = "© 2014–present Juan Linietsky, Ariel Manzur and the Godot community Licensed under the Creative Commons Attribution Unported License v3.0."
+home = "https://godotengine.org/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_godot_2026-10.zim"
+sha256 = "f7176de18340da96de5d5080ebabb7eddf8916def4f74c7028210f8360d8fbb4"
+link = "https://devdocs.io/godot/{path}"
+
+[[sources]]
+name = "DevDocs: Graphite"
+about = "Graphite reference documentation"
+license = "© 2008–2012 Chris Davis © 2011–2016 The Graphite Project Licensed under the Apache License, Version 2.0."
+home = "https://devdocs.io"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_graphite_2026-10.zim"
+sha256 = "55880c89b0d48357a3f0ae59aa7149612e89dd41cc5e06907e7f59eb97447691"
+link = "https://devdocs.io/graphite/{path}"
+
+[[sources]]
+name = "DevDocs: Graphviz"
+about = "Graphviz reference documentation"
+license = "© 2026 The Graphviz Authors Licensed under the Eclipse Public License 1.0."
+home = "https://www.graphviz.org/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_graphviz_2026-10.zim"
+sha256 = "8a14e4177e5c8df12caf1083045cb2b8396b1e2fc2efd37c8d5f0a8e0ca024ad"
+link = "https://devdocs.io/graphviz/{path}"
+
+[[sources]]
+name = "DevDocs: Groovy"
+about = "Groovy reference documentation"
+license = "© 2003-2026 The Apache Software Foundation Licensed under the Apache license."
+home = "https://groovy-lang.org/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_groovy_2026-10.zim"
+sha256 = "aa9177cc0c6a19f0140f5f3e8a52cc2f92aeb8f9db0a71bf7926e3d1572f1399"
+link = "https://devdocs.io/groovy/{path}"
+
+[[sources]]
+name = "DevDocs: Grunt"
+about = "Grunt reference documentation"
+license = "© GruntJS Team Licensed under the MIT License."
+home = "https://gruntjs.com/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_grunt_2026-10.zim"
+sha256 = "c9600a982940b8073f1a6b6abb18ee9db132f243bb1ad22eb40e100da604ccf4"
+link = "https://devdocs.io/grunt/{path}"
+
+[[sources]]
+name = "DevDocs: GTK"
+about = "GTK reference documentation"
+license = "© 2005–2026 The GNOME Project Licensed under the GNU Lesser General Public License version 2.1 or later."
+home = "https://www.gtk.org/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_gtk_2026-10.zim"
+sha256 = "4167cc9d5e96d9a6be1bb8a72e4b44a0d7b9be3a74b4cca5ced2efbc39569f1d"
+link = "https://devdocs.io/gtk/{path}"
+
+[[sources]]
+name = "DevDocs: Hammerspoon"
+about = "Hammerspoon reference documentation"
+license = "© 2014–2017 Hammerspoon contributors Licensed under the MIT License."
+home = "https://www.hammerspoon.org"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_hammerspoon_2026-10.zim"
+sha256 = "44cfbc2bd46f0bca27061d8fbb1cc5acfd4afcca6d8e9435428b39f89a9f84f1"
+link = "https://devdocs.io/hammerspoon/{path}"
+
+[[sources]]
+name = "DevDocs: Handlebars.js"
+about = "Handlebars.js reference documentation"
+license = "© 2011–2026 by Yehuda Katz Licensed under the MIT License."
+home = "https://handlebarsjs.com/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_handlebars_2026-10.zim"
+sha256 = "4c48c54fb6750bda98cf8894b9900f11ae2a83a12189712a45015bb5ea87c4e1"
+link = "https://devdocs.io/handlebars/{path}"
+
+[[sources]]
+name = "DevDocs: Hapi"
+about = "Hapi reference documentation"
+license = "Copyright © 2011-2026, Project contributors Copyright © 2011-2020, Sideway Inc Copyright © 2011-2014, Walmart Copyright © 2011, Yahoo Inc. Licensed under the BSD 3-clause License."
+home = "https://hapi.dev/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_hapi_2026-10.zim"
+sha256 = "609362deca5ead5fa4b1acb19b5332e187502c8058b39455a7c48e949cb064aa"
+link = "https://devdocs.io/hapi/{path}"
+
+[[sources]]
+name = "DevDocs: HAProxy"
+about = "HAProxy reference documentation"
+license = "© 2025 Willy Tarreau, HAProxy contributors Licensed under the GNU General Public License version 2."
+home = "https://www.haproxy.org/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_haproxy_2026-10.zim"
+sha256 = "99ef74ebc79a2b04455bc987bc8079ca14a106cc75f82d3b1c25468a418ecf88"
+link = "https://devdocs.io/haproxy/{path}"
+
+[[sources]]
+name = "DevDocs: Haskell"
+about = "Haskell reference documentation"
+license = "© The University of Glasgow and others. Licensed under a BSD-style license."
+home = "https://www.haskell.org/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_haskell_2026-10.zim"
+sha256 = "d79fcd9fd61c0c954bfd6e70094caab0f008940d442fc19dce25107c808c4ca8"
+link = "https://devdocs.io/haskell/{path}"
+
+[[sources]]
+name = "DevDocs: Haxe"
+about = "Haxe reference documentation"
+license = "© 2005–2020 Haxe Foundation Licensed under a MIT license."
+home = "https://haxe.org"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_haxe_2026-10.zim"
+sha256 = "882e684d5907d60acc8ecb19f4b92ebc4ce4d0b566599a0224f042f1fc1bb060"
+link = "https://devdocs.io/haxe/{path}"
+
+[[sources]]
+name = "DevDocs: Homebrew"
+about = "Homebrew reference documentation"
+license = "© 2009–present Homebrew contributors Licensed under the BSD 2-Clause License."
+home = "https://brew.sh"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_homebrew_2026-10.zim"
+sha256 = "72858f0df7eb3b3bcecc4c8c3659fcc96ab80b464b88d4e7f5a3579fa8046b99"
+link = "https://devdocs.io/homebrew/{path}"
+
+[[sources]]
+name = "DevDocs: HTML"
+about = "HTML reference documentation"
+license = "© 2005–2026 MDN contributors. Licensed under the Creative Commons Attribution-ShareAlike License v2.5 or later."
+home = "https://developer.mozilla.org/en-US/docs/Web/HTML"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_html_2026-10.zim"
+sha256 = "c0e1f40b73fd9831b48cda124e167c0847a779972afc406a27cd842edc909516"
+link = "https://devdocs.io/html/{path}"
+
+[[sources]]
+name = "DevDocs: htmx"
+about = "htmx reference documentation"
+license = "Licensed under the Zero-Clause BSD License."
+home = "https://htmx.org/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_htmx_2026-10.zim"
+sha256 = "c3263efd3942067d17600cf89a19c30d7aa0eac0e49eaa0e2fc38649cbdb7ccf"
+link = "https://devdocs.io/htmx/{path}"
+
+[[sources]]
+name = "DevDocs: HTTP"
+about = "HTTP reference documentation"
+license = "© 2005–2025 MDN contributors. Licensed under the Creative Commons Attribution-ShareAlike License v2.5 or later."
+home = "https://developer.mozilla.org/en-US/docs/Web/HTTP"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_http_2026-10.zim"
+sha256 = "738f2c9992d20b90757320a81d3cb9df67cc716f13f99074d3d181b1977d6551"
+link = "https://devdocs.io/http/{path}"
+
+[[sources]]
+name = "DevDocs: i3"
+about = "i3 reference documentation"
+license = "© 2009, Michael Stapelberg and contributors. Licensed under the BSD 3-Clause License."
+home = "https://i3wm.org/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_i3_2026-11.zim"
+sha256 = "bc8baac5592d953da43a31a257bcfbf08ec9af139b1320524c7cac264d891d3a"
+link = "https://devdocs.io/i3/{path}"
+
+[[sources]]
+name = "DevDocs: Immutable.js"
+about = "Immutable.js reference documentation"
+license = "© 2014–present, Lee Byron and other contributors Licensed under the 3-clause BSD License."
+home = "https://immutable-js.com/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_immutable_2026-10.zim"
+sha256 = "96b22257b73afa62ead7f21736db5ab94c50d8ba03e2ea577398c1b2548266c4"
+link = "https://devdocs.io/immutable/{path}"
+
+[[sources]]
+name = "DevDocs: InfluxData"
+about = "InfluxData reference documentation"
+license = "© 2015 InfluxData, Inc. Licensed under the MIT license."
+home = "https://www.influxdata.com/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_influxdata_2026-10.zim"
+sha256 = "41a94445e1d3665e02afd86d82bb91d432b041a1fe0c01df4b3ad9dce0ef7ba4"
+link = "https://devdocs.io/influxdata/{path}"
+
+[[sources]]
+name = "DevDocs: Jasmine"
+about = "Jasmine reference documentation"
+license = "© 2008–2019 Pivotal Labs Licensed under the MIT License."
+home = "https://jasmine.github.io/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_jasmine_2026-10.zim"
+sha256 = "f26db2635631a5726f3d652a6682141f2d30d364e80be6511f651c9d40432768"
+link = "https://devdocs.io/jasmine/{path}"
+
+[[sources]]
+name = "DevDocs: JavaScript"
+about = "JavaScript reference documentation"
+license = "© 2005–2026 MDN contributors. Licensed under the Creative Commons Attribution-ShareAlike License v2.5 or later."
+home = "https://developer.mozilla.org/en-US/docs/Web/JavaScript"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_javascript_2026-10.zim"
+sha256 = "a4a70cffdc68d2c70d40ff6bd55bf42c70d2e18c2445e5b481b22d6b9495f344"
+link = "https://devdocs.io/javascript/{path}"
+
+[[sources]]
+name = "DevDocs: Jekyll"
+about = "Jekyll reference documentation"
+license = "© 2025 Jekyll Core Team and contributors Licensed under the MIT license."
+home = "https://jekyllrb.com/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_jekyll_2026-10.zim"
+sha256 = "b1c60b91ac1b4a194830cde59bbf3ee8cffad4e040a9d1237af708a8e925c912"
+link = "https://devdocs.io/jekyll/{path}"
+
+[[sources]]
+name = "DevDocs: Jest"
+about = "Jest reference documentation"
+license = "© 2022 Facebook, Inc. Licensed under the MIT License."
+home = "https://jestjs.io/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_jest_2026-10.zim"
+sha256 = "2009d2ce1c32e51cb0cc62ed38891eec0ce3bf9e364a79b800cc8b4332165bab"
+link = "https://devdocs.io/jest/{path}"
+
+[[sources]]
+name = "DevDocs: Jinja"
+about = "Jinja reference documentation"
+license = "© 2007–2021 Pallets Licensed under the BSD 3-clause License."
+home = "https://palletsprojects.com/p/jinja/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_jinja_2026-10.zim"
+sha256 = "0a565e18c6adf40928a376e13b3fd4512f549be599ce53735ae862645a565c4d"
+link = "https://devdocs.io/jinja/{path}"
+
+[[sources]]
+name = "DevDocs: Joi"
+about = "Joi reference documentation"
+license = "Copyright © 2012-2026, Project contributors Copyright © 2012-2022, Sideway Inc Copyright © 2012-2014, Walmart Licensed under the BSD 3-clause License."
+home = "https://joi.dev/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_joi_2026-10.zim"
+sha256 = "32782d2e34a2e4e54c53493a33568f85736fcafb01c1c0d98620ce2ce01e6184"
+link = "https://devdocs.io/joi/{path}"
+
+[[sources]]
+name = "DevDocs: jq"
+about = "jq reference documentation"
+license = "© 2012 Stephen Dolan Licensed under the Creative Commons Attribution 3.0 license"
+home = "https://jqlang.org/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_jq_2026-10.zim"
+sha256 = "0e9f3b476e6b4409dbfc844924e15fb95b7c0f183d49166314e029d2efd7624b"
+link = "https://devdocs.io/jq/{path}"
+
+[[sources]]
+name = "DevDocs: jQuery"
+about = "jQuery reference documentation"
+license = "© The jQuery Foundation and other contributors Licensed under the MIT License."
+home = "https://jquery.com/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_jquery_2026-10.zim"
+sha256 = "55be4295f387c6cfbcee5c00b39b1484b0b74a5b5c02e2a317794810146202f5"
+link = "https://devdocs.io/jquery/{path}"
+
+[[sources]]
+name = "DevDocs: jQuery Mobile"
+about = "jQuery Mobile reference documentation"
+license = "© The jQuery Foundation and other contributors Licensed under the MIT License."
+home = "https://devdocs.io"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_jquerymobile_2026-10.zim"
+sha256 = "9d4cd7aa6167eb318b264999ca3aaf21ef412f4ffa5ff6181145a8a815c86e4c"
+link = "https://devdocs.io/jquerymobile/{path}"
+
+[[sources]]
+name = "DevDocs: jQuery UI"
+about = "jQuery UI reference documentation"
+license = "© The jQuery Foundation and other contributors Licensed under the MIT License."
+home = "https://devdocs.io"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_jqueryui_2026-10.zim"
+sha256 = "912fb7c3848b47401d6c40d6d4bcb1d381ce98d3310050e7cc44d196bcc48e59"
+link = "https://devdocs.io/jqueryui/{path}"
+
+[[sources]]
+name = "DevDocs: JSDoc"
+about = "JSDoc reference documentation"
+license = "© 2011–2017 the contributors to the JSDoc 3 documentation project Licensed under the Creative Commons Attribution-ShareAlike Unported License v3.0."
+home = "https://jsdoc.app/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_jsdoc_2026-10.zim"
+sha256 = "d79c17774ac1a35e13b24c94b3cbb3c63dd8d999b36048d8b2872ce8754a3601"
+link = "https://devdocs.io/jsdoc/{path}"
+
+[[sources]]
+name = "DevDocs: Julia"
+about = "Julia reference documentation"
+license = "© 2009–2026 Jeff Bezanson, Stefan Karpinski, Viral B. Shah, and other contributors Licensed under the MIT License."
+home = "https://julialang.org/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_julia_2026-11.zim"
+sha256 = "44b067af673820497181e798eaa1dc0d3d96a4a1ea7fa2319ad7185d3b9d1cce"
+link = "https://devdocs.io/julia/{path}"
+
+[[sources]]
+name = "DevDocs: Knockout.js"
+about = "Knockout.js reference documentation"
+license = "© Steven Sanderson, the Knockout.js team, and other contributors Licensed under the MIT License."
+home = "https://knockoutjs.com/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_knockout_2026-11.zim"
+sha256 = "873d4c7d5a69db0cd78851775c682c5707bc18c2f1aca6e1afff5d5a8e4d76b0"
+link = "https://devdocs.io/knockout/{path}"
+
+[[sources]]
+name = "DevDocs: Koa"
+about = "Koa reference documentation"
+license = "© 2020 Koa contributors Licensed under the MIT License."
+home = "https://koajs.com/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_koa_2026-10.zim"
+sha256 = "a7d5ad1420dd8a26361dbdc3d3a27a962b6f1fce18949f9c0b8dbf8405e1bc14"
+link = "https://devdocs.io/koa/{path}"
+
+[[sources]]
+name = "DevDocs: Kotlin"
+about = "Kotlin reference documentation"
+license = "© 2010–2026 JetBrains s.r.o. and Kotlin Programming Language contributors Licensed under the Apache License, Version 2.0."
+home = "https://kotlinlang.org/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_kotlin_2026-10.zim"
+sha256 = "417125f4d71b9d25fb7c616003a133ec3fefb49a97edf89a0a3028c76ff473e5"
+link = "https://devdocs.io/kotlin/{path}"
+
+[[sources]]
+name = "DevDocs: Kubectl"
+about = "Kubectl reference documentation"
+license = "© 2026 The Kubernetes Authors | Documentation Distributed under CC BY 4.0 Copyright © 2026 The Linux Foundation ®. All rights reserved."
+home = "https://kubernetes.io/docs/reference/kubectl/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_kubectl_2026-10.zim"
+sha256 = "a74b8f25c885cc6b4a59ba65a02a80e897044ec947464af6dc4574ae79c669f2"
+link = "https://devdocs.io/kubectl/{path}"
+
+[[sources]]
+name = "DevDocs: Kubernetes"
+about = "Kubernetes reference documentation"
+license = "© 2026 The Kubernetes Authors | Documentation Distributed under CC BY 4.0 Copyright © 2026 The Linux Foundation ®. All rights reserved."
+home = "https://kubernetes.io/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_kubernetes_2026-10.zim"
+sha256 = "92d85286c9150d13a33512b2c46de59a96e9716b62e7cab016ac8b5c463c23c5"
+link = "https://devdocs.io/kubernetes/{path}"
+
+[[sources]]
+name = "DevDocs: Laravel"
+about = "Laravel reference documentation"
+license = "© Taylor Otwell Licensed under the MIT License. Laravel is a trademark of Taylor Otwell."
+home = "https://laravel.com/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_laravel_2026-10.zim"
+sha256 = "23afa88fd6c908fe43bc1f47d6a05bb92d8c9837ae13dd294fb7c9ebff0df301"
+link = "https://devdocs.io/laravel/{path}"
+
+[[sources]]
+name = "DevDocs: LaTeX"
+about = "LaTeX reference documentation"
+license = "© 2007–2018 Karl Berry Public Domain Software"
+home = "https://ctan.org/pkg/latex2e-help-texinfo/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_latex_2026-08.zim"
+sha256 = "7097a09489fa3e8a0d80aecd2efd35ec418aced110f2da00f51790746f986cea"
+link = "https://devdocs.io/latex/{path}"
+
+[[sources]]
+name = "DevDocs: Leaflet"
+about = "Leaflet reference documentation"
+license = "© 2010–2026 Volodymyr Agafonkin, © 2010–2011 CloudMade. Licensed under the BSD 2-Clause License."
+home = "https://leafletjs.com/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_leaflet_2026-05.zim"
+sha256 = "5b306526ffed00ab1cdfec965430a2465bd86bfde321ae5c3fba6c1ab0444b89"
+link = "https://devdocs.io/leaflet/{path}"
+
+[[sources]]
+name = "DevDocs: Less"
+about = "Less reference documentation"
+license = "© 2009–2020 The Core Less Team Licensed under the Creative Commons Attribution License 3.0."
+home = "http://lesscss.org/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_less_2026-10.zim"
+sha256 = "cd6b077ab924ff5ed2d6a2f222e3bc4f1a16d4fd48f8485f4ed4a8392548505f"
+link = "https://devdocs.io/less/{path}"
+
+[[sources]]
+name = "DevDocs: Liquid"
+about = "Liquid reference documentation"
+license = "© 2005, 2006 Tobias Luetke Licensed under the MIT License."
+home = "https://shopify.github.io/liquid/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_liquid_2026-10.zim"
+sha256 = "e4954d11ad00333057c0782cf467ed88bb56dbf115faf1a534c6f4f612b6b71b"
+link = "https://devdocs.io/liquid/{path}"
+
+[[sources]]
+name = "DevDocs: Lit"
+about = "Lit reference documentation"
+license = "© Google LLC Licensed under the Creative Commons Attribution 3.0 Unported License."
+home = "https://lit.dev/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_lit_2026-10.zim"
+sha256 = "d7d77c8bc40a2c8fe9425a97162597a9edca38b602fe169d4c096580aed1321b"
+link = "https://devdocs.io/lit/{path}"
+
+[[sources]]
+name = "DevDocs: lodash"
+about = "lodash reference documentation"
+license = "© JS Foundation and other contributors Licensed under the MIT License."
+home = "https://lodash.com/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_lodash_2026-10.zim"
+sha256 = "a0300dd545bf94329a4f7ba625debd0b35b878a2a2522edb2e20681975ab87c4"
+link = "https://devdocs.io/lodash/{path}"
+
+[[sources]]
+name = "DevDocs: LÖVE"
+about = "LÖVE reference documentation"
+license = "© 2006–2020 LÖVE Development Team Licensed under the GNU Free Documentation License, Version 1.3."
+home = "https://love2d.org/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_love_2026-10.zim"
+sha256 = "c8a457e8448879e8dd576b1b69657c4838d3a5f003c24ec909aecfbaf6153df7"
+link = "https://devdocs.io/love/{path}"
+
+[[sources]]
+name = "DevDocs: Lua"
+about = "Lua reference documentation"
+license = "© 1994–2025 Lua.org, PUC-Rio. Licensed under the MIT License."
+home = "https://www.lua.org/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_lua_2026-11.zim"
+sha256 = "f09005ea105ea50066db4a77514b55184bc85fd59c0fda900f029c3d994437d6"
+link = "https://devdocs.io/lua/{path}"
+
+[[sources]]
+name = "DevDocs: Linux man pages"
+about = "Linux man pages reference documentation"
+license = "Each page keeps its project's license, as its COPYRIGHT or COLOPHON section says (GPL, LGPL, BSD, MIT and others); collected by man7.org."
+home = "https://man7.org/linux/man-pages/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_man_2026-10.zim"
+sha256 = "89f699d6b77df358847f36bd72129eeb1b7d9f9f2a16c35e550005d04cda51ac"
+link = "https://devdocs.io/man/{path}"
+# The POSIX pages (0p, 1p, 3p) reprint IEEE Std 1003.1 by permission given to man-pages.
+exclude = ["\\.(0p|1p|3p)$"]
+
+[[sources]]
+name = "DevDocs: MariaDB"
+about = "MariaDB reference documentation"
+license = "© 2026 MariaDB Licensed under the Creative Commons Attribution 3.0 Unported License and the GNU Free Documentation License."
+home = "https://mariadb.com/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_mariadb_2026-10.zim"
+sha256 = "ae19ec5022aca6aaf3e9e93772b90285c5087b487ba2e207a6ede0e6c23bb02b"
+link = "https://devdocs.io/mariadb/{path}"
+
+[[sources]]
+name = "DevDocs: Marionette.js"
+about = "Marionette.js reference documentation"
+license = "© 2017 Muted Solutions, LLC Licensed under the MIT License."
+home = "https://marionettejs.com/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_marionette_2026-10.zim"
+sha256 = "6ba783d8a45301926474de2da0ffbd6228562bcff3278430db35ba7537870969"
+link = "https://devdocs.io/marionette/{path}"
+
+[[sources]]
+name = "DevDocs: Markdown"
+about = "Markdown reference documentation"
+license = "© 2004 John Gruber Licensed under the BSD License."
+home = "https://devdocs.io"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_markdown_2026-10.zim"
+sha256 = "1faf9c17c014c8b7cd83b69665ba1b801f9b52d1b6768fadc8d8e65cce6c3a41"
+link = "https://devdocs.io/markdown/{path}"
+
+[[sources]]
+name = "DevDocs: Matplotlib"
+about = "Matplotlib reference documentation"
+license = "© 2012–2026 Matplotlib Development Team. All rights reserved. Licensed under the Matplotlib License Agreement."
+home = "https://matplotlib.org/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_matplotlib_2026-10.zim"
+sha256 = "0f0f56fdf2e1e38d42891972d69d7849133cfbe213d3db0c44a69c5058650622"
+link = "https://devdocs.io/matplotlib/{path}"
+
+[[sources]]
+name = "DevDocs: Meteor"
+about = "Meteor reference documentation"
+license = "© 2011–2026 Meteor Software Ltd. Licensed under the MIT License."
+home = "https://www.meteor.com/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_meteor_2026-10.zim"
+sha256 = "4cd2813d54a759a27aa14f9fec411513ed81068b976fdc2bf8af475b5db171fa"
+link = "https://devdocs.io/meteor/{path}"
+
+[[sources]]
+name = "DevDocs: Ruby / Minitest"
+about = "Ruby / Minitest reference documentation"
+license = "© Ryan Davis, seattle.rb Licensed under the MIT License."
+home = "https://minite.st"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_minitest_2026-10.zim"
+sha256 = "62e39735e6b6476baa0a44b091307d1c86c48207032595cb81af5753956da659"
+link = "https://devdocs.io/minitest/{path}"
+
+[[sources]]
+name = "DevDocs: Mocha"
+about = "Mocha reference documentation"
+license = "© 2011–2026 OpenJS Foundation and contributors Licensed under the Creative Commons Attribution 4.0 International License."
+home = "https://mochajs.org/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_mocha_2026-10.zim"
+sha256 = "617d409f9ad68d67f6bb76b2a7e34f5df7ec543146673888ebeabbed0da47fca"
+link = "https://devdocs.io/mocha/{path}"
+
+[[sources]]
+name = "DevDocs: Modernizr"
+about = "Modernizr reference documentation"
+license = "© 2009–2020 The Modernizr team Licensed under the MIT License."
+home = "https://modernizr.com/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_modernizr_2026-10.zim"
+sha256 = "dfc5a5306ec856065d9c545ef2ac8cc51c86b560286e5e44ede598a563038027"
+link = "https://devdocs.io/modernizr/{path}"
+
+[[sources]]
+name = "DevDocs: Moment.js Timezone"
+about = "Moment.js Timezone reference documentation"
+license = "© JS Foundation and other contributors Licensed under the MIT License."
+home = "https://momentjs.com/timezone/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_moment-timezone_2026-06.zim"
+sha256 = "2a3760c4164d6b5e65dcdfca1801e61d9809dd17a49192c8d37bcfcd79d45c73"
+link = "https://devdocs.io/moment_timezone/{path}"
+
+[[sources]]
+name = "DevDocs: Moment.js"
+about = "Moment.js reference documentation"
+license = "© JS Foundation and other contributors Licensed under the MIT License."
+home = "http://momentjs.com/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_moment_2026-10.zim"
+sha256 = "fe927bb4b9e4b7647e333da8da070ae7ea20852367baad9aa2009fa3b82ba767"
+link = "https://devdocs.io/moment/{path}"
+
+[[sources]]
+name = "DevDocs: Mongoose"
+about = "Mongoose reference documentation"
+license = "© 2010 LearnBoost Licensed under the MIT License."
+home = "https://mongoosejs.com/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_mongoose_2026-10.zim"
+sha256 = "6eaca84a7888a6bb9ff5b26fd7774f1b58d465fa62897fb656194dbf1cd2c911"
+link = "https://devdocs.io/mongoose/{path}"
+
+[[sources]]
+name = "DevDocs: Next.js"
+about = "Next.js reference documentation"
+license = "© 2024 Vercel, Inc. Licensed under the MIT License."
+home = "https://www.nextjs.org/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_nextjs_2026-10.zim"
+sha256 = "a67a07486a6ba75990aa8400735ca7b1a5ad4d60bf5ab8d11b3f41f6b96b9604"
+link = "https://devdocs.io/nextjs/{path}"
+
+[[sources]]
+name = "DevDocs: nginx / Lua Module"
+about = "nginx / Lua Module reference documentation"
+license = "© 2009–2017 Xiaozhe Wang (chaoslawful) © 2009–2019 Yichun \"agentzh\" Zhang (章亦春), OpenResty Inc. Licensed under the BSD License."
+home = "https://devdocs.io"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_nginx-lua-module_2026-08.zim"
+sha256 = "8f1f8aaba237908e047037c763c1d9c6ef3654e8764950192210d781ca6edd60"
+link = "https://devdocs.io/nginx_lua_module/{path}"
+
+[[sources]]
+name = "DevDocs: nginx"
+about = "nginx reference documentation"
+license = "© 2002-2021 Igor Sysoev © 2011-2026 Nginx, Inc. Licensed under the BSD License."
+home = "https://nginx.org/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_nginx_2026-10.zim"
+sha256 = "aad063027f766e2c97b5036170334113d390cd1cde9f69df66023f11c5c5c508"
+link = "https://devdocs.io/nginx/{path}"
+
+[[sources]]
+name = "DevDocs: Nim"
+about = "Nim reference documentation"
+license = "© 2006–2024 Andreas Rumpf Licensed under the MIT License."
+home = "https://nim-lang.org/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_nim_2026-10.zim"
+sha256 = "9ac55c179b28b29cd13c3d728203919efbfbcca9daab5ba3373c73669891d7e4"
+link = "https://devdocs.io/nim/{path}"
+
+[[sources]]
+name = "DevDocs: Nix"
+about = "Nix reference documentation"
+license = "© 2022–2026 NixOS Contributors Licensed under the LGPL License."
+home = "https://nixos.org/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_nix_2026-10.zim"
+sha256 = "942db2a5bb2032398af88b6d04abd0a66da432d147715b0c848eedc9146d7333"
+link = "https://devdocs.io/nix/{path}"
+
+[[sources]]
+name = "DevDocs: Node.js"
+about = "Node.js reference documentation"
+license = "© Joyent, Inc. and other Node contributors Licensed under the MIT License. Node.js is a trademark of Joyent, Inc. and is used with its permission. We are not endorsed by or affiliated with Joyent."
+home = "https://nodejs.org/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_node_2026-08.zim"
+sha256 = "3060bd03ee436920b03b54de908de368a58e34d9e96534ebd85bda7120686921"
+link = "https://devdocs.io/node/{path}"
+
+[[sources]]
+name = "DevDocs: Nokogiri"
+about = "Nokogiri reference documentation"
+license = "© 2008–2026 by Mike Dalessio, Aaron Patterson, Yoko Harada, Akinori MUSHA, John Shahid, Karol Bucek, Sam Ruby, Craig Barnes, Stephen Checkoway, Lars Kanis, Sergio Arbeo, Timothy Elliott, Nobuyoshi Nakada, Charles Nutter, Patrick Mahoney Licensed under the MIT License."
+home = "https://devdocs.io"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_nokogiri_2026-10.zim"
+sha256 = "abe5985aef6190078c42ee2e74a382f7f2099800d5d92a3ed345145c87c6fcc0"
+link = "https://devdocs.io/nokogiri/{path}"
+
+[[sources]]
+name = "DevDocs: npm"
+about = "npm reference documentation"
+license = "© npm, Inc. and Contributors. Documentation licensed under CC BY 4.0 (npm/documentation); the npm CLI under the Artistic License 2.0."
+home = "https://www.npmjs.com/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_npm_2026-11.zim"
+sha256 = "8226e652569a15100c53160820a20da51952ab1e022c942cf6b2c426cc22df1e"
+link = "https://devdocs.io/npm/{path}"
+
+[[sources]]
+name = "DevDocs: NumPy"
+about = "NumPy reference documentation"
+license = "© 2005–2026 NumPy Developers Licensed under the 3-clause BSD License."
+home = "https://www.numpy.org/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_numpy_2026-10.zim"
+sha256 = "bf52870e6e93dfadb1339f7da91bbce9f1d013c6a9ee20955213457b20c865b0"
+link = "https://devdocs.io/numpy/{path}"
+
+[[sources]]
+name = "DevDocs: Nushell"
+about = "Nushell reference documentation"
+license = "Copyright © 2019–2026 The Nushell Project Developers Licensed under the MIT License."
+home = "https://www.nushell.sh/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_nushell_2026-11.zim"
+sha256 = "d73940c440f60b52aebc9221fe7b5dd8cf7845a66352524dd6936129eadf3ad4"
+link = "https://devdocs.io/nushell/{path}"
+
+[[sources]]
+name = "DevDocs: OCaml"
+about = "OCaml reference documentation"
+license = "© 1995-2026 INRIA. The OCaml manual is licensed under CC BY-SA 4.0."
+home = "https://ocaml.org/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_ocaml_2026-05.zim"
+sha256 = "1d56d61f5b5edc4db9804eb126b57d2cc4c567140da2ccdca19a14f2fc08a88c"
+link = "https://devdocs.io/ocaml/{path}"
+
+[[sources]]
+name = "DevDocs: Octave"
+about = "Octave reference documentation"
+license = "© 1996–2026 The Octave Project Developers Permission is granted to make and distribute verbatim copies of this manual provided the copyright notice and this permission notice are preserved on all copies. Permission is granted to copy and distribute modified versions of this manual under the conditions for verbatim copying, provided that the entire resulting derived work is distributed under the terms of a permission notice identical to this one. Permission is granted to copy and distribute translations of this manual into another language, under the above conditions for modified versions."
+home = "https://www.octave.org/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_octave_2026-10.zim"
+sha256 = "6d2f67ed2efdfc7d0107b1fb03829c54c143449c20fe5cbf89ab692cc835d620"
+link = "https://devdocs.io/octave/{path}"
+
+[[sources]]
+name = "DevDocs: Odin"
+about = "Odin reference documentation"
+license = "© 2016-2026 Ginger Bill Licensed under the zlib License."
+home = "https://odin-lang.org/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_odin_2026-10.zim"
+sha256 = "636a1737300ac3dc55215171532d947c6aacafe8cc2fbb8060b8cc9825e20a3a"
+link = "https://devdocs.io/odin/{path}"
+
+[[sources]]
+name = "DevDocs: OpenGL"
+about = "OpenGL reference documentation"
+license = "Copyright © 2011-2014 Khronos Group. Distributed under the Open Publication License, v 1.0."
+home = "https://registry.khronos.org/OpenGL-Refpages/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_opengl_2026-10.zim"
+sha256 = "c7758e7031cc02450ac0912fd753fe966fea7295f1a23c5aca4ab941b143459f"
+link = "https://devdocs.io/opengl/{path}"
+
+[[sources]]
+name = "DevDocs: OpenJDK"
+about = "OpenJDK reference documentation"
+license = "© 1993, 2025, Oracle and/or its affiliates. All rights reserved. Documentation extracted from Debian's OpenJDK Development Kit package. Licensed under the GNU General Public License, version 2, with the Classpath Exception. Various third party code in OpenJDK is licensed under different licenses (see Debian package). Java and OpenJDK are trademarks or registered trademarks of Oracle and/or its affiliates."
+home = "https://openjdk.java.net/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_openjdk_2026-08.zim"
+sha256 = "48b059131fe9f8aa88dc664392c5cc6ac5844262d1407b0c33391a285c9cbf8f"
+link = "https://devdocs.io/openjdk/{path}"
+
+[[sources]]
+name = "DevDocs: OpenLayers"
+about = "OpenLayers reference documentation"
+license = "© 2005-present, OpenLayers Contributors All rights reserved. Licensed under the BSD 2-Clause License."
+home = "https://openlayers.org/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_openlayers_2026-09.zim"
+sha256 = "1545a2cf0d0b2af6a1bdde912768e6a4bd16297034ee5a56dea045a8722be1c1"
+link = "https://devdocs.io/openlayers/{path}"
+
+[[sources]]
+name = "DevDocs: OpenTofu"
+about = "OpenTofu reference documentation"
+license = "Copyright (c) The OpenTofu Authors Copyright (c) 2014 HashiCorp, Inc. Mozilla Public License, version 2.0"
+home = "https://opentofu.org/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_opentofu_2026-10.zim"
+sha256 = "d70386efed213ca40d0a59f88746d7c7327ae8919f09c11183e660181cd86102"
+link = "https://devdocs.io/opentofu/{path}"
+
+[[sources]]
+name = "DevDocs: OpenTSDB"
+about = "OpenTSDB reference documentation"
+license = "© 2010–2016 The OpenTSDB Authors Licensed under the GNU LGPLv2.1+ and GPLv3+ licenses."
+home = "https://opentsdb.net/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_opentsdb_2026-10.zim"
+sha256 = "9989b8d21d099e01d0f9e0432b071ab5125e7a3d456b8ca1c52eebd8043914e4"
+link = "https://devdocs.io/opentsdb/{path}"
+
+[[sources]]
+name = "DevDocs: Padrino"
+about = "Padrino reference documentation"
+license = "© 2010–2020 Padrino Licensed under the MIT License."
+home = "http://padrinorb.com/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_padrino_2026-10.zim"
+sha256 = "bbeaba6c48be36d4b915ae52294b652980a7d915bfece6a8f759916f892ce46b"
+link = "https://devdocs.io/padrino/{path}"
+
+[[sources]]
+name = "DevDocs: pandas"
+about = "pandas reference documentation"
+license = "© 2008–2011, AQR Capital Management, LLC, Lambda Foundry, Inc. and PyData Development Team © 2011–2025, Open source contributors Licensed under the 3-clause BSD License."
+home = "https://pandas.pydata.org/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_pandas_2026-10.zim"
+sha256 = "3beb528b31e80add10d80daf8f94c5b72db5a13744e52dc3d1df18399686fbb6"
+link = "https://devdocs.io/pandas/{path}"
+
+[[sources]]
+name = "DevDocs: Perl"
+about = "Perl reference documentation"
+license = "© 1993–2026 Larry Wall and others Licensed under the GNU General Public License version 1 or later, or the Artistic License. The Perl logo is a trademark of the Perl Foundation."
+home = "https://www.perl.org/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_perl_2026-10.zim"
+sha256 = "f229224dea50ae2fb738d01b83d2a6e64a113dd363a3e89e00aaf2cec58429b4"
+link = "https://devdocs.io/perl/{path}"
+
+[[sources]]
+name = "DevDocs: Phalcon"
+about = "Phalcon reference documentation"
+license = "© 2011–2026 Phalcon Framework Team Licensed under the BSD 3-Clause License."
+home = "https://phalcon.io/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_phalcon_2026-10.zim"
+sha256 = "9f7bad69b2b5fd13e9ec04b5ecbacaf4b7c98ac9fe5cd37c1fa156c7aa87f004"
+link = "https://devdocs.io/phalcon/{path}"
+
+[[sources]]
+name = "DevDocs: Phaser"
+about = "Phaser reference documentation"
+license = "© 2013–2026 Phaser Studio Inc. Licensed under the MIT License."
+home = "https://phaser.io/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_phaser_2026-10.zim"
+sha256 = "52b29e1e3bf5ef18e454473e55cad5bc8c7aff2d421882a8aa6f7ca559edb5a3"
+link = "https://devdocs.io/phaser/{path}"
+
+[[sources]]
+name = "DevDocs: Phoenix"
+about = "Phoenix reference documentation"
+license = "© 2014 Chris McCord. Licensed under the MIT License."
+home = "http://www.phoenixframework.org"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_phoenix_2026-10.zim"
+sha256 = "f8d9453ec3911459f59d2acb1a2b62eccb7059713df44cbb5b85949baeeb0f62"
+link = "https://devdocs.io/phoenix/{path}"
+
+[[sources]]
+name = "DevDocs: PHP"
+about = "PHP reference documentation"
+license = "© 1997–2026 The PHP Documentation Group Licensed under the Creative Commons Attribution License v3.0 or later."
+home = "https://www.php.net/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_php_2026-11.zim"
+sha256 = "ac92b7fee19758c6bb349ca470e44ca8d5a50597e0fabee5e87cc0b9a8906460"
+link = "https://devdocs.io/php/{path}"
+
+[[sources]]
+name = "DevDocs: PHPUnit"
+about = "PHPUnit reference documentation"
+license = "© 2005–2026 Sebastian Bergmann Licensed under the Creative Commons Attribution 3.0 Unported License."
+home = "https://phpunit.de/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_phpunit_2026-10.zim"
+sha256 = "de59ced0e6c2369a76715808d09b990000e22c5c018da24f1c29847d83316a41"
+link = "https://devdocs.io/phpunit/{path}"
+
+[[sources]]
+name = "DevDocs: Playwright"
+about = "Playwright reference documentation"
+license = "© 2026 Microsoft Licensed under the Apache License, Version 2.0."
+home = "https://playwright.dev/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_playwright_2026-10.zim"
+sha256 = "bde26117454e19a2ef8f2b6f0ceed66750dbf3448be2a22ea3afd1759839dc1d"
+link = "https://devdocs.io/playwright/{path}"
+
+[[sources]]
+name = "DevDocs: PointCloudLibrary"
+about = "PointCloudLibrary reference documentation"
+license = "© 2009–2012, Willow Garage, Inc. © 2012–, Open Perception, Inc. Licensed under the BSD License."
+home = "https://pointclouds.org/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_point-cloud-library_2026-10.zim"
+sha256 = "10fa3baceae69786b3e3ccda7d0cdfbe05986c1175dfbc7656e6a039dcf4aa5e"
+link = "https://devdocs.io/point_cloud_library/{path}"
+
+[[sources]]
+name = "DevDocs: Polars"
+about = "Polars reference documentation"
+license = "© 2020 Ritchie Vink © 2022 Polars contributors Licensed under the MIT License."
+home = "https://pola.rs/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_polars_2026-10.zim"
+sha256 = "68ac74c196e47d787973cefc635f83636a757d00310f6cb59846a0210fac2b10"
+link = "https://devdocs.io/polars/{path}"
+
+[[sources]]
+name = "DevDocs: Pony"
+about = "Pony reference documentation"
+license = "© 2016-2020, The Pony Developers © 2014-2015, Causality Ltd. Licensed under the BSD 2-Clause License."
+home = "https://www.ponylang.io/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_pony_2026-10.zim"
+sha256 = "761b8197fe1128a7acbc09c0b41f29b090703bb063ca73250c9aada8fb8305fe"
+link = "https://devdocs.io/pony/{path}"
+
+[[sources]]
+name = "DevDocs: PostgreSQL"
+about = "PostgreSQL reference documentation"
+license = "© 1996–2026 The PostgreSQL Global Development Group Licensed under the PostgreSQL License."
+home = "https://www.postgresql.org/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_postgresql_2026-10.zim"
+sha256 = "f1f76e413eba0572caf65b7642e1827e0e3592bd3f0b6d9b8fb44cae4350753e"
+link = "https://devdocs.io/postgresql/{path}"
+
+[[sources]]
+name = "DevDocs: PowerShell"
+about = "PowerShell reference documentation"
+license = "© Microsoft Corporation Code licensed under an MIT-style License. Documentation licensed under CC BY 4.0."
+home = "https://learn.microsoft.com/powershell"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_powershell_2026-10.zim"
+sha256 = "845e4664886e3b6b51e5313786d9848b7b6759b58a6a2e7491459dfb4551611f"
+link = "https://devdocs.io/powershell/{path}"
+
+[[sources]]
+name = "DevDocs: Prettier"
+about = "Prettier reference documentation"
+license = "© James Long and contributors. Licensed under the MIT License."
+home = "https://prettier.io/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_prettier_2026-10.zim"
+sha256 = "030b96cc5e4e3849d2c0b1f537ac5f2f689cb1577f350b528bf1e68c9d40db9a"
+link = "https://devdocs.io/prettier/{path}"
+
+[[sources]]
+name = "DevDocs: Pug"
+about = "Pug reference documentation"
+license = "© Pug authors Licensed under the MIT license."
+home = "https://pugjs.org/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_pug_2026-10.zim"
+sha256 = "543cf6713010fde077033dbc868a9bc77958d360280afeb9f7d45e322bbbea9a"
+link = "https://devdocs.io/pug/{path}"
+
+[[sources]]
+name = "DevDocs: Puppeteer"
+about = "Puppeteer reference documentation"
+license = "© 2017–2026 Google Inc Licensed under the Apache License 2.0."
+home = "https://pptr.dev/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_puppeteer_2026-10.zim"
+sha256 = "16f30fb765be5ec9765795bcb97f20f5409c78737cebafd42128f2d3b6947c6b"
+link = "https://devdocs.io/puppeteer/{path}"
+
+[[sources]]
+name = "DevDocs: Pygame"
+about = "Pygame reference documentation"
+license = "© Pygame Developers. Licensed under the GNU LGPL License version 2.1."
+home = "https://www.pygame.org/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_pygame_2026-10.zim"
+sha256 = "10580d4ed5ffbe4e74e4b66353c5abe8a5e819754b38fa3e8993c2504393eccc"
+link = "https://devdocs.io/pygame/{path}"
+
+[[sources]]
+name = "DevDocs: pytest"
+about = "pytest reference documentation"
+license = "© 2015–2026 Holger Krekel and pytest-dev team Licensed under the MIT License."
+home = "https://pytest.org/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_pytest_2026-10.zim"
+sha256 = "7e63f3fe5cf5329dcb03960208834489173a840d06d2ab9e5865f95a2070e6d2"
+link = "https://devdocs.io/pytest/{path}"
+
+[[sources]]
+name = "DevDocs: Python"
+about = "Python reference documentation"
+license = "© 2001 Python Software Foundation Licensed under the PSF License."
+home = "https://www.python.org/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_python_2026-10.zim"
+sha256 = "f9ac72bb99c0b29f57ddff1c686e83b63b35568d35dc58b63bdd7ef554a83009"
+link = "https://devdocs.io/python/{path}"
+
+[[sources]]
+name = "DevDocs: PyTorch"
+about = "PyTorch reference documentation"
+license = "© 2026, PyTorch Contributors PyTorch has a BSD-style license, as found in the LICENSE file."
+home = "https://pytorch.org/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_pytorch_2026-10.zim"
+sha256 = "c00adf126ccb605ab6bc725525459ee42ee9a801d65547c9c5e8fbca88599774"
+link = "https://devdocs.io/pytorch/{path}"
+
+[[sources]]
+name = "DevDocs: Q"
+about = "Q reference documentation"
+license = "© 2009–2018 Kristopher Michael Kowal Licensed under the MIT License."
+home = "http://documentup.com/kriskowal/q/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_q_2026-10.zim"
+sha256 = "ece1e6bfb0a8d0938c477ea7392bcaaeb3601c342d3433d7cb26c1d5312ef959"
+link = "https://devdocs.io/q/{path}"
+
+[[sources]]
+name = "DevDocs: Qt"
+about = "Qt reference documentation"
+license = "© The Qt Company Ltd Licensed under the GNU Free Documentation License, Version 1.3."
+home = "https://www.qt.io"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_qt_2026-10.zim"
+sha256 = "963b902c87b5780c45100e1a417df978a636fa23df2f8d4096061411b55126ac"
+link = "https://devdocs.io/qt/{path}"
+
+[[sources]]
+name = "DevDocs: QUnit"
+about = "QUnit reference documentation"
+license = "© OpenJS Foundation and contributors. Licensed under the MIT license."
+home = "https://qunitjs.com/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_qunit_2026-10.zim"
+sha256 = "4796e3415901ab14d56aedf85b20ba9bdb5fc871e7afbb14e0bd05f48be8045c"
+link = "https://devdocs.io/qunit/{path}"
+
+[[sources]]
+name = "DevDocs: R"
+about = "R reference documentation"
+license = "Copyright (©) 1999–2012 R Foundation for Statistical Computing. Licensed under the GNU General Public License ."
+home = "https://www.r-project.org/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_r_2026-10.zim"
+sha256 = "f32eaea16a4b1bc3f9ce680fa15262c536509713375b0ebdd46e2c3b34022128"
+link = "https://devdocs.io/r/{path}"
+
+[[sources]]
+name = "DevDocs: RabbitMQ"
+about = "RabbitMQ reference documentation"
+license = "Copyright © 2005-2026 Broadcom. All Rights Reserved. The term “Broadcom” refers to Broadcom Inc. and/or its subsidiaries. Licensed under the Apache License, Version 2.0."
+home = "https://www.rabbitmq.com/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_rabbitmq_2026-10.zim"
+sha256 = "d2892c866a576ff2180aef0e9f9d10308dca7feae034f6fe1388f0180fa9278d"
+link = "https://devdocs.io/rabbitmq/{path}"
+
+[[sources]]
+name = "DevDocs: Ruby / Rack"
+about = "Ruby / Rack reference documentation"
+license = "© 2007-2021 Leah Neukirchen Licensed under the MIT License."
+home = "https://rack.github.io/rack/3.2/index.html"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_rack_2026-10.zim"
+sha256 = "f5110f613d3c762bf46c041a566cfd88166d87016690bafcc217a654f71ae7d6"
+link = "https://devdocs.io/rack/{path}"
+
+[[sources]]
+name = "DevDocs: Ruby on Rails"
+about = "Ruby on Rails reference documentation"
+license = "© 2004–2021 David Heinemeier Hansson. Licensed under the MIT License."
+home = "https://rubyonrails.org/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_rails_2026-10.zim"
+sha256 = "254f040160edb4503277c5fd625eb288bdada844a634f5eea767649671403a61"
+link = "https://devdocs.io/rails/{path}"
+
+[[sources]]
+name = "DevDocs: Ramda"
+about = "Ramda reference documentation"
+license = "© 2013–2026 Scott Sauyet and Michael Hurley Licensed under the MIT License."
+home = "http://ramdajs.com/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_ramda_2026-10.zim"
+sha256 = "07326ec7a27dcbdaef18abab919fc927de6515d5c8a18a11b7355887273d044c"
+link = "https://devdocs.io/ramda/{path}"
+
+[[sources]]
+name = "DevDocs: React Bootstrap"
+about = "React Bootstrap reference documentation"
+license = "© 2014–present Stephen J. Collings, Matthew Honnibal, Pieter Vanderwerff Licensed under the MIT License (MIT)."
+home = "https://react-bootstrap.github.io"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_react-bootstrap_2026-10.zim"
+sha256 = "199dfa375009c1702b0aba4e291f817b23c6b869dacbf8729eeda0ddeabc56e4"
+link = "https://devdocs.io/react_bootstrap/{path}"
+
+[[sources]]
+name = "DevDocs: React Native"
+about = "React Native reference documentation"
+license = "© 2022 Facebook Inc. Licensed under the Creative Commons Attribution 4.0 International Public License."
+home = "https://reactnative.dev/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_react-native_2026-10.zim"
+sha256 = "2ae27be110c38c1d283f240d1e0ffde625927e93ddc29a1fb8388a0065f3a280"
+link = "https://devdocs.io/react_native/{path}"
+
+[[sources]]
+name = "DevDocs: React Router"
+about = "React Router reference documentation"
+license = "© React Training 2015-2019 © Remix Software 2020-2026 Licensed under the MIT License (MIT)."
+home = "https://reactrouter.com/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_react-router_2026-10.zim"
+sha256 = "1b0d2885e82202a31007447f652b42552650b6ded2c2154ca82e033be03352a5"
+link = "https://devdocs.io/react_router/{path}"
+
+[[sources]]
+name = "DevDocs: React"
+about = "React reference documentation"
+license = "© 2013–present Facebook Inc. Licensed under the Creative Commons Attribution 4.0 International Public License."
+home = "https://react.dev/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_react_2026-11.zim"
+sha256 = "955ca0b52b2fda01af8807971313836bb4d45e85d0165206b3f06e14465b5be1"
+link = "https://devdocs.io/react/{path}"
+
+[[sources]]
+name = "DevDocs: ReactiveX"
+about = "ReactiveX reference documentation"
+license = "© ReactiveX contributors Licensed under the Apache License 2.0."
+home = "http://reactivex.io/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_reactivex_2026-10.zim"
+sha256 = "89eccad801d220f314c11a0e0464c9dc7ef6287d0145b0f91c6e2855b9bb20ae"
+link = "https://devdocs.io/reactivex/{path}"
+
+[[sources]]
+name = "DevDocs: Redis"
+about = "Redis reference documentation"
+license = "© 2006–2026 Redis Ltd. Licensed under the Creative Commons Attribution-ShareAlike License 4.0."
+home = "https://redis.io/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_redis_2026-10.zim"
+sha256 = "8924b8693cf099214d709d6e5670cc9a1184ddaf91bac49b3e3808fa2916787a"
+link = "https://devdocs.io/redis/{path}"
+
+[[sources]]
+name = "DevDocs: Redux"
+about = "Redux reference documentation"
+license = "© 2015–2022 Dan Abramov Licensed under the MIT License."
+home = "http://redux.js.org/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_redux_2026-10.zim"
+sha256 = "c429ee7bb46c6c5778af4ba69f3fcd3d86e99fe7499bf22eda2d529c98f19990"
+link = "https://devdocs.io/redux/{path}"
+
+[[sources]]
+name = "DevDocs: Relay"
+about = "Relay reference documentation"
+license = "© Meta Platforms, Inc. and affiliates. Licensed under the MIT License."
+home = "https://relay.dev/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_relay_2026-10.zim"
+sha256 = "58e5b0cd69ca2a1505c256e867415be5cc61bfe9f58ba1ed9ed117a747b497ba"
+link = "https://devdocs.io/relay/{path}"
+
+[[sources]]
+name = "DevDocs: Requests"
+about = "Requests reference documentation"
+license = "© 2011-2026 Kenneth Reitz and other contributors Licensed under the Apache license."
+home = "https://requests.readthedocs.io/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_requests_2026-10.zim"
+sha256 = "2c25933461764d33facce43ac4930762732405d0f9f16540b15e0e1429495fb0"
+link = "https://devdocs.io/requests/{path}"
+
+[[sources]]
+name = "DevDocs: RequireJS"
+about = "RequireJS reference documentation"
+license = "© jQuery Foundation and other contributors Licensed under the MIT License."
+home = "http://requirejs.org/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_requirejs_2026-10.zim"
+sha256 = "e13bdefcd3a5983681da662e0013b2e56e728beda62eec2f71152190bc5e1bf9"
+link = "https://devdocs.io/requirejs/{path}"
+
+[[sources]]
+name = "DevDocs: RethinkDB"
+about = "RethinkDB reference documentation"
+license = "© RethinkDB contributors Licensed under the Creative Commons Attribution-ShareAlike 3.0 Unported License."
+home = "https://rethinkdb.com/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_rethinkdb_2026-10.zim"
+sha256 = "7c89f8aba6a5a918ced3e4fe283ee26d41c6404590bb3b2bdff81922634019ac"
+link = "https://devdocs.io/rethinkdb/{path}"
+
+[[sources]]
+name = "DevDocs: Ruby"
+about = "Ruby reference documentation"
+license = "Ruby Core © 1993–2025 Yukihiro Matsumoto Licensed under the Ruby License. Ruby Standard Library © contributors Licensed under their own licenses."
+home = "https://www.ruby-lang.org/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_ruby_2026-10.zim"
+sha256 = "8ee6019b82772b725c7e8e28695d88f8fdc2bb62dd4162721572e38e946e0971"
+link = "https://devdocs.io/ruby/{path}"
+
+[[sources]]
+name = "DevDocs: Rust"
+about = "Rust reference documentation"
+license = "© 2010 The Rust Project Developers Licensed under the Apache License, Version 2.0 or the MIT license, at your option."
+home = "https://www.rust-lang.org/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_rust_2026-10.zim"
+sha256 = "90350f0cf55b26190b7fdc3b52f06fb263d835d4458f7c870be15a0a6a856023"
+link = "https://devdocs.io/rust/{path}"
+
+[[sources]]
+name = "DevDocs: RxJS"
+about = "RxJS reference documentation"
+license = "© 2015–2022 Google, Inc., Netflix, Inc., Microsoft Corp. and contributors. Code licensed under an Apache-2.0 License. Documentation licensed under CC BY 4.0."
+home = "https://rxjs.dev/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_rxjs_2026-08.zim"
+sha256 = "09b5a7cf191e0d2900b7482c819f1a240d793ed2f40c579a841f744751aebb6b"
+link = "https://devdocs.io/rxjs/{path}"
+
+[[sources]]
+name = "DevDocs: SaltStack"
+about = "SaltStack reference documentation"
+license = "© 2011–2026 VMware, Inc. and the Salt Project contributors. Licensed under the Apache License, Version 2.0."
+home = "https://www.saltproject.io/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_saltstack_2026-10.zim"
+sha256 = "645d3a8ead9e29134900aba276fb32aa1c2892f1d75dbdbf2eebd222e67c8b90"
+link = "https://devdocs.io/saltstack/{path}"
+
+[[sources]]
+name = "DevDocs: Sanctuary Def"
+about = "Sanctuary Def reference documentation"
+license = "© 2020 Sanctuary © 2016 Plaid Technologies, Inc. Licensed under the MIT License."
+home = "https://github.com/sanctuary-js/sanctuary-def"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_sanctuary-def_2026-10.zim"
+sha256 = "9a56e5cec4f9f836d49cd25b6da2fed8de68a046ffdfc89f6a846088515a2347"
+link = "https://devdocs.io/sanctuary_def/{path}"
+
+[[sources]]
+name = "DevDocs: Sanctuary Type Classes"
+about = "Sanctuary Type Classes reference documentation"
+license = "© 2020 Sanctuary © 2016 Plaid Technologies, Inc. Licensed under the MIT License."
+home = "https://github.com/sanctuary-js/sanctuary-type-classes"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_sanctuary-type-classes_2026-05.zim"
+sha256 = "e83c3d20cee8c5c767306fd4981ef50edf103edc7afc2c431fa889883c50a3f5"
+link = "https://devdocs.io/sanctuary_type_classes/{path}"
+
+[[sources]]
+name = "DevDocs: Sanctuary"
+about = "Sanctuary reference documentation"
+license = "© 2020 Sanctuary © 2016 Plaid Technologies, Inc. Licensed under the MIT License."
+home = "https://sanctuary.js.org/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_sanctuary_2026-10.zim"
+sha256 = "ff4f6cbda8794ef38c30e94cee61d06c9be3ff66465746b8ea2456d7cc7d5f27"
+link = "https://devdocs.io/sanctuary/{path}"
+
+[[sources]]
+name = "DevDocs: Sass"
+about = "Sass reference documentation"
+license = "© 2006–2026 the Sass team, and numerous contributors Licensed under the MIT License."
+home = "http://sass-lang.com/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_sass_2026-11.zim"
+sha256 = "7c218f14b2de59d2cea667949cb43bc7ef1af39d1d111f772a3c5cdd1d9111ae"
+link = "https://devdocs.io/sass/{path}"
+
+[[sources]]
+name = "DevDocs: Scala"
+about = "Scala reference documentation"
+license = "© 2002-2022 EPFL, with contributions from Lightbend. Licensed under the Apache License, Version 2.0."
+home = "https://www.scala-lang.org/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_scala_2026-10.zim"
+sha256 = "b0cb3492b06b3b7b739cb7e7b36d347470ea181835012d15f072797f089838c5"
+link = "https://devdocs.io/scala/{path}"
+
+[[sources]]
+name = "DevDocs: scikit-image"
+about = "scikit-image reference documentation"
+license = "© 2019 the scikit-image team Licensed under the BSD 3-clause License."
+home = "https://scikit-image.org/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_scikit-image_2026-10.zim"
+sha256 = "220adc4eeb238598abd4f24f279b6969a5e195fbaa3f4e2fa5e4558338abf726"
+link = "https://devdocs.io/scikit_image/{path}"
+
+[[sources]]
+name = "DevDocs: scikit-learn"
+about = "scikit-learn reference documentation"
+license = "© 2007–2026 The scikit-learn developers Licensed under the 3-clause BSD License."
+home = "https://scikit-learn.org/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_scikit-learn_2026-10.zim"
+sha256 = "1b826f1a024c175977b9f57310b9657feea30a1281dd298d496cc100bde71dc2"
+link = "https://devdocs.io/scikit_learn/{path}"
+
+[[sources]]
+name = "DevDocs: Sequelize"
+about = "Sequelize reference documentation"
+license = "Copyright © 2014–present Sequelize contributors Licensed under the MIT License."
+home = "https://sequelize.org/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_sequelize_2026-10.zim"
+sha256 = "315550a204d21ebd3cdb7291a19a02a5e1562cc6f73df832a3af4a7032b089d7"
+link = "https://devdocs.io/sequelize/{path}"
+
+[[sources]]
+name = "DevDocs: Sinon.JS"
+about = "Sinon.JS reference documentation"
+license = "© 2010–2026 Christian Johansen Licensed under the BSD License."
+home = "https://sinonjs.org/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_sinon_2026-10.zim"
+sha256 = "dd1c17aad6fccc965c259d048cef9b23b7683f76cca2543dfea9e380e084375c"
+link = "https://devdocs.io/sinon/{path}"
+
+[[sources]]
+name = "DevDocs: Socket.IO"
+about = "Socket.IO reference documentation"
+license = "© 2014–2021 Automattic Licensed under the MIT License."
+home = "https://socket.io/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_socketio_2026-10.zim"
+sha256 = "6ef47e1e4fd38b524ace1ce259f1236c3adfe1d3ace6402c995fa89f0c48ed30"
+link = "https://devdocs.io/socketio/{path}"
+
+[[sources]]
+name = "DevDocs: Spring Boot"
+about = "Spring Boot reference documentation"
+license = "Copyright © 2012-2026 Broadcom, Inc. and contributors Licensed under the Apache License, Version 2.0."
+home = "https://spring.io/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_spring-boot_2026-10.zim"
+sha256 = "ad21118472c1e0c02019f278ab4eecfc94fedd38e2bbddc5187e344bc30be6ca"
+link = "https://devdocs.io/spring_boot/{path}"
+
+[[sources]]
+name = "DevDocs: SQLite"
+about = "SQLite reference documentation"
+license = "SQLite is in the Public Domain."
+home = "https://sqlite.org/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_sqlite_2026-10.zim"
+sha256 = "d83fda4ba97a83a68d8c369cf1b2f3185a1d2683e5acdeca79be365df690f538"
+link = "https://devdocs.io/sqlite/{path}"
+
+[[sources]]
+name = "DevDocs: Statsmodels"
+about = "Statsmodels reference documentation"
+license = "© 2009–2026 Statsmodels Developers © 2006–2008 Scipy Developers © 2006 Jonathan E. Taylor Licensed under the 3-clause BSD License."
+home = "https://www.statsmodels.org/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_statsmodels_2026-11.zim"
+sha256 = "6dd681cdf6c3f381b58e40306e44a595f974ad02277f350d6db57cc8f7e50d23"
+link = "https://devdocs.io/statsmodels/{path}"
+
+[[sources]]
+name = "DevDocs: Svelte"
+about = "Svelte reference documentation"
+license = "© 2016–2025 Rich Harris and contributors Licensed under the MIT License."
+home = "https://svelte.dev/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_svelte_2026-10.zim"
+sha256 = "72f8900bd11160194f8c39ba1de0edbc2698146fbfd2f3602d3f786b3a5f7b12"
+link = "https://devdocs.io/svelte/{path}"
+
+[[sources]]
+name = "DevDocs: SVG"
+about = "SVG reference documentation"
+license = "© 2005–2026 MDN contributors. Licensed under the Creative Commons Attribution-ShareAlike License v2.5 or later."
+home = "https://developer.mozilla.org/en-US/docs/Web/SVG"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_svg_2026-10.zim"
+sha256 = "42bede984ee7ce1e3ea9be65db29f32cdfea46edaaeafd7d9bf07163539b24cc"
+link = "https://devdocs.io/svg/{path}"
+
+[[sources]]
+name = "DevDocs: Symfony"
+about = "Symfony reference documentation"
+license = "© 2004–2026 Fabien Potencier Licensed under the Creative Commons Attribution-ShareAlike 3.0 Unported License."
+home = "https://symfony.com/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_symfony_2026-10.zim"
+sha256 = "2a324961b7a9166ff5b9ffbbb020e546a96e0726e7fa7da9de0f0c8bb406ce78"
+link = "https://devdocs.io/symfony/{path}"
+
+[[sources]]
+name = "DevDocs: Tcl/Tk"
+about = "Tcl/Tk reference documentation"
+license = "Licensed under Tcl/Tk terms"
+home = "https://www.tcl-lang.org/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_tcl-tk_2026-10.zim"
+sha256 = "c861f9e77b967ec44dace624a8069c31d3a45a0b24d8cbbbabdf7fdba60b6d30"
+link = "https://devdocs.io/tcl_tk/{path}"
+
+[[sources]]
+name = "DevDocs: Tcllib"
+about = "Tcllib reference documentation"
+license = "Licensed under the BSD license"
+home = "https://core.tcl-lang.org/tcllib/doc/trunk/embedded/index.md"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_tcllib_2026-10.zim"
+sha256 = "bcdb7ba12bdcffe326143438c668ccd46be5fb4b41a6b1206eea0425e4531533"
+link = "https://devdocs.io/tcllib/{path}"
+
+[[sources]]
+name = "DevDocs: TensorFlow C++"
+about = "TensorFlow C++ reference documentation"
+license = "© 2022 The TensorFlow Authors. All rights reserved. Licensed under the Creative Commons Attribution License 4.0. Code samples licensed under the Apache 2.0 License."
+home = "https://devdocs.io"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_tensorflow-cpp_2026-10.zim"
+sha256 = "cf67316c329c8395ba89f1bbd04d9152fe2e961e04d295b7ede44ef048596424"
+link = "https://devdocs.io/tensorflow_cpp/{path}"
+
+[[sources]]
+name = "DevDocs: TensorFlow"
+about = "TensorFlow reference documentation"
+license = "© 2022 The TensorFlow Authors. All rights reserved. Licensed under the Creative Commons Attribution License 4.0. Code samples licensed under the Apache 2.0 License."
+home = "https://www.tensorflow.org/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_tensorflow_2026-08.zim"
+sha256 = "772be31960f5279b07fbd946c98b06e5ebf5070d0fa76c7b9ba7dc5eea93db31"
+link = "https://devdocs.io/tensorflow/{path}"
+
+[[sources]]
+name = "DevDocs: Terraform"
+about = "Terraform reference documentation"
+license = "© 2026 HashiCorp Licensed under the MPL 2.0 License."
+home = "https://www.terraform.io/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_terraform_2026-10.zim"
+sha256 = "b1ebacb0f9178ebbc40d322a1f85340c6b5da5164a0ee4fc23d3ef737ca186c3"
+link = "https://devdocs.io/terraform/{path}"
+
+[[sources]]
+name = "DevDocs: Three.js"
+about = "Three.js reference documentation"
+license = "© 2010–2026 Three.js Authors Licensed under the MIT License."
+home = "https://threejs.org/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_threejs_2026-10.zim"
+sha256 = "a9ab9c702b45986881aafb5ed4beb1b31ff08895ce0dd763107c1d329a23ebd6"
+link = "https://devdocs.io/threejs/{path}"
+
+[[sources]]
+name = "DevDocs: Tokio"
+about = "Tokio reference documentation"
+license = "MIT License Copyright © Tokio Contributors"
+home = "https://tokio.rs/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_tokio_2026-10.zim"
+sha256 = "519c6b4d50f4f9d15c0b8d067d420e68be833c9fcd8b45819aed379f54e19e75"
+link = "https://devdocs.io/tokio/{path}"
+
+[[sources]]
+name = "DevDocs: Trio"
+about = "Trio reference documentation"
+license = "© 2017 Nathaniel J. Smith Licensed under the MIT License."
+home = "https://trio.readthedocs.io/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_trio_2026-10.zim"
+sha256 = "5df185f0722e9f83d1434cdc54013d26967a6120b952441b31442bd0e5254bbe"
+link = "https://devdocs.io/trio/{path}"
+
+[[sources]]
+name = "DevDocs: Twig"
+about = "Twig reference documentation"
+license = "© 2009–2018 by the Twig Team Licensed under the three clause BSD license. The Twig logo is © 2010–2020 Symfony"
+home = "https://twig.symfony.com/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_twig_2026-10.zim"
+sha256 = "f1972580efdb99ba6fe967a9362bd608e8384107393587ecea5bbea50d77cb43"
+link = "https://devdocs.io/twig/{path}"
+
+[[sources]]
+name = "DevDocs: TypeScript"
+about = "TypeScript reference documentation"
+license = "© 2012-2026 Microsoft Licensed under the Apache License, Version 2.0."
+home = "https://www.typescriptlang.org"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_typescript_2026-10.zim"
+sha256 = "127b42420f86d71c76444a2f0c7726265cfa376dfded159a455a5729779ec402"
+link = "https://devdocs.io/typescript/{path}"
+
+[[sources]]
+name = "DevDocs: Underscore.js"
+about = "Underscore.js reference documentation"
+license = "© 2009–2021 Jeremy Ashkenas, DocumentCloud and Investigative Reporters & Editors Licensed under the MIT License."
+home = "https://underscorejs.org"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_underscore_2026-10.zim"
+sha256 = "312942edfa2f096815eb18f44ffe3a950aadf7fbff93001f76d1ec68b8b1f40f"
+link = "https://devdocs.io/underscore/{path}"
+
+[[sources]]
+name = "DevDocs: Vagrant"
+about = "Vagrant reference documentation"
+license = "© 2010–2026 HashiCorp, an IBM Company Licensed under the MIT License."
+home = "https://developer.hashicorp.com/vagrant"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_vagrant_2026-10.zim"
+sha256 = "7c1c3c2f02441741367470c0b481940ca20f1409e7a3217fc8c0a411950f4728"
+link = "https://devdocs.io/vagrant/{path}"
+
+[[sources]]
+name = "DevDocs: Valibot"
+about = "Valibot reference documentation"
+license = "© Fabian Hiller Licensed under the MIT License."
+home = "https://valibot.dev/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_valibot_2026-10.zim"
+sha256 = "ecbc7bc6b685d9e6bd069797a8bbc3c66707ca55e0bc3a9cbf9bda89e468c34e"
+link = "https://devdocs.io/valibot/{path}"
+
+[[sources]]
+name = "DevDocs: Varnish"
+about = "Varnish reference documentation"
+license = "Copyright © 2006 Verdens Gang AS Copyright © 2006–2020 Varnish Software AS Licensed under the BSD-2-Clause License."
+home = "https://varnish-cache.org/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_varnish_2026-10.zim"
+sha256 = "6c6741f540a97c19749395794105946e72b45fd6121fcc40c1e63cc94fa5e624"
+link = "https://devdocs.io/varnish/{path}"
+
+[[sources]]
+name = "DevDocs: Vert.x"
+about = "Vert.x reference documentation"
+license = "© 2025 Eclipse Vert.x™ Eclipse Vert.x™ is open source and dual-licensed under the Eclipse Public License 2.0 and the Apache License 2.0. Website design by Michel Krämer."
+home = "http://vertx.io"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_vertx_2026-10.zim"
+sha256 = "438bb69a78e43a6a622e3a3bdf0064fbc076dc4b909d4d38c512c3a875ce1622"
+link = "https://devdocs.io/vertx/{path}"
+
+[[sources]]
+name = "DevDocs: Vite"
+about = "Vite reference documentation"
+license = "© 2019-present, VoidZero Inc. and Vite contributors Licensed under the MIT License."
+home = "https://vite.dev/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_vite_2026-10.zim"
+sha256 = "82027a7aa6a2e7a0e428295090fbeb9a088c07c386cb2d39009711872f86f242"
+link = "https://devdocs.io/vite/{path}"
+
+[[sources]]
+name = "DevDocs: Vitest"
+about = "Vitest reference documentation"
+license = "© 2021-Present VoidZero Inc. and Vitest contributors Licensed under the MIT License."
+home = "https://vitest.dev/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_vitest_2026-10.zim"
+sha256 = "701c0e237f105119acd76dc10ca2080cae43bde6e653db9d591bd5da294614dd"
+link = "https://devdocs.io/vitest/{path}"
+
+[[sources]]
+name = "DevDocs: Vue Router"
+about = "Vue Router reference documentation"
+license = "© 2014-present Evan You, Eduardo San Martin Morote Licensed under the MIT License."
+home = "https://router.vuejs.org"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_vue-router_2026-10.zim"
+sha256 = "9d70f2114301b63cde23acd9c88bf469e429671972132145ea67fe54cc2cc1e7"
+link = "https://devdocs.io/vue_router/{path}"
+
+[[sources]]
+name = "DevDocs: Vue"
+about = "Vue reference documentation"
+license = "© 2018-present, Yuxi (Evan) You and Vue contributors Licensed under the MIT License."
+home = "https://vuejs.org/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_vue_2026-11.zim"
+sha256 = "1de2777a9fcc7a140a00dc2870b4759a06744d75857221401f8c462e00edc8d7"
+link = "https://devdocs.io/vue/{path}"
+
+[[sources]]
+name = "DevDocs: VueUse"
+about = "VueUse reference documentation"
+license = "© 2019-present Anthony Fu Licensed under the MIT License."
+home = "https://vueuse.org/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_vueuse_2026-10.zim"
+sha256 = "ee670b6dc65fb2359b0bdfb2e58444b2312de5ecf3aa3add24e656ecfaf428d1"
+link = "https://devdocs.io/vueuse/{path}"
+
+[[sources]]
+name = "DevDocs: Vuex"
+about = "Vuex reference documentation"
+license = "© 2015–present Evan You Licensed under the MIT License."
+home = "https://vuex.vuejs.org"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_vuex_2026-08.zim"
+sha256 = "0149bff92e5890c8846c54a647db93d5325b9627f272908cd6e1c38505b8b3f2"
+link = "https://devdocs.io/vuex/{path}"
+
+[[sources]]
+name = "DevDocs: Vulkan"
+about = "Vulkan reference documentation"
+license = "© 2014–2017 Khronos Group Inc. Licensed under the Creative Commons Attribution 4.0 International License. Vulkan and the Vulkan logo are registered trademarks of the Khronos Group Inc."
+home = "https://www.khronos.org/vulkan/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_vulkan_2026-10.zim"
+sha256 = "b2f7ba2bbf2cc7b20e3b63ebcff60d0cd91fcdaa3d651654ce538d48e7dc921e"
+link = "https://devdocs.io/vulkan/{path}"
+
+[[sources]]
+name = "DevDocs: Wagtail"
+about = "Wagtail reference documentation"
+license = "© 2014-present Torchbox Ltd and individual contributors. All rights are reserved. Licensed under the BSD License."
+home = "https://wagtail.org/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_wagtail_2026-10.zim"
+sha256 = "0cd2e477d030b899a0198bf368d50be5bbb38d71d15b934ba1c58ab1df6744a4"
+link = "https://devdocs.io/wagtail/{path}"
+
+[[sources]]
+name = "DevDocs: Web Extensions"
+about = "Web Extensions reference documentation"
+license = "© 2005–2026 MDN contributors. Licensed under the Creative Commons Attribution-ShareAlike License v2.5 or later."
+home = "https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_web-extensions_2026-10.zim"
+sha256 = "2cacb6207312510b2e17c8c2d98e46c76dd25579a77279074c2c280f35fbb724"
+link = "https://devdocs.io/web_extensions/{path}"
+
+[[sources]]
+name = "DevDocs: webpack"
+about = "webpack reference documentation"
+license = "© JS Foundation and other contributors Licensed under the Creative Commons Attribution License 4.0."
+home = "https://webpack.js.org/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_webpack_2026-11.zim"
+sha256 = "28d03e47cabbe9d0b5d4f7875e16ff15e731c289ed7d1531814be4630b18f03c"
+link = "https://devdocs.io/webpack/{path}"
+
+[[sources]]
+name = "DevDocs: Werkzeug"
+about = "Werkzeug reference documentation"
+license = "© 2007 Pallets Licensed under the BSD 3-clause License."
+home = "https://palletsprojects.com/p/werkzeug/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_werkzeug_2026-10.zim"
+sha256 = "c155552e51511ec23ada450e4231e52874515eb5b26129b54ee657dad89e2d65"
+link = "https://devdocs.io/werkzeug/{path}"
+
+[[sources]]
+name = "DevDocs: WordPress"
+about = "WordPress reference documentation"
+license = "© 2003–2026 WordPress Foundation Licensed under the GNU GPLv2+ License."
+home = "https://wordpress.org/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_wordpress_2026-10.zim"
+sha256 = "3181e34d84223d68c950f213512e6f5d7db48966cc66afa144b5c2a8cbdc64e2"
+link = "https://devdocs.io/wordpress/{path}"
+
+[[sources]]
+name = "DevDocs: XSLT & XPath"
+about = "XSLT & XPath reference documentation"
+license = "© 2005–2026 MDN contributors. Licensed under the Creative Commons Attribution-ShareAlike License v2.5 or later."
+home = "https://devdocs.io"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_xslt-xpath_2026-10.zim"
+sha256 = "5de02e155942d5fb278cc610f28f1650f18b377f419be6c60ce06a3c8f40a15b"
+link = "https://devdocs.io/xslt_xpath/{path}"
+
+[[sources]]
+name = "DevDocs: Yarn"
+about = "Yarn reference documentation"
+license = "© 2016–present Yarn Contributors Licensed under the BSD License."
+home = "https://yarnpkg.com/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_yarn_2026-10.zim"
+sha256 = "c6c970cac5bc594f15a8492ff67fb3f9a3a89b27089b551f3ada4c2a81c5d479"
+link = "https://devdocs.io/yarn/{path}"
+
+[[sources]]
+name = "DevDocs: Yii"
+about = "Yii reference documentation"
+license = "© 2008–2017 by Yii Software LLC Licensed under the three clause BSD license."
+home = "http://www.yiiframework.com/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_yii_2026-10.zim"
+sha256 = "af13498435b0ddeb2d8c38101a381456b5835ef5d285fa7f4aecfe7fdede6065"
+link = "https://devdocs.io/yii/{path}"
+
+[[sources]]
+name = "DevDocs: Zig"
+about = "Zig reference documentation"
+license = "© 2015–2026, Zig contributors Licensed under the MIT License."
+home = "https://ziglang.org/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_zig_2026-11.zim"
+sha256 = "44deb5bb295379a38705cd9b5ee24b54bf8c7572e0ab804caa2b5ca426b43a36"
+link = "https://devdocs.io/zig/{path}"
+
+[[sources]]
+name = "DevDocs: Zsh"
+about = "Zsh reference documentation"
+license = "The Z Shell is copyright © 1992–2017 Paul Falstad, Richard Coleman, Zoltán Hidvégi, Andrew Main, Peter Stephenson, Sven Wischnowsky, and others. Licensed under the MIT License."
+home = "https://zsh.sourceforge.io/"
+url = "https://download.kiwix.org/zim/devdocs/devdocs_en_zsh_2026-10.zim"
+sha256 = "338f096c022487ea3dc07969046c7944270f97ee90d53ee10589cd22023a33c4"
+link = "https://devdocs.io/zsh/{path}"
+
+[[sources]]
+name = "Stack Exchange: Unix & Linux"
+about = "Questions and answers on Linux and Unix: the shell, commands, system administration, with each post's author"
+license = "CC BY-SA 2.5, 3.0 or 4.0 by post date (stackoverflow.com/help/licensing)"
+home = "https://unix.stackexchange.com"
+url = "https://download.kiwix.org/zim/stack_exchange/unix.stackexchange.com_en_all_2026-10.zim"
+sha256 = "793f0fbaf64e9eb8d2fd59fec80f62cf94acb22ca94c87eb25ae145dd589e551"
+link = "https://unix.stackexchange.com/{path}"
+include = ["^questions/[0-9]+/"]
+drop = [".s-user-card--rep", ".s-user-card--awards", ".s-avatar", ".votecell", ".comment-score", ".comment-actions", ".user-gravatar32", ".post-taglist"]
+
+[[sources]]
+name = "Stack Exchange: Ask Ubuntu"
+about = "Questions and answers on Ubuntu Linux, with each post's author"
+license = "CC BY-SA 2.5, 3.0 or 4.0 by post date (stackoverflow.com/help/licensing)"
+home = "https://askubuntu.com"
+url = "https://download.kiwix.org/zim/stack_exchange/askubuntu.com_en_all_2026-10.zim"
+sha256 = "126123033e9f06b9a98461be2c57c926b9501e80cf7851ba110a57574a97d248"
+link = "https://askubuntu.com/{path}"
+include = ["^questions/[0-9]+/"]
+drop = [".s-user-card--rep", ".s-user-card--awards", ".s-avatar", ".votecell", ".comment-score", ".comment-actions", ".user-gravatar32", ".post-taglist"]
+
+[[sources]]
+name = "Stack Exchange: Server Fault"
+about = "Questions and answers on servers and networks, with each post's author"
+license = "CC BY-SA 2.5, 3.0 or 4.0 by post date (stackoverflow.com/help/licensing)"
+home = "https://serverfault.com"
+url = "https://download.kiwix.org/zim/stack_exchange/serverfault.com_en_all_2026-10.zim"
+sha256 = "b734f98236e2190d508f60e73cd24ac1f2708b16c2b1d9f7ba5851228a781692"
+link = "https://serverfault.com/{path}"
+include = ["^questions/[0-9]+/"]
+drop = [".s-user-card--rep", ".s-user-card--awards", ".s-avatar", ".votecell", ".comment-score", ".comment-actions", ".user-gravatar32", ".post-taglist"]
+
+[[sources]]
+name = "Stack Exchange: Super User"
+about = "Questions and answers on computers: Windows, macOS, hardware and software, with each post's author"
+license = "CC BY-SA 2.5, 3.0 or 4.0 by post date (stackoverflow.com/help/licensing)"
+home = "https://superuser.com"
+url = "https://download.kiwix.org/zim/stack_exchange/superuser.com_en_all_2026-10.zim"
+sha256 = "e2392c0ccb7627740c4bd8e922d41b5d592da35ab4985f89d833298dc7e92f76"
+link = "https://superuser.com/{path}"
+include = ["^questions/[0-9]+/"]
+drop = [".s-user-card--rep", ".s-user-card--awards", ".s-avatar", ".votecell", ".comment-score", ".comment-actions", ".user-gravatar32", ".post-taglist"]

@@ -1,0 +1,918 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Almanac: a private AI assistant that works offline</title>
+  <meta name="description" content="Almanac is an AI assistant that runs on your own computer, so nothing you ask leaves it. No account, no subscription, and no internet needed once it's set up. It answers from libraries you download once, shows where each answer came from, and can help with your files. Free for Mac, Windows and Linux, and open source.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#14171c" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Almanac: a private AI assistant that works offline">
+  <meta property="og:description" content="An AI assistant that runs on your own computer, so nothing you ask leaves it. It works offline, answers from libraries you download once, and shows where each answer came from.">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+  <script src="download.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></symbol>
+  <symbol id="i-book-open" viewBox="0 0 24 24"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></symbol>
+  <symbol id="i-books" viewBox="0 0 24 24"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v15H6.5A2.5 2.5 0 0 0 4 20.5 2.5 2.5 0 0 0 6.5 23H19"/><path d="M8 7h7"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+  <symbol id="i-compose" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></symbol>
+  <symbol id="i-terminal" viewBox="0 0 24 24"><path d="m5 8 4 4-4 4"/><path d="M12 17h7"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/></symbol>
+  <symbol id="i-window" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-photo" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol>
+  <symbol id="i-wifi-off" viewBox="0 0 24 24"><path d="M2 8.8a15 15 0 0 1 4.2-2.6M10.7 5.1A15 15 0 0 1 22 8.8M5 12.9a10 10 0 0 1 5.2-2.7M16.8 11a10 10 0 0 1 2.2 1.9M8.5 16.4a5 5 0 0 1 7 0M12 20h.01M3 3l18 18"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+  <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></symbol>
+  <symbol id="i-cross" viewBox="0 0 24 24"><path d="M9.5 3.5h5v6h6v5h-6v6h-5v-6h-6v-5h6z"/></symbol>
+  <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19C5 11 11 5 20 5c0 9-6 14-14 14"/><path d="m5 19 8-8"/></symbol>
+  <symbol id="i-plane" viewBox="0 0 24 24"><path d="m3 11 18-7-7 18-3-8z"/><path d="m11 14 6-6"/></symbol>
+  <symbol id="i-scales" viewBox="0 0 24 24"><path d="M12 4v16M6 7h12M8 20h8"/><path d="m6 7-3 6a3 3 0 0 0 6 0zM18 7l-3 6a3 3 0 0 0 6 0z"/></symbol>
+  <symbol id="i-github" viewBox="0 0 24 24"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></symbol>
+</svg>
+
+<header class="masthead">
+  <div class="wrap masthead-inner">
+    <a class="wordmark" href="#top">
+      <img src="icon.svg" alt="" width="30" height="30">
+      <span>Almanac</span>
+    </a>
+    <nav class="nav" aria-label="Sections">
+      <ul>
+        <li><a href="#privacy">Privacy</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#agent">Your files</a></li>
+        <li><a href="#packs">Packs</a></li>
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#download">Download</a></li>
+        <li><a href="#faq">Questions</a></li>
+      </ul>
+    </nav>
+    <a class="masthead-repo" href="https://github.com/acmeyer/almanac">
+      <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>
+      <span>GitHub</span>
+    </a>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="wrap hero-text">
+      <img class="hero-mark" src="icon.svg" alt="" width="76" height="76">
+      <p class="hero-kicker">A private AI assistant that works offline</p>
+      <h1 id="hero-title">Ask anything. It never leaves your&nbsp;computer.</h1>
+      <p class="hero-lede">
+        Almanac is an AI assistant that runs entirely on your own computer. There’s no account and
+        no subscription, and nothing you type or say is sent anywhere. It works with the Wi-Fi off,
+        answers from a library of trusted guides you download once, shows you where each answer
+        came from, and can help with the files in folders you choose. Type your questions or ask
+        them out loud, and hear the answers read back.
+      </p>
+      <ul class="hero-facts" aria-label="At a glance">
+        <li>Nothing you ask leaves your computer</li>
+        <li>Works without internet</li>
+        <li>Type or ask out loud</li>
+        <li>Bring your own model</li>
+        <li>No account, no tracking</li>
+        <li>Free and open source</li>
+      </ul>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#download" data-download-hero>
+          <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
+          <span>Download Almanac</span>
+        </a>
+        <a class="btn" href="https://github.com/acmeyer/almanac">
+          <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>
+          View the code on GitHub
+        </a>
+      </div>
+      <p class="hero-platforms">
+        Free for Mac, Windows and Linux.
+      </p>
+      <ul class="hero-shelf" aria-hidden="true">
+        <li class="cover" data-pack="survival"><svg class="icon"><use href="#i-compass"/></svg><b>Survival</b><small>44&nbsp;MB</small></li>
+        <li class="cover" data-pack="medical"><svg class="icon"><use href="#i-cross"/></svg><b>Medical</b><small>338&nbsp;MB</small></li>
+        <li class="cover" data-pack="food"><svg class="icon"><use href="#i-leaf"/></svg><b>Food and homesteading</b><small>174&nbsp;MB</small></li>
+        <li class="cover" data-pack="flying"><svg class="icon"><use href="#i-plane"/></svg><b>Flying</b><small>108&nbsp;MB</small></li>
+        <li class="cover" data-pack="law-money"><svg class="icon"><use href="#i-scales"/></svg><b>Law and money</b><small>259&nbsp;MB</small></li>
+        <li class="cover" data-pack="home-repair"><svg class="icon"><use href="#i-wrench"/></svg><b>Home, repair and off-grid</b><small>1.5&nbsp;GB</small></li>
+        <li class="cover" data-pack="travel"><svg class="icon"><use href="#i-globe"/></svg><b>Travel and languages</b><small>704&nbsp;MB</small></li>
+        <li class="cover" data-pack="wikipedia"><svg class="icon"><use href="#i-books"/></svg><b>Wikipedia</b><small>from 1.2&nbsp;GB</small></li>
+        <li class="cover" data-pack="textbooks"><svg class="icon"><use href="#i-book-open"/></svg><b>Textbooks</b><small>from 583&nbsp;MB</small></li>
+      </ul>
+    </div>
+
+    <figure class="wrap-wide shot shot-hero">
+      <div class="window">
+        <picture>
+          <source media="(max-width: 40rem) and (prefers-color-scheme: dark)" srcset="img/chat-narrow-dark.png" width="1098" height="1600">
+          <source media="(max-width: 40rem)" srcset="img/chat-narrow-light.png" width="1098" height="1600">
+          <source media="(prefers-color-scheme: dark)" srcset="img/chat-dark.png" width="2240" height="1520">
+          <img src="img/chat-light.png" width="2240" height="1520" fetchpriority="high"
+               alt="Almanac's window. In a chat titled Disinfecting water with bleach, someone asks how much bleach to add to a gallon of water. The assistant searches a library called Prep docs, reads one passage, and answers with a table of drops per gallon for 6% and 8.25% bleach, then names its source: Prep docs, Making water safe to drink, Disinfecting with bleach.">
+        </picture>
+        <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
+      </div>
+      <figcaption>
+        With sample data: asked about bleach, Almanac looked it up in a library of the user’s own
+        documents and named its source.
+      </figcaption>
+    </figure>
+  </section>
+
+  <section class="section section-tint" id="privacy" aria-labelledby="privacy-title">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="kicker">Private and offline</p>
+        <h2 id="privacy-title">Your questions stay on your computer.</h2>
+        <p class="lede">
+          Most AI assistants send everything you type to a company’s servers. Almanac doesn’t: the
+          AI runs on your own computer, so your questions, your files and the answers never leave
+          it. There’s no account and no tracking, and the code is public, so anyone can check.
+        </p>
+      </header>
+
+      <ul class="pillars">
+        <li>
+          <svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>
+          <h3>Nothing leaves</h3>
+          <p>
+            Your questions, the answers, your files and what it remembers about you stay on your
+            computer. No company ever sees them.
+          </p>
+        </li>
+        <li>
+          <svg class="icon" aria-hidden="true"><use href="#i-wifi-off"/></svg>
+          <h3>Works offline</h3>
+          <p>
+            Once it’s set up, it answers on a plane, at a cabin, in a power cut, or on a computer
+            that’s never online.
+          </p>
+        </li>
+        <li>
+          <svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>
+          <h3>Online only when you ask</h3>
+          <p>
+            It never goes online on its own. Downloads and update checks happen when you click,
+            and a program it runs for you gets the internet only if you allow it.
+          </p>
+        </li>
+      </ul>
+
+      <div class="ledger">
+        <div class="ledger-col">
+          <h3><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Stays on your computer</h3>
+          <ul>
+            <li>Your questions, the answers and your saved chats.</li>
+            <li>The AI model itself, which runs on your computer instead of a company’s servers.</li>
+            <li>Your files, your libraries and the packs you download.</li>
+            <li>What it remembers about you, in a note you can read and edit.</li>
+          </ul>
+        </div>
+        <div class="ledger-col">
+          <h3><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg> Goes online only when you ask</h3>
+          <ul>
+            <li>Downloading a model, a pack or an update, when you click Download.</li>
+            <li>Checking for updates, when you click Check, or each time it opens if you turn that on.</li>
+            <li>Programs it runs for you, in folders where you’ve turned on internet access, or on a computer without a sandbox, such as a Windows PC, when you approve them.</li>
+            <li>Links you open, in your web browser.</li>
+          </ul>
+          <p class="ledger-note">Downloads and update checks never include your chats or files. A program you let online can send what it can read, so turn internet access on only where you need it.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="features" aria-labelledby="features-title">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="kicker">What it does</p>
+        <h2 id="features-title">An assistant and a reference library, in one app.</h2>
+        <p class="lede">
+          Ask it questions, look things up, or hand it a task. Once a model and a few packs are
+          downloaded, all of it works without a connection.
+        </p>
+      </header>
+
+      <div class="entries">
+        <article class="entry">
+          <h3><svg class="icon" aria-hidden="true"><use href="#i-cpu"/></svg> Bring your own model (BYOM)</h3>
+          <p>
+            Use the AI model you want. Almanac suggests models that did well in its tests and marks
+            the one that suits your computer, so getting one takes a click. Or bring your own: most
+            open models work, including ones you’ve already downloaded. Switch any time, and your
+            chats and libraries stay.
+          </p>
+        </article>
+        <article class="entry">
+          <h3><svg class="icon" aria-hidden="true"><use href="#i-book-open"/></svg> Answers with their sources</h3>
+          <p>
+            When an answer comes from a library, it ends with the pages the AI read. Click one to
+            read the passage yourself. Almanac checks every source it names, so it can’t cite a
+            page it never opened.
+          </p>
+        </article>
+        <article class="entry">
+          <h3><svg class="icon" aria-hidden="true"><use href="#i-photo"/></svg> Photos and documents</h3>
+          <p>
+            Attach a photo or a file to a question, or drop it on the window. The suggested models
+            can see photos, so you can ask about what’s in one. Almanac keeps a copy with the chat.
+          </p>
+        </article>
+        <article class="entry">
+          <h3><svg class="icon" aria-hidden="true"><use href="#i-mic"/></svg> Ask out loud</h3>
+          <p>
+            Click the microphone and say your question; it appears in the message box for you to
+            check before you send it. Answers can be read back to you, too. What you say stays on
+            your computer.
+          </p>
+        </article>
+        <article class="entry">
+          <h3><svg class="icon" aria-hidden="true"><use href="#i-books"/></svg> Ready-made libraries</h3>
+          <p>
+            Survival and first aid, medicine, home repair, food, flying, law and money, travel,
+            textbooks, a dictionary, programming references and Wikipedia, each one download.
+            <a href="#packs">See the packs</a>.
+          </p>
+        </article>
+        <article class="entry">
+          <h3><svg class="icon" aria-hidden="true"><use href="#i-folder"/></svg> Your own documents</h3>
+          <p>
+            Make a library from a folder of PDFs, Word files, ebooks or notes, and Almanac
+            searches and cites them like any other source. Update it to pick up new and changed
+            files.
+          </p>
+        </article>
+        <article class="entry">
+          <h3><svg class="icon" aria-hidden="true"><use href="#i-compose"/></svg> It remembers what you tell it</h3>
+          <p>
+            Ask it to remember something and it keeps a note, in a plain file you can read and
+            edit. Its notes, saved chats and the things it makes for you go in an Almanac folder
+            you can open.
+          </p>
+        </article>
+        <article class="entry">
+          <h3><svg class="icon" aria-hidden="true"><use href="#i-terminal"/></svg> Help with real work</h3>
+          <p>
+            Give it a folder and a task, like sorting files, cleaning up a spreadsheet or writing
+            a small program. It works only in folders you choose.
+            <a href="#agent">How it’s kept safe</a>.
+          </p>
+        </article>
+        <article class="entry">
+          <h3><svg class="icon" aria-hidden="true"><use href="#i-undo"/></svg> Undo its edits</h3>
+          <p>
+            Changed your mind? Put back a file it wrote or edited, as long as you haven’t changed
+            the file since. Changes made by programs it runs aren’t covered.
+          </p>
+        </article>
+        <article class="entry">
+          <h3><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg> Updates when you want them</h3>
+          <p>
+            Check for a new version in Settings, or let Almanac check each time it opens. An
+            update installs only when you say so, and only if it’s signed by Almanac.
+          </p>
+        </article>
+        <article class="entry">
+          <h3><svg class="icon" aria-hidden="true"><use href="#i-window"/></svg> An app, and a command line</h3>
+          <p>
+            The desktop app does it all. For people who live in a terminal, it comes with the
+            <code>almanac</code> command, which does the same and shares the app’s models and packs.
+          </p>
+        </article>
+      </div>
+
+      <div class="feature-shots">
+        <figure class="shot">
+          <div class="window">
+            <picture>
+              <source media="(max-width: 40rem) and (prefers-color-scheme: dark)" srcset="img/photos-narrow-dark.png" width="1098" height="1440">
+              <source media="(max-width: 40rem)" srcset="img/photos-narrow-light.png" width="1098" height="1440">
+              <source media="(prefers-color-scheme: dark)" srcset="img/photos-dark.png" width="2240" height="1320">
+              <img src="img/photos-light.png" width="2240" height="1320" loading="lazy" decoding="async"
+                   alt="A chat titled Is the creek water safe? The question has a photo of a creek and a PDF of the county's water test attached. The answer says not without treating it first: the test found E. coli in two of four samples, so boil it for one minute or filter it and add bleach. Below the answer is a button to read it aloud, and beside the message box a microphone.">
+            </picture>
+            <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
+          </div>
+          <figcaption>A photo and a document attached to a question.</figcaption>
+        </figure>
+        <figure class="shot">
+          <div class="window">
+            <picture>
+              <source media="(max-width: 40rem) and (prefers-color-scheme: dark)" srcset="img/voice-narrow-dark.png" width="1098" height="1920">
+              <source media="(max-width: 40rem)" srcset="img/voice-narrow-light.png" width="1098" height="1920">
+              <source media="(prefers-color-scheme: dark)" srcset="img/voice-dark.png" width="2240" height="1680">
+              <img src="img/voice-light.png" width="2240" height="1680" loading="lazy" decoding="async"
+                   alt="Settings, Voice. Apple's speech recognition writes down what you say, on this Mac. Kokoro 82M reads answers aloud, in the voice Heart, American English, at normal speed, with a Try it button. A switch, off, reads each answer aloud as soon as it's done. Below, the speech models on this computer, and one more to download.">
+            </picture>
+            <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
+          </div>
+          <figcaption>Voice, in Settings: what writes down what you say, and the voice that reads answers.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-tint" id="agent" aria-labelledby="agent-title">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="kicker">Working with your files</p>
+        <h2 id="agent-title">Give it a folder and a task. It asks before it acts.</h2>
+        <p class="lede">
+          Almanac can read and write files and run programs to get a task done, but only in the
+          folders you choose. It can’t see the rest of your computer.
+        </p>
+      </header>
+
+      <figure class="shot shot-agent">
+        <div class="window">
+          <picture>
+            <source media="(max-width: 40rem) and (prefers-color-scheme: dark)" srcset="img/agent-narrow-dark.png" width="1098" height="1280">
+            <source media="(max-width: 40rem)" srcset="img/agent-narrow-light.png" width="1098" height="1280">
+            <source media="(prefers-color-scheme: dark)" srcset="img/agent-dark.png" width="2240" height="1320">
+            <img src="img/agent-light.png" width="2240" height="1320" loading="lazy" decoding="async"
+                 alt="A chat working in a folder called prep. The assistant has created doses.py, with an Undo link beside it, and now asks: Run this command? python3 doses.py, in ~/projects/prep, sandboxed, no internet. The buttons are Allow, Allow commands in this chat, and Decline.">
+          </picture>
+          <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
+        </div>
+        <figcaption>
+          With sample data: Almanac wrote a file, which can be undone, and asks before running it.
+          The program will run in a sandbox, with no internet.
+        </figcaption>
+      </figure>
+
+      <div class="agent-cols">
+        <div class="agent-text">
+          <h3>You decide how much it can do</h3>
+          <p>
+            Each chat has a setting, and you can change it at any time. In all three, it can read
+            the files in your chosen folders and search your libraries.
+          </p>
+          <div class="table-wrap">
+            <table class="modes">
+              <caption class="vh">What Almanac may do in each setting</caption>
+              <thead>
+                <tr><th scope="col">Setting</th><th scope="col">Changing files</th><th scope="col">Running programs</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Ask first <span class="muted">(default)</span></th><td>asks you first</td><td>asks you first</td></tr>
+                <tr><th scope="row">Auto</th><td>goes ahead, in folders you’ve let it change</td><td>asks first without a sandbox or if a program looks destructive</td></tr>
+                <tr><th scope="row">Read-only</th><td>never</td><td>needs a sandbox and your approval</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            You can allow an action once or say no and tell Almanac what to do instead.
+            You can also approve file edits or ordinary sandboxed commands for the rest of
+            the chat. In Ask first and Auto, Almanac can update its memory without asking.
+          </p>
+        </div>
+
+        <div class="agent-text">
+          <h3>A sandbox on your own computer</h3>
+          <p>
+            On a Mac, and on most Linux computers, every program Almanac runs for you goes into a
+            sandbox: a sealed-off space, enforced by your computer’s own operating system. Inside
+            it, a program can see only the folders you’ve shown Almanac (and the system files any
+            program needs), change only the ones you’ve allowed, and can’t go online unless you’ve
+            turned on internet access for that folder.
+          </p>
+          <p>
+            <strong>What that means for you:</strong> if the AI makes a mistake, or a document
+            tries to trick it, a program it runs can only touch the folders you picked. The rest
+            of your files stay out of reach, and it can’t change Almanac’s own settings.
+          </p>
+          <p>
+            Windows, and some older Linux systems, have no sandbox like this. There, Almanac asks
+            you before every program it runs, and runs none in Read-only. A program you approve
+            runs like one you started yourself, with your files and the internet, so look at what
+            it wants to run before you say yes.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="packs" aria-labelledby="packs-title">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="kicker">The packs</p>
+        <h2 id="packs-title">A reference shelf you can carry.</h2>
+        <p class="lede">
+          Packs are ready-made libraries you download once and keep: survival manuals, medical
+          references, repair guides, textbooks, Wikipedia and more, from sources such as FEMA, the
+          U.S. Army, the WHO and the FAA. This edition is from December 2026.
+        </p>
+      </header>
+
+      <figure class="shot shot-packs">
+        <div class="window">
+          <picture>
+            <source media="(max-width: 40rem) and (prefers-color-scheme: dark)" srcset="img/libraries-narrow-dark.png" width="1098" height="1600">
+            <source media="(max-width: 40rem)" srcset="img/libraries-narrow-light.png" width="1098" height="1600">
+            <source media="(prefers-color-scheme: dark)" srcset="img/libraries-dark.png" width="2240" height="1520">
+            <img src="img/libraries-light.png" width="2240" height="1520" loading="lazy" decoding="async"
+                 alt="The Libraries page. The Medical pack is installed, with its edition and a Remove pack link. Below, under More packs, Home, repair and off-grid is downloading, 615 MB of 1.5 GB, with a progress bar and a Stop link, and Food and homesteading and Law and money each have a Download button with their download and installed sizes.">
+          </picture>
+          <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
+        </div>
+        <figcaption>
+          With sample data: packs download and install from the Libraries page. A stopped download
+          picks up where it left off.
+        </figcaption>
+      </figure>
+
+      <div class="contents">
+        <div class="shelf">
+          <h3 class="shelf-title">Safety and health</h3>
+          <ul class="toc">
+            <li class="toc-entry" data-pack="survival">
+              <p class="toc-line"><span class="toc-name">Survival</span><span class="leader" aria-hidden="true"></span><span class="toc-size"><span class="vh">download </span>44&nbsp;MB</span></p>
+              <p class="toc-about">Emergency preparedness, first aid, water, food storage, cold and heat, and field manuals.</p>
+              <p class="toc-from">Ready.gov, with FEMA’s and DHS’s pages; the U.S. Air Force survival handbook (AFH 10-644); U.S. Army survival, first aid, cold weather, field sanitation, field water and heat manuals; FEMA’s Are You Ready? and CERT manual; Joint Trauma System prolonged casualty care; the Emergency Response Guidebook for hazardous materials; Nuclear War Survival Skills; the USDA home canning guide; IFRC first aid guidelines; WHO drinking-water guidelines; Stack Exchange: The Great Outdoors.</p>
+              <p class="toc-meta">7,746 documents · 75&nbsp;MB installed</p>
+            </li>
+            <li class="toc-entry" data-pack="medical">
+              <p class="toc-line"><span class="toc-name">Medical</span><span class="leader" aria-hidden="true"></span><span class="toc-size"><span class="vh">download </span>338&nbsp;MB</span></p>
+              <p class="toc-about">A medical encyclopedia, health topics and tests, how to take medicines, travel health, and military medicine manuals.</p>
+              <p class="toc-from">WikiMed (Wikipedia’s medical articles); MedlinePlus health topics, tests, genetics and magazine; NHS Medicines A to Z; CDC Travelers’ Health and the Yellow Book; U.S. military medicine manuals (Hospital Corpsman, First Aid, the Ship’s Medicine Chest and more); WHO-ICRC Basic Emergency Care; WHO Managing Complications in Pregnancy and Childbirth.</p>
+              <p class="toc-meta">83,799 documents · 568&nbsp;MB installed</p>
+            </li>
+          </ul>
+
+          <h3 class="shelf-title">Hands-on</h3>
+          <ul class="toc">
+            <li class="toc-entry" data-pack="home-repair">
+              <p class="toc-line"><span class="toc-name">Home, repair and off-grid</span><span class="leader" aria-hidden="true"></span><span class="toc-size"><span class="vh">download </span>1.5&nbsp;GB</span></p>
+              <p class="toc-about">Repair guides for devices and appliances, home improvement, car repair, solar power, cookstoves and appropriate technology.</p>
+              <p class="toc-from">iFixit repair guides; Stack Exchange: Home Improvement, Motor Vehicle Maintenance, Electrical Engineering, Bicycles, Woodworking, Amateur Radio, Sustainable Living and Lifehacks; Appropedia; Energypedia; WikiCiv.</p>
+              <p class="toc-meta">500,616 documents · 3.0&nbsp;GB installed</p>
+            </li>
+            <li class="toc-entry" data-pack="food">
+              <p class="toc-line"><span class="toc-name">Food and homesteading</span><span class="leader" aria-hidden="true"></span><span class="toc-size"><span class="vh">download </span>174&nbsp;MB</span></p>
+              <p class="toc-about">Cooking, recipes, preserving, gardening, homebrewing and animals.</p>
+              <p class="toc-from">Stack Exchange: Seasoned Advice (cooking), Gardening &amp; Landscaping, Homebrewing and Pets; the Wikibooks Cookbook; Public Domain Recipes; the USDA home canning guide.</p>
+              <p class="toc-meta">67,342 documents · 311&nbsp;MB installed</p>
+            </li>
+            <li class="toc-entry" data-pack="flying">
+              <p class="toc-line"><span class="toc-name">Flying</span><span class="leader" aria-hidden="true"></span><span class="toc-size"><span class="vh">download </span>108&nbsp;MB</span></p>
+              <p class="toc-about">How to fly a small airplane, and what a recreational, sport or private pilot studies.</p>
+              <p class="toc-from">The FAA’s pilot handbooks (aeronautical knowledge, airplane flying, aviation weather, risk management, weight and balance, glider, balloon, weight-shift control, powered parachute and rotorcraft) and Plane Sense; the Aeronautical Information Manual and the chart users’ guide; the test standards for recreational, sport and private pilots; the FAA’s pilot safety brochures; the rules for pilots (14 CFR Parts 1, 61, 68, 91 and 103, and 49 CFR Part 830); Stack Exchange: Aviation.</p>
+              <p class="toc-meta">27,543 documents · 186&nbsp;MB installed</p>
+            </li>
+          </ul>
+
+          <h3 class="shelf-title">Everyday life</h3>
+          <ul class="toc">
+            <li class="toc-entry" data-pack="law-money">
+              <p class="toc-line"><span class="toc-name">Law and money</span><span class="leader" aria-hidden="true"></span><span class="toc-size"><span class="vh">download </span>259&nbsp;MB</span></p>
+              <p class="toc-about">How law works in practice, consumers’ rights, and personal finance: budgets, debt, taxes, saving and insurance.</p>
+              <p class="toc-from">Stack Exchange: Law and Personal Finance &amp; Money; the Consumer Rights Wiki; the CFPB’s Your Money, Your Goals toolkit; IRS Publication 17 (your federal income tax).</p>
+              <p class="toc-meta">73,852 documents · 451&nbsp;MB installed</p>
+            </li>
+            <li class="toc-entry" data-pack="travel">
+              <p class="toc-line"><span class="toc-name">Travel and languages</span><span class="leader" aria-hidden="true"></span><span class="toc-size"><span class="vh">download </span>704&nbsp;MB</span></p>
+              <p class="toc-about">Travel guides and phrasebooks for places around the world, and questions and answers on travel, living abroad and learning languages.</p>
+              <p class="toc-from">Wikivoyage; Stack Exchange: Travel, Expatriates, English Language Learners and Language Learning.</p>
+              <p class="toc-meta">210,916 documents · 1.3&nbsp;GB installed</p>
+            </li>
+          </ul>
+        </div>
+
+        <div class="shelf">
+          <h3 class="shelf-title">Reference</h3>
+          <ul class="toc">
+            <li class="toc-entry" data-pack="wikipedia">
+              <p class="toc-line"><span class="toc-name">Wikipedia</span> <span class="toc-note">in three sizes</span></p>
+              <p class="toc-about">English Wikipedia, text only. A larger size has the smaller one’s articles, so install one.</p>
+              <ul class="toc-sizes">
+                <li>
+                  <p class="toc-line"><span class="toc-sub">Lite</span><span class="leader" aria-hidden="true"></span><span class="toc-size"><span class="vh">download </span>1.2&nbsp;GB</span></p>
+                  <p class="toc-meta">The most-read articles · 74,546 documents · 1.9&nbsp;GB installed</p>
+                </li>
+                <li>
+                  <p class="toc-line"><span class="toc-sub">Standard</span><span class="leader" aria-hidden="true"></span><span class="toc-size"><span class="vh">download </span>8.7&nbsp;GB</span></p>
+                  <p class="toc-meta">About a million of the most-read articles · 1,157,235 documents · 14.0&nbsp;GB installed</p>
+                </li>
+                <li>
+                  <p class="toc-line"><span class="toc-sub">Full</span><span class="leader" aria-hidden="true"></span><span class="toc-size"><span class="vh">download </span>24.0&nbsp;GB</span></p>
+                  <p class="toc-meta">Every article · 7,478,421 documents · 39.8&nbsp;GB installed</p>
+                </li>
+              </ul>
+            </li>
+            <li class="toc-entry" data-pack="textbooks">
+              <p class="toc-line"><span class="toc-name">Textbooks</span> <span class="toc-note">in two sizes</span></p>
+              <p class="toc-about">Open textbooks on every subject, each chapter its own document, so an answer can draw on several.</p>
+              <ul class="toc-sizes">
+                <li>
+                  <p class="toc-line"><span class="toc-sub">Standard</span><span class="leader" aria-hidden="true"></span><span class="toc-size"><span class="vh">download </span>583&nbsp;MB</span></p>
+                  <p class="toc-meta">Wikibooks, including Wikijunior and the Cookbook; 84 OpenStax textbooks (math, science, social science, humanities, business, nursing) · 98,487 documents · 1.1&nbsp;GB installed</p>
+                </li>
+                <li>
+                  <p class="toc-line"><span class="toc-sub">Full</span><span class="leader" aria-hidden="true"></span><span class="toc-size"><span class="vh">download </span>1.8&nbsp;GB</span></p>
+                  <p class="toc-meta">Adds the 13 LibreTexts libraries, from K-12 to university: biology, business, chemistry, engineering, geosciences, humanities, K-12, mathematics, medicine, physics, social sciences, statistics and workforce · 340,955 documents · 3.5&nbsp;GB installed</p>
+                </li>
+              </ul>
+            </li>
+            <li class="toc-entry" data-pack="dictionary">
+              <p class="toc-line"><span class="toc-name">Dictionary</span><span class="leader" aria-hidden="true"></span><span class="toc-size"><span class="vh">download </span>3.8&nbsp;GB</span></p>
+              <p class="toc-about">Wiktionary, the English edition: definitions, pronunciations, etymologies, translations and the thesaurus, for words in many languages.</p>
+              <p class="toc-meta">10,478,495 documents · 8.8&nbsp;GB installed</p>
+            </li>
+            <li class="toc-entry" data-pack="developer-docs">
+              <p class="toc-line"><span class="toc-name">Developer docs</span><span class="leader" aria-hidden="true"></span><span class="toc-size"><span class="vh">download </span>3.9&nbsp;GB</span></p>
+              <p class="toc-about">Reference documentation for programming languages, libraries and tools, and questions and answers on Linux, servers and computers.</p>
+              <p class="toc-from">241 references from DevDocs (Python, JavaScript and the Web APIs, Rust, Go, C and C++, Git, Docker, the Linux man pages and more); Stack Exchange: Unix &amp; Linux, Ask Ubuntu, Server Fault and Super User.</p>
+              <p class="toc-meta">1,695,935 documents · 7.3&nbsp;GB installed</p>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="packs-notes">
+        <p>
+          <strong>Free to use.</strong> The packs are built from public-domain and openly licensed
+          sources, and each one lists its sources and their licenses. A few, such as iFixit’s
+          repair guides and some of the textbooks, allow any use except commercial use: that
+          covers using them in Almanac yourself.
+        </p>
+        <p>
+          <strong>Downloading.</strong> Click Download on the Libraries page. Almanac checks each
+          pack before it installs it. For a computer that’s never online, download a pack on
+          another computer and install it from the file. Packs can also live on an external drive.
+        </p>
+        <p>
+          <strong>What isn’t included.</strong> A few well-known guides, such as Hesperian’s
+          <cite>Where There Is No Doctor</cite> and the Red Cross’s manuals, can’t be shared
+          without their publishers’ permission, so they aren’t in the packs. If you have a copy,
+          add it to a library of your own files. The
+          <a href="https://github.com/acmeyer/almanac/blob/main/packs/README.md">packs README</a>
+          lists every source.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-tint" id="how" aria-labelledby="how-title">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="kicker">How it works</p>
+        <h2 id="how-title">Search, read, answer, cite.</h2>
+        <p class="lede">
+          The AI doesn’t answer from memory alone. It looks things up the way a person with a good
+          reference shelf would, and tells you where the answer came from.
+        </p>
+      </header>
+
+      <ol class="steps">
+        <li class="step">
+          <span class="step-num" aria-hidden="true">1</span>
+          <h3>You ask</h3>
+          <p>Type a question, the way you’d ask a person.</p>
+        </li>
+        <li class="step">
+          <span class="step-num" aria-hidden="true">2</span>
+          <h3>It searches</h3>
+          <p>It looks through every library you have at once. When a search misses, it tries other words.</p>
+        </li>
+        <li class="step">
+          <span class="step-num" aria-hidden="true">3</span>
+          <h3>It reads</h3>
+          <p>It opens the most relevant passages and reads them.</p>
+        </li>
+        <li class="step">
+          <span class="step-num" aria-hidden="true">4</span>
+          <h3>It answers, with sources</h3>
+          <p>The answer ends with the pages it read, and Almanac checks that it really read them.</p>
+        </li>
+      </ol>
+
+      <p class="lede how-more">
+        Every model Almanac suggests is tested on real questions: whether it gets the facts right,
+        cites the right source, includes safety warnings, and ignores instructions hidden in a
+        document. For how the search, the packs and the AI engine work, see the
+        <a href="https://github.com/acmeyer/almanac#readme">README</a> and the
+        <a href="https://github.com/acmeyer/almanac/blob/main/evals/README.md">test results</a>
+        on GitHub.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" id="download" aria-labelledby="download-title">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="kicker">Download</p>
+        <h2 id="download-title">Get Almanac. It’s free.</h2>
+        <p class="lede">
+          Set it up once with an internet connection, to get the app, a model and the packs you
+          want. After that it works without one.
+        </p>
+      </header>
+
+      <ul class="downloads">
+        <li class="download" data-os="mac">
+          <h3>Mac</h3>
+          <p class="download-req">macOS 13.3 or later, Apple Silicon (M1 or later) or Intel</p>
+          <a class="btn btn-primary" href="https://github.com/acmeyer/almanac/releases/latest/download/Almanac-macOS-arm64.dmg">
+            <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
+            Download for Mac
+          </a>
+          <p class="download-file">For Apple Silicon. Or the <a href="https://github.com/acmeyer/almanac/releases/latest/download/Almanac-macOS-x86_64.dmg">version for Intel Macs</a></p>
+        </li>
+        <li class="download" data-os="windows">
+          <h3>Windows</h3>
+          <p class="download-req">Windows 10 or 11, 64-bit</p>
+          <a class="btn btn-primary" href="https://github.com/acmeyer/almanac/releases/latest/download/Almanac-Windows-x64-setup.exe">
+            <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
+            Download for Windows
+          </a>
+          <p class="download-file">Almanac-Windows-x64-setup.exe</p>
+        </li>
+        <li class="download" data-os="linux">
+          <h3>Linux</h3>
+          <p class="download-req">x86-64, Ubuntu 22.04 or later, or similar</p>
+          <a class="btn btn-primary" href="https://github.com/acmeyer/almanac/releases/latest/download/Almanac-Linux-x86_64.AppImage">
+            <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
+            Download AppImage
+          </a>
+          <p class="download-file">or the <a href="https://github.com/acmeyer/almanac/releases/latest/download/Almanac-Linux-amd64.deb">Debian and Ubuntu package</a></p>
+        </li>
+      </ul>
+      <p class="downloads-more">
+        Every download is on the
+        <a href="https://github.com/acmeyer/almanac/releases/latest">latest release</a> on GitHub,
+        built from the public source code.
+      </p>
+
+      <ol class="install">
+        <li>
+          <h3>Open it</h3>
+          <p>
+            <strong>Mac:</strong> open the download and drag Almanac to Applications. Almanac
+            isn’t from the App Store, so the first time you open it, macOS says it can’t check the
+            app: click Done, then go to System Settings, Privacy &amp; Security, and click Open
+            Anyway. <strong>Windows:</strong> run the installer. If a blue “Windows protected your
+            PC” box appears, click More info, then Run anyway. <strong>Linux:</strong> make the
+            AppImage executable and run it, or install the Debian package.
+          </p>
+        </li>
+        <li>
+          <h3>Download a model</h3>
+          <p>
+            The welcome screen suggests a model that suits your computer. Click Download. Models
+            are several gigabytes, so this is the longest step. Bringing your own model? Choose its
+            file instead. If you’d like to talk to Almanac, the same screen offers voice: Apple’s
+            speech recognition on a Mac, or a speech model, and a voice to read answers aloud. Then
+            click Start chatting.
+          </p>
+        </li>
+        <li>
+          <h3>Download packs</h3>
+          <p>
+            Open Libraries and click Download on the packs you want. Almanac can search each one
+            as soon as it’s installed.
+          </p>
+        </li>
+        <li>
+          <h3>Ask</h3>
+          <p>
+            Type a question, or click the microphone and say it. Answers that use a library end
+            with their sources. From here on, no connection is needed.
+          </p>
+        </li>
+      </ol>
+
+      <div class="download-extra">
+        <figure class="shot shot-welcome">
+          <div class="window">
+            <picture>
+              <source media="(max-width: 40rem) and (prefers-color-scheme: dark)" srcset="img/welcome-narrow-dark.png" width="1098" height="2000">
+              <source media="(max-width: 40rem)" srcset="img/welcome-narrow-light.png" width="1098" height="2000">
+              <source media="(prefers-color-scheme: dark)" srcset="img/welcome-dark.png" width="2240" height="1720">
+              <img src="img/welcome-light.png" width="2240" height="1720" loading="lazy" decoding="async"
+                   alt="Almanac's welcome screen on a new computer. Step 1, a model to ask: models to download, each with its size, the memory it needs, its result in Almanac's tests and whether it can see photos. The one that suits this computer is marked Best fit for this computer. Step 2, voice, comes below.">
+            </picture>
+            <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
+          </div>
+          <figcaption>
+            The welcome screen marks the model that suits your computer, says which can see photos,
+            and offers voice below.
+          </figcaption>
+        </figure>
+
+        <div class="download-note">
+          <h3>Choosing a model</h3>
+          <p>
+            Each suggested model shows its download size, the memory it needs and how it did in
+            Almanac’s tests. All of them can see photos. Almanac reads how much memory your
+            computer has and marks the one that fits best; the others stay a click away in Settings.
+          </p>
+        </div>
+      </div>
+
+      <div class="download-extra">
+        <figure class="shot shot-updates">
+          <div class="window">
+            <picture>
+              <source media="(max-width: 40rem) and (prefers-color-scheme: dark)" srcset="img/updates-narrow-dark.png" width="1098" height="1280">
+              <source media="(max-width: 40rem)" srcset="img/updates-narrow-light.png" width="1098" height="1280">
+              <source media="(prefers-color-scheme: dark)" srcset="img/updates-dark.png" width="2240" height="1120">
+              <img src="img/updates-light.png" width="2240" height="1120" loading="lazy" decoding="async"
+                   alt="Settings, Updates. Almanac 0.1.0 says Almanac 0.2.0 is available, with a Download and install button and a What's new list. Below, a switch, off, to check for updates automatically when Almanac opens. The sidebar shows Almanac 0.2.0 is available.">
+            </picture>
+            <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
+          </div>
+          <figcaption>
+            Updates, in Settings: check when you like, or each time Almanac opens.
+          </figcaption>
+        </figure>
+
+        <div class="download-note">
+          <h3>Keeping it up to date</h3>
+          <p>
+            In Settings, check for a new version whenever you like, or have Almanac check each time
+            it opens; that’s off until you turn it on. A new version downloads and installs from
+            inside the app, only after Almanac confirms it’s genuine. When a pack has a new
+            edition, the Libraries page offers it.
+          </p>
+        </div>
+      </div>
+
+      <div class="download-cli">
+        <h3>The command line</h3>
+        <p>
+          The app comes with the <code>almanac</code> command, which does everything the app does,
+          for terminals and scripts: install it from Settings, under About. The
+          <a href="https://github.com/acmeyer/almanac#readme">README</a> has the details, and how to
+          build Almanac from its source code.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-tint" id="faq" aria-labelledby="faq-title">
+    <div class="wrap wrap-narrow">
+      <header class="section-head">
+        <p class="kicker">Questions</p>
+        <h2 id="faq-title">Questions and answers.</h2>
+      </header>
+
+      <div class="faq">
+        <details>
+          <summary>What computer do I need?</summary>
+          <p>
+            A Mac with macOS 13.3 or later, a Windows 10 or 11 PC, or a 64-bit Linux computer.
+            Macs with Apple Silicon (M1 or later) and Macs with an Intel processor each have their
+            own download; to see which you have, open the Apple menu and choose About This Mac.
+            On an Intel Mac answers come more slowly, so a smaller model suits it best.
+          </p>
+          <p>
+            Memory matters most: more of it runs bigger models, which give better answers. The app
+            suggests a model that fits your computer. Packs take from 44&nbsp;MB to 24&nbsp;GB, and
+            they can live on an external drive.
+          </p>
+        </details>
+        <details>
+          <summary>Which AI models does it use?</summary>
+          <p>
+            Open models, which their developers let anyone download and run. Almanac offers the
+            ones that did best in <a href="https://github.com/acmeyer/almanac/tree/main/evals/results">its tests</a>
+            and marks the one that suits your computer. Or bring your own model (BYOM): most other
+            open models work, as a GGUF file, the usual format for them.
+          </p>
+        </details>
+        <details>
+          <summary>Does it need the internet?</summary>
+          <p>
+            Only to get the app, a model and packs, and to update them when you choose. After that
+            it works with no connection at all. See <a href="#privacy">Privacy</a> for what uses
+            the network.
+          </p>
+        </details>
+        <details>
+          <summary>Why does my computer warn me the first time I open it?</summary>
+          <p>
+            Almanac isn’t from the Mac App Store or the Microsoft Store, so macOS and Windows ask
+            before they open it the first time. On a Mac, click Done, then Open Anyway in System
+            Settings, Privacy &amp; Security. On Windows, click More info, then Run anyway. Every
+            release is built from the public source code on GitHub.
+          </p>
+        </details>
+        <details>
+          <summary>Can I rely on its answers?</summary>
+          <p>
+            Check anything important. Answers come from an AI model, and models make mistakes.
+            Almanac shows the sources an answer used, so you can read the passage yourself, but
+            it isn’t a doctor, a lawyer, a financial adviser or a flight instructor, and its
+            answers aren’t professional advice. See the
+            <a href="https://github.com/acmeyer/almanac/blob/main/DISCLAIMER.md">disclaimer</a>.
+          </p>
+        </details>
+        <details>
+          <summary>Is it free?</summary>
+          <p>
+            Yes. Almanac is open source, and the packs are free too. There’s no account, no
+            subscription and no advertising.
+          </p>
+        </details>
+        <details>
+          <summary>Can I use the packs for anything?</summary>
+          <p>
+            Using them in Almanac, yes. They’re built from public-domain and openly licensed
+            sources. A few of those sources (iFixit’s guides, the IFRC and WHO guides, and some
+            textbooks) allow only non-commercial use, so if you want to reuse a pack’s contents in
+            something you sell, check its sources’ licenses: every pack lists them.
+          </p>
+        </details>
+        <details>
+          <summary>Why isn’t a book I know in a pack?</summary>
+          <p>
+            Packs include only material its owners let anyone share. Some well-known guides, such
+            as Hesperian’s <cite>Where There Is No Doctor</cite> and the American Red Cross’s
+            manuals, can’t be shared without their publishers’ permission, even for free. If you
+            have your own copy, add it to a library of your own files, and Almanac cites it like
+            any other source.
+          </p>
+        </details>
+        <details>
+          <summary>I already have Wikipedia from Kiwix. Can I use it?</summary>
+          <p>
+            Yes. Almanac can turn a Kiwix archive into a pack, reading it where it is. The
+            <a href="https://github.com/acmeyer/almanac/blob/main/packs/README.md">packs README</a>
+            explains how.
+          </p>
+        </details>
+        <details>
+          <summary>What stops it from doing damage?</summary>
+          <p>
+            It works only in folders you choose. In Ask first, the setting it starts with, it asks
+            before it changes a file or runs a program. In Auto it goes ahead with file changes in
+            the folders you’ve allowed, and you can undo them, but it still asks before a program
+            that looks destructive. Read-only never changes your files. On a Mac and most Linux
+            computers, the programs it runs are sandboxed, so they can’t reach the rest of your
+            computer. Where there’s no sandbox, as on Windows, it asks before each one.
+            <a href="#agent">Working with your files</a> has the details.
+          </p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <a class="wordmark" href="#top">
+        <img src="icon.svg" alt="" width="30" height="30">
+        <span>Almanac</span>
+      </a>
+      <p>A private AI assistant that works offline.</p>
+    </div>
+    <nav class="footer-links" aria-label="Project">
+      <ul>
+        <li><a href="https://github.com/acmeyer/almanac">Source code on GitHub</a></li>
+        <li><a href="https://github.com/acmeyer/almanac#readme">README</a></li>
+        <li><a href="https://github.com/acmeyer/almanac/blob/main/DESIGN.md">Design</a></li>
+        <li><a href="https://github.com/acmeyer/almanac/blob/main/packs/README.md">Packs</a></li>
+        <li><a href="https://github.com/acmeyer/almanac/blob/main/evals/README.md">Evals</a></li>
+        <li><a href="https://github.com/acmeyer/almanac/releases/latest">Releases</a></li>
+        <li><a href="https://github.com/acmeyer/almanac/blob/main/DISCLAIMER.md">Disclaimer</a></li>
+      </ul>
+    </nav>
+    <div class="footer-legal">
+      <p>
+        Open source under the <a href="https://github.com/acmeyer/almanac/blob/main/LICENSE">MIT License</a>.
+        The engine is <a href="https://github.com/ggml-org/llama.cpp">llama.cpp</a> (MIT). Library
+        search, citation checking and the survival focus build on ideas from
+        <a href="https://github.com/anonnerdfrenzy/survival-llm">survival-llm</a> (MIT).
+      </p>
+      <p>
+        Almanac’s answers come from an AI model and can be wrong. They aren’t medical, legal,
+        financial, aviation or other professional advice. Almanac is provided as is, without
+        warranty; see the <a href="https://github.com/acmeyer/almanac/blob/main/DISCLAIMER.md">disclaimer</a>.
+      </p>
+      <p>This site loads nothing from other servers: no web fonts, no outside scripts, no trackers.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

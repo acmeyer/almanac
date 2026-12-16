@@ -1,0 +1,9 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "build": {
+    "beforeBuildCommand": "npm run build && node scripts/cli.mjs && node scripts/apple-speech.mjs"
+  },
+  "bundle": {
+    "externalBin": ["../../engine/bin/llama-server", "../../engine/bin/almanac", "../../engine/bin/apple-speech"]
+  }
+}

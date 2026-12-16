@@ -1,0 +1,103 @@
+# Medical: reference medicine, medicines, travel health and military medicine manuals.
+# Licenses checked 2026-12-14, following survival-llm's review (github.com/anonnerdfrenzy/survival-llm).
+slug = "medical"
+name = "Medical"
+description = "A medical encyclopedia, health topics and tests, how to take medicines, travel health, and military medicine manuals"
+version = "2026-12"
+license = "CC BY-SA 4.0 (WikiMed), public domain (U.S. government), Open Government Licence (NHS), and some non-commercial guides"
+
+[[sources]]
+name = "WikiMed"
+about = "Wikipedia's medical articles: diseases, drugs, anatomy, procedures"
+license = "CC BY-SA 4.0, Wikipedia contributors"
+home = "https://en.wikipedia.org/wiki/WikiProject_Medicine"
+url = "https://download.kiwix.org/zim/wikipedia/wikipedia_en_medicine_nopic_2026-10.zim"
+sha256 = "718fadad40b3491be3fa8f95181a948e4d726f97a79a14e0ef1b90c6b2b03625"
+link = "https://en.wikipedia.org/wiki/{path}"
+# Category pages are lists of links, not articles.
+exclude = ["^(_categories_partials_)?Category:", "^Wikipedia:Books/"]
+
+[[sources]]
+name = "MedlinePlus"
+about = "Health topics, medical tests and genetics from the U.S. National Library of Medicine"
+# The medical encyclopedia (A.D.A.M.) and drug information (ASHP, Natural Medicines) are licensed to NLM by
+# their publishers, so they're left out, in English and Spanish.
+license = "Public domain (U.S. National Library of Medicine)"
+home = "https://medlineplus.gov"
+url = "https://download.kiwix.org/zim/zimit/medlineplus.gov_en_all_2025-01.zim"
+sha256 = "3ce8933e8b249cf685f5f108e8f10d9a7e3becb2ee4e91f3aedb5b0cf4d2e596"
+link = "https://{path}"
+include = ["^(magazine\\.)?medlineplus\\.gov/", "^www\\.nlm\\.nih\\.gov/"]
+exclude = ["/(ency|druginfo)/"]
+drop = [".hide-offscreen", "#breadcrumbs", ".page-url", ".print-only", "#mplus-share", ".syndicate"]
+title_strip = ["\\s*:\\s*MedlinePlus[^|]*$", "\\s*\\|\\s*MedlinePlus$"]
+
+[[sources]]
+name = "NHS Medicines A to Z"
+about = "How to take common medicines safely: doses, side effects, and who can't take them"
+license = "Contains public sector information licensed under the Open Government Licence v3.0. A copy of the nhs.uk medicines pages as of September 2026; it is not the NHS website."
+home = "https://www.nhs.uk/medicines/"
+url = "https://download.kiwix.org/zim/zimit/nhs.uk_en_medicines_2026-09b.zim"
+sha256 = "349f7bc833aa1cfedd1cdd10fbb9ae575aac63b22e17639bfaee6568b6668b62"
+link = "https://{path}"
+include = ["^www\\.nhs\\.uk/"]
+title_strip = ["\\s*-\\s*NHS$"]
+
+[[sources]]
+name = "CDC Travelers' Health"
+about = "Diseases by country, vaccines, food and water safety, and the CDC Yellow Book"
+license = "Public domain (CDC). Includes the online CDC Yellow Book; its printed edition is published by Oxford University Press."
+home = "https://wwwnc.cdc.gov/travel"
+url = "https://download.kiwix.org/zim/zimit/wwwnc.cdc.gov_en_all_2024-11.zim"
+sha256 = "45c1c8d79a38a814098be41044a42d4ac7cc3dfa5cdfe398e9974e08d80591dc"
+link = "https://{path}"
+# CDC pages only: the crawl also picked up a few copyrighted Medscape articles.
+include = ["^(wwwnc|www)\\.cdc\\.gov/"]
+title_strip = ["\\s*\\|\\s*Travelers['’]? ?(Health)?$"]
+
+[[sources]]
+name = "Military medicine manuals"
+about = "Hospital Corpsman, First Aid (FM 4-25.11), the Ship's Medicine Chest, preventive medicine, field sanitation and radiation protection"
+# Military Dermatology, War Psychiatry and FM 21-11 (1988) reprint copyrighted material, so they're left out.
+license = "Public domain (U.S. government work, 17 U.S.C. 105)"
+home = "https://irp.fas.org/doddir/milmed/"
+url = "https://download.kiwix.org/zim/zimit/irp.fas.org_en_military-medicine_2026-10.zim"
+sha256 = "9fc5e5d0302504f57a33e0d3aad9c94761cfd6caab22354ed04b9e9bad2ff57f"
+link = "https://{path}"
+types = ["application/pdf"]
+exclude = ["/(milderm|warpsychiatry|soldiers)\\.pdf$"]
+
+[sources.titles]
+"irp.fas.org/doddir/milmed/corpsman-pt1.pdf" = "Hospital Corpsman (NAVEDTRA 14295), part 1"
+"irp.fas.org/doddir/milmed/corpsman-pt2.pdf" = "Hospital Corpsman (NAVEDTRA 14295), part 2"
+"irp.fas.org/doddir/milmed/corpsman-pt3.pdf" = "Hospital Corpsman (NAVEDTRA 14295), part 3"
+"irp.fas.org/doddir/milmed/dosimetry.pdf" = "Personnel Dosimetry Guidance (DA Pam 40-18)"
+"irp.fas.org/doddir/milmed/duequip.pdf" = "Handling Equipment Contaminated with Depleted Uranium (DA Pam 700-48)"
+"irp.fas.org/doddir/milmed/first.pdf" = "First Aid (FM 4-25.11)"
+"irp.fas.org/doddir/milmed/malaria.pdf" = "Navy Pocket Guide to Malaria Prevention and Control"
+"irp.fas.org/doddir/milmed/preventive.pdf" = "Preventive Medicine (DA Pam 40-11)"
+"irp.fas.org/doddir/milmed/prevserv.pdf" = "Preventive Medicine Services (FM 4-02.17)"
+"irp.fas.org/doddir/milmed/rhpm.pdf" = "Radiation Health Protection Manual (NAVMED P-5055)"
+"irp.fas.org/doddir/milmed/sanitation.pdf" = "Unit Field Sanitation Team (FM 4-25.12)"
+"irp.fas.org/doddir/milmed/ships.pdf" = "The Ship's Medicine Chest and Medical Aid at Sea"
+"irp.fas.org/doddir/milmed/sterile.pdf" = "Sterilizing Medical, Surgical, Dental and Veterinary Materiel (Army technical bulletin)"
+"irp.fas.org/doddir/milmed/surghand.pdf" = "Division and Brigade Surgeons' Handbook (FM 4-02.21)"
+
+[[sources]]
+name = "WHO emergency and childbirth care"
+about = "WHO-ICRC Basic Emergency Care, and Managing Complications in Pregnancy and Childbirth"
+license = "CC BY-NC-SA 3.0 IGO (non-commercial). WHO does not endorse Almanac."
+noncommercial = true
+home = "https://www.who.int/publications"
+
+[[sources.files]]
+title = "Basic Emergency Care: Approach to the Acutely Ill and Injured (WHO and ICRC, 2018)"
+url = "https://iris.who.int/server/api/core/bitstreams/63432b9f-8808-44c5-9692-cea717c0cbda/content"
+sha256 = "51e5000a8f268d67f28a8206e7b8a35ba7877bec0b45e28084970b074e00043e"
+file = "manuals/who-bec.pdf"
+
+[[sources.files]]
+title = "Managing Complications in Pregnancy and Childbirth (WHO, 2017)"
+url = "https://iris.who.int/server/api/core/bitstreams/3bda1306-da5d-487d-b2ad-aff995112a7a/content"
+sha256 = "f472f20b1dd63f0fe5cddb20f43819d498184b58fe1d633474ab0818229a6b09"
+file = "manuals/who-mcpc.pdf"

@@ -1,0 +1,61 @@
+# Travel and languages: Wikivoyage and Q&A sites.
+slug = "travel"
+name = "Travel and languages"
+description = "Travel guides and phrasebooks for places around the world, and Q&A on travel, living abroad and learning languages"
+version = "2026-12"
+license = "CC BY-SA (Wikivoyage, Stack Exchange)"
+
+[[sources]]
+name = "Wikivoyage"
+about = "Travel guides for countries, regions and cities, and phrasebooks"
+license = "CC BY-SA 4.0, Wikivoyage contributors"
+home = "https://en.wikivoyage.org"
+url = "https://download.kiwix.org/zim/wikivoyage/wikivoyage_en_all_nopic_2026-12.zim"
+sha256 = "79a470885a0d93970c2181cdeed55915fdbb62ca9486959c60b2574371c7ee30"
+link = "https://en.wikivoyage.org/wiki/{path}"
+# Category pages are lists of links, not articles.
+exclude = ["^(_categories_partials_)?Category:"]
+
+[[sources]]
+name = "Stack Exchange: Travel"
+about = "Questions and answers on travel: visas, transport, money, safety, with each post's author"
+license = "CC BY-SA 2.5, 3.0 or 4.0 by post date (stackoverflow.com/help/licensing)"
+home = "https://travel.stackexchange.com"
+url = "https://download.kiwix.org/zim/stack_exchange/travel.stackexchange.com_en_all_2026-10.zim"
+sha256 = "55c364aac731f67070eba59bc68033a32e57ba04280348a466843999174e8697"
+link = "https://travel.stackexchange.com/{path}"
+include = ["^questions/[0-9]+/"]
+drop = [".s-user-card--rep", ".s-user-card--awards", ".s-avatar", ".votecell", ".comment-score", ".comment-actions", ".user-gravatar32", ".post-taglist"]
+
+[[sources]]
+name = "Stack Exchange: Expatriates"
+about = "Questions and answers on moving to and living in another country, with each post's author"
+license = "CC BY-SA 2.5, 3.0 or 4.0 by post date (stackoverflow.com/help/licensing)"
+home = "https://expatriates.stackexchange.com"
+url = "https://download.kiwix.org/zim/stack_exchange/expatriates.stackexchange.com_en_all_2026-10.zim"
+sha256 = "e85ce89f058fa507f094d5f9d018b0293730f584650c1cde85681af0fe92d282"
+link = "https://expatriates.stackexchange.com/{path}"
+include = ["^questions/[0-9]+/"]
+drop = [".s-user-card--rep", ".s-user-card--awards", ".s-avatar", ".votecell", ".comment-score", ".comment-actions", ".user-gravatar32", ".post-taglist"]
+
+[[sources]]
+name = "Stack Exchange: English Language Learners"
+about = "Questions and answers for people learning English, with each post's author"
+license = "CC BY-SA 2.5, 3.0 or 4.0 by post date (stackoverflow.com/help/licensing)"
+home = "https://ell.stackexchange.com"
+url = "https://download.kiwix.org/zim/stack_exchange/ell.stackexchange.com_en_all_2026-10.zim"
+sha256 = "e5dd3b5f404b4a715b9ada21816ee96aa30d994a57d687bae007164fa72a3926"
+link = "https://ell.stackexchange.com/{path}"
+include = ["^questions/[0-9]+/"]
+drop = [".s-user-card--rep", ".s-user-card--awards", ".s-avatar", ".votecell", ".comment-score", ".comment-actions", ".user-gravatar32", ".post-taglist"]
+
+[[sources]]
+name = "Stack Exchange: Language Learning"
+about = "Questions and answers on learning languages, with each post's author"
+license = "CC BY-SA 2.5, 3.0 or 4.0 by post date (stackoverflow.com/help/licensing)"
+home = "https://languagelearning.stackexchange.com"
+url = "https://download.kiwix.org/zim/stack_exchange/languagelearning.stackexchange.com_en_all_2026-10.zim"
+sha256 = "d1a28f7191f8abe36098da63776914ffdcd4afc42deb63554b23399e8ed8fb1d"
+link = "https://languagelearning.stackexchange.com/{path}"
+include = ["^questions/[0-9]+/"]
+drop = [".s-user-card--rep", ".s-user-card--awards", ".s-avatar", ".votecell", ".comment-score", ".comment-actions", ".user-gravatar32", ".post-taglist"]

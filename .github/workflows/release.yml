@@ -1,0 +1,272 @@
+name: Release
+
+# Pushing a tag like v0.2.0 builds the desktop app and the command line for macOS, Windows and
+# Linux, with the engine and PDFium inside, and makes a draft release of them with latest.json,
+# the feed the app's updater reads. Nothing is public until the draft is published (Releases →
+# the draft → Publish release); publishing it also makes it the release that "latest" download
+# links and the updater point at.
+#
+# Run by hand (Actions → Release → Run workflow), it's a dry run: everything is built and kept
+# with the run as artifacts, and no release is made. A dry run always
+# signs updates with a throwaway key.
+#
+# Releases need two secrets in the release environment: TAURI_SIGNING_PRIVATE_KEY (the updater's private key,
+# whose public half is in app/src-tauri/tauri.conf.json) and TAURI_SIGNING_PRIVATE_KEY_PASSWORD.
+# See CONTRIBUTING.md.
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build (${{ matrix.name }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: macOS
+            os: macos-15
+            bundles: app,dmg
+          # A separate app for Intel Macs, built on the same Apple Silicon runner. Its engine runs
+          # models on the CPU; the Apple Silicon app above keeps Metal.
+          - name: macOS-Intel
+            os: macos-15
+            bundles: app,dmg
+            target: x86_64-apple-darwin
+          - name: Windows
+            os: windows-2025
+            bundles: nsis
+          - name: Linux
+            # The oldest supported Ubuntu, so the app runs on as many Linux systems as it can.
+            os: ubuntu-22.04
+            bundles: appimage,deb
+    runs-on: ${{ matrix.os }}
+    environment: ${{ github.event_name == 'push' && 'release' || 'dry-run' }}
+    env:
+      # Empty except when building for another computer than the runner (the Intel Mac app).
+      TARGET: ${{ matrix.target }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
+        with:
+          targets: ${{ matrix.target }}
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+        with:
+          key: ${{ matrix.name }}
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+
+      - name: Version
+        shell: bash
+        run: |
+          version=$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -1)
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+          if [[ "$GITHUB_EVENT_NAME" == push && "$GITHUB_REF_NAME" != "v$version" ]]; then
+            echo "::error::The tag is $GITHUB_REF_NAME, but Cargo.toml's version is $version."
+            exit 1
+          fi
+
+      - name: Linux packages
+        if: runner.os == 'Linux'
+        run: |
+          # The Vulkan SDK from LunarG, as llama.cpp's own releases use on this Ubuntu.
+          curl -fsSL https://packages.lunarg.com/lunarg-signing-key-pub.asc -o "$RUNNER_TEMP/lunarg.asc"
+          printf '%s  %s\n' 'aa1c3c29673140e77f0d6a9aaeed5d9b5621e305ead51c59fae4458bbb4df92b' "$RUNNER_TEMP/lunarg.asc" | sha256sum --check
+          sudo install -D -m 644 "$RUNNER_TEMP/lunarg.asc" /etc/apt/keyrings/lunarg.asc
+          echo 'deb [signed-by=/etc/apt/keyrings/lunarg.asc] https://packages.lunarg.com/vulkan jammy main' | sudo tee /etc/apt/sources.list.d/lunarg-vulkan-jammy.list
+          sudo apt-get update
+          sudo apt-get install -y vulkan-sdk libwebkit2gtk-4.1-dev libxdo-dev libssl-dev librsvg2-dev libfuse2
+
+      - name: Vulkan SDK
+        if: runner.os == 'Windows'
+        shell: pwsh
+        env:
+          VULKAN_VERSION: 1.4.357.0
+          # SDK Installer for Windows x64 in https://vulkan.lunarg.com/sdk/files.json
+          VULKAN_SHA256: 81f474711e9042f4cd22b31b2f7a8870db2e428b21586fb43dd80150be97310d
+        run: |
+          curl.exe --fail -o $env:RUNNER_TEMP/VulkanSDK-Installer.exe -L "https://sdk.lunarg.com/sdk/download/${env:VULKAN_VERSION}/windows/vulkansdk-windows-X64-${env:VULKAN_VERSION}.exe"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if ((Get-FileHash "$env:RUNNER_TEMP/VulkanSDK-Installer.exe" -Algorithm SHA256).Hash -ne $env:VULKAN_SHA256) {
+            throw "Unexpected Vulkan SDK checksum"
+          }
+          & "$env:RUNNER_TEMP\VulkanSDK-Installer.exe" --accept-licenses --default-answer --confirm-command install
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Add-Content $env:GITHUB_ENV "VULKAN_SDK=C:\VulkanSDK\${env:VULKAN_VERSION}"
+          Add-Content $env:GITHUB_PATH "C:\VulkanSDK\${env:VULKAN_VERSION}\bin"
+
+      - name: Engine
+        shell: bash
+        run: engine/build.sh ${TARGET:+--target "$TARGET"}
+
+      - name: Window
+        working-directory: app
+        run: npm ci
+
+      - name: Desktop app
+        working-directory: app
+        shell: bash
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v') && secrets.TAURI_SIGNING_PRIVATE_KEY || '' }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v') && secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD || '' }}
+        run: |
+          config='{"bundle":{"createUpdaterArtifacts":true}}'
+          pubkey=$(node -p 'require("./src-tauri/tauri.conf.json").plugins.updater.pubkey')
+          if [[ "$GITHUB_EVENT_NAME" == push ]]; then
+            if [[ -z "$TAURI_SIGNING_PRIVATE_KEY" ]]; then
+              echo "::error::A release needs the TAURI_SIGNING_PRIVATE_KEY secret (see CONTRIBUTING.md)."
+              exit 1
+            fi
+          else
+            # Manual runs use a fresh key, even if the selected ref is a release tag.
+            npx tauri signer generate --ci -p "" -w "$RUNNER_TEMP/throwaway.key"
+            export TAURI_SIGNING_PRIVATE_KEY="$(cat "$RUNNER_TEMP/throwaway.key")" TAURI_SIGNING_PRIVATE_KEY_PASSWORD=""
+            pubkey=$(cat "$RUNNER_TEMP/throwaway.key.pub")
+            config='{"bundle":{"createUpdaterArtifacts":true},"plugins":{"updater":{"pubkey":"'"$pubkey"'"}}}'
+          fi
+          echo "$pubkey" > "$RUNNER_TEMP/pubkey"
+          echo "$config" > "$RUNNER_TEMP/release.json"
+          # The bundle config adds the almanac command, built for the same target; on a Mac, the
+          # Mac one adds the helper for Apple's speech recognition too.
+          mac=()
+          if [[ "$RUNNER_OS" == macOS ]]; then mac=(--config src-tauri/tauri.bundle.macos.conf.json); fi
+          npx tauri build --ci ${TARGET:+--target "$TARGET"} --bundles ${{ matrix.bundles }} \
+            --config src-tauri/tauri.bundle.conf.json "${mac[@]}" --config "$RUNNER_TEMP/release.json" -- --locked
+
+      - name: Check the Mac architecture
+        if: runner.os == 'macOS'
+        shell: bash
+        run: |
+          want=arm64 release=target/release
+          if [[ "$TARGET" == x86_64-apple-darwin ]]; then want=x86_64 release="target/$TARGET/release"; fi
+          app="$(find "$release/bundle/macos" -maxdepth 1 -name '*.app' | head -1)"
+          for want_file in llama-server almanac apple-speech; do
+            [[ -x "$app/Contents/MacOS/$want_file" ]] || { echo "::error::The app has no $want_file"; exit 1; }
+          done
+          plutil -extract NSMicrophoneUsageDescription raw "$app/Contents/Info.plist"
+          codesign -d --entitlements - "$app" 2>/dev/null | grep com.apple.security.device.audio-input > /dev/null \
+            || { echo "::error::The app can't use the microphone: no audio-input entitlement"; exit 1; }
+          for f in "$app/Contents/MacOS/"* "$app/Contents/Frameworks/libpdfium.dylib"; do
+            archs="$(lipo -archs "$f")"
+            echo "$f: $archs"
+            [[ "$archs" == "$want" ]] || { echo "::error::$f is $archs, expected only $want"; exit 1; }
+          done
+          # Run the Intel build too, where the runner has Rosetta.
+          if [[ "$want" == x86_64 ]]; then
+            if arch -x86_64 /usr/bin/true 2>/dev/null; then
+              arch -x86_64 "$app/Contents/MacOS/llama-server" --version
+              arch -x86_64 "$app/Contents/MacOS/almanac" --version
+            else
+              echo "::warning::No Rosetta on this runner, so the Intel build wasn't run."
+            fi
+          fi
+
+      - name: Package
+        shell: bash
+        run: |
+          .github/scripts/package.sh dist ${TARGET:+--target "$TARGET"}
+          # The verification jobs run minisign on Ubuntu with each build's public key.
+          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then
+            cp "$RUNNER_TEMP/pubkey" dist/test.pub
+          fi
+          py=python3; [[ "$RUNNER_OS" == Windows ]] && py=python
+          $py .github/scripts/latest_json.py dist --version "$VERSION" --base-url https://example.invalid \
+            --pubkey "$(cat "$RUNNER_TEMP/pubkey")" > /dev/null
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release-${{ matrix.name }}
+          path: dist/
+          if-no-files-found: error
+
+  verify-dry-run:
+    name: Verify test signatures
+    if: github.event_name == 'workflow_dispatch'
+    needs: build
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: release-*
+          path: builds
+      - name: Check each platform with its own temporary public key
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y minisign
+          version=$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -1)
+          for platform in Linux Windows macOS macOS-Intel; do
+            dir="builds/release-$platform"
+            python3 .github/scripts/latest_json.py "$dir" --verify --version "$version" \
+              --base-url https://example.invalid --pubkey "$(cat "$dir/test.pub")" > /dev/null
+          done
+
+  publish:
+    name: Draft the release
+    needs: build
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: release-*
+          path: dist
+          merge-multiple: true
+
+      - name: Install minisign
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y minisign
+
+      - name: Read the original annotated tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: .github/scripts/tag_notes.sh "$GITHUB_REF_NAME" > notes.md
+
+      - name: Notes, feed and checksums
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          python3 .github/scripts/latest_json.py dist --all --version "$version" \
+            --base-url "https://github.com/$GITHUB_REPOSITORY/releases/download/$GITHUB_REF_NAME" \
+            --notes-file notes.md > dist/latest.json
+          (cd dist && sha256sum -- * > SHA256SUMS.txt)
+          {
+            cat notes.md
+            echo
+            echo "## Download"
+            echo
+            echo "| Computer | File |"
+            echo "|---|---|"
+            echo "| Mac with Apple silicon (M1 or later), macOS 13.3 or later | \`Almanac-macOS-arm64.dmg\` |"
+            echo "| Mac with an Intel processor, macOS 13.3 or later | \`Almanac-macOS-x86_64.dmg\` |"
+            echo "| Windows 10 or 11, 64-bit | \`Almanac-Windows-x64-setup.exe\` |"
+            echo "| Linux, 64-bit: Debian, Ubuntu | \`Almanac-Linux-amd64.deb\` |"
+            echo "| Linux x86-64, Ubuntu 22.04 or later, or similar | \`Almanac-Linux-x86_64.AppImage\` |"
+            echo
+            echo "Each app includes the \`almanac\` command: install it from Settings, under About. For a Linux computer without a desktop, \`almanac-cli-Linux-x86_64.tar.gz\` is the command line on its own, with the engine. \`SHA256SUMS.txt\` has every file's checksum."
+            echo "Installed apps update themselves from Settings → Updates. See the [README](https://github.com/$GITHUB_REPOSITORY#download-and-install) for first-launch steps and getting a model."
+          } > body.md
+
+      - name: Draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" dist/* --draft --verify-tag \
+            --title "Almanac ${GITHUB_REF_NAME#v}" --notes-file body.md

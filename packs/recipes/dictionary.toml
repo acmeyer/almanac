@@ -1,0 +1,17 @@
+# Dictionary: English Wiktionary, text only.
+slug = "dictionary"
+name = "Dictionary"
+description = "Wiktionary: definitions, pronunciations, etymologies and translations for words in many languages"
+version = "2026-12"
+license = "CC BY-SA 4.0, Wiktionary contributors"
+
+[[sources]]
+name = "Wiktionary"
+about = "The English Wiktionary: words in English and many other languages"
+license = "CC BY-SA 4.0, Wiktionary contributors"
+home = "https://en.wiktionary.org"
+url = "https://download.kiwix.org/zim/wiktionary/wiktionary_en_all_nopic_2026-11.zim"
+sha256 = "a2909d79f62ae05b644310566d68e766100fe7cdd5a061b0e4f2a585c853b8fb"
+link = "https://en.wiktionary.org/wiki/{path}"
+# Category pages are lists of links, not articles.
+exclude = ["^(_categories_partials_)?Category:"]

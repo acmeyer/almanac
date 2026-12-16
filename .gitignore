@@ -1,0 +1,17 @@
+/target
+/.dev
+/engine/.src
+/engine/.build
+/engine/bin
+.DS_Store
+node_modules/
+/app/dist
+/app/src-tauri/gen
+/evals/results/raw
+/.claude/worktrees/
+/.claude/settings.local.json
+*.gguf
+*.zim
+*.almanac
+*.almanac.zst
+*.almanac.zst.*

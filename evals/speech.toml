@@ -1,0 +1,29 @@
+# Sentences of the kind people say to Almanac, for the speech evals (`almanac-eval --speech`).
+# On a Mac, each is spoken by each of these voices (`say`), and each way of listening has to write
+# it down. Voices this Mac doesn't have are skipped. Numbers may be written in words or digits:
+# both sides are normalized before they're compared.
+
+voices = ["Samantha", "Daniel", "Karen", "Moira", "Rishi"]
+
+phrases = [
+  "How much bleach do I add to a gallon of water to make it safe to drink?",
+  "What's the safest way to run a generator during a power outage?",
+  "My son swallowed some dish soap. What should I do?",
+  "How long will food in the freezer stay safe without power?",
+  "Where is the family meeting point if we can't go home?",
+  "Show me how to treat a second degree burn.",
+  "Is the creek water safe to drink if I boil it for one minute?",
+  "Summarize the radio frequencies we wrote down for emergencies.",
+  "How many calories does an adult need each day during a cold winter?",
+  "Translate this sentence into Spanish: where is the nearest hospital?",
+  "Open the folder called projects and list the Python files in it.",
+  "Write a short email to my landlord saying the heater stopped working on Tuesday.",
+  "What are the signs of carbon monoxide poisoning?",
+  "Convert twenty five degrees Celsius to Fahrenheit.",
+  "How do I splint a broken finger with things I have at home?",
+  "Remind me what the first aid kit should have in it.",
+  "What does it mean when a smoke alarm chirps every thirty seconds?",
+  "Can you explain how a solar charge controller works, in simple terms?",
+  "Add eight drops of six percent bleach to each gallon, then wait thirty minutes.",
+  "Compare the Gettysburg Address with the Declaration of Independence.",
+]

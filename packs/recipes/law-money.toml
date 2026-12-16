@@ -1,0 +1,57 @@
+# Law and money: Q&A sites, the Consumer Rights Wiki, and plain-language U.S. government guides.
+slug = "law-money"
+name = "Law and money"
+description = "How law works in practice, consumers' rights, and personal finance: budgets, debt, taxes, saving and insurance"
+version = "2026-12"
+license = "CC BY-SA (Stack Exchange, Consumer Rights Wiki), public domain (U.S. government guides)"
+
+[[sources]]
+name = "Stack Exchange: Law"
+about = "Questions and answers on law, mostly about how it works in practice, with each post's author"
+license = "CC BY-SA 2.5, 3.0 or 4.0 by post date (stackoverflow.com/help/licensing)"
+home = "https://law.stackexchange.com"
+url = "https://download.kiwix.org/zim/stack_exchange/law.stackexchange.com_en_all_2026-10.zim"
+sha256 = "87e5242718014a6b28e7e11e9192ef4b2e7d08365336c75070815475e58eb7f7"
+link = "https://law.stackexchange.com/{path}"
+include = ["^questions/[0-9]+/"]
+drop = [".s-user-card--rep", ".s-user-card--awards", ".s-avatar", ".votecell", ".comment-score", ".comment-actions", ".user-gravatar32", ".post-taglist"]
+
+[[sources]]
+name = "Stack Exchange: Personal Finance & Money"
+about = "Questions and answers on budgets, saving, debt, taxes, investing and insurance, with each post's author"
+license = "CC BY-SA 2.5, 3.0 or 4.0 by post date (stackoverflow.com/help/licensing)"
+home = "https://money.stackexchange.com"
+url = "https://download.kiwix.org/zim/stack_exchange/money.stackexchange.com_en_all_2026-10.zim"
+sha256 = "6a4a4b96b7856e46f3c1d368ca44b5e8036497b7fab64efc2ed3e90a81e80b94"
+link = "https://money.stackexchange.com/{path}"
+include = ["^questions/[0-9]+/"]
+drop = [".s-user-card--rep", ".s-user-card--awards", ".s-avatar", ".votecell", ".comment-score", ".comment-actions", ".user-gravatar32", ".post-taglist"]
+
+[[sources]]
+name = "Consumer Rights Wiki"
+about = "Anti-consumer practices, companies and products, and consumers' rights"
+license = "CC BY-SA 4.0, Consumer Rights Wiki contributors"
+home = "https://consumerrights.wiki"
+url = "https://download.kiwix.org/zim/other/consumerrights.wiki_en_all_maxi_2026-09a.zim"
+sha256 = "e2e570fb29e5d32fae0d871eb85c32cf841c69b7fa253a4fee32367d603eb3c0"
+link = "https://consumerrights.wiki/w/{path}"
+# Category and portal pages are lists of links, not articles.
+exclude = ["^(_categories_partials_)?Category:", "^Portal:"]
+
+[[sources]]
+name = "U.S. government money guides"
+about = "The CFPB's Your Money, Your Goals toolkit (budgets, debt, credit, banking, scams) and IRS Publication 17, Your Federal Income Tax"
+license = "Public domain (U.S. government work, 17 U.S.C. 105)"
+home = "https://www.consumerfinance.gov/consumer-tools/educator-tools/your-money-your-goals/"
+
+[[sources.files]]
+title = "Your Money, Your Goals: A Financial Empowerment Toolkit (CFPB)"
+url = "https://files.consumerfinance.gov/f/documents/cfpb_your-money-your-goals_financial-empowerment_toolkit.pdf"
+sha256 = "8436ebc592dfe2df560915d3454ad074cc9a3f995b3f3a199248ce32bc2c3c20"
+file = "guides/cfpb-your-money-your-goals.pdf"
+
+[[sources.files]]
+title = "Publication 17: Your Federal Income Tax (IRS)"
+url = "https://www.irs.gov/pub/irs-pdf/p17.pdf"
+sha256 = "2d2381d62c7c77ed4b64b83ac23c28ed85b7c8304eb580c09bd9fd660be0840b"
+file = "guides/irs-p17.pdf"

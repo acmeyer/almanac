@@ -1,0 +1,757 @@
+# Flying: how to fly a small airplane, and what a recreational, sport or private pilot studies.
+# Licenses checked 2026-12-14. The instrument, helicopter, seaplane, instructor and maintenance
+# handbooks and the airline rules are left out: they're past what a recreational pilot needs.
+# faa.gov and eCFR let ordinary downloads through. Written from a list by a script; the
+# chapters by page are for PDFs whose outlines are missing or named after files.
+slug = "flying"
+name = "Flying"
+description = "How to fly a small airplane: the FAA's pilot handbooks, the AIM, weather, the rules for pilots, test standards and pilots' questions and answers"
+version = "2026-12"
+license = "Mostly public domain (U.S. government); also CC BY-SA"
+
+[[sources]]
+name = "FAA pilot handbooks and the AIM"
+about = "The Pilot's Handbook of Aeronautical Knowledge and the Airplane Flying Handbook, with their MOSAIC addenda; the Aviation Weather, Risk Management and Weight and Balance handbooks; the glider, weight-shift control and powered parachute handbooks and the Rotorcraft Flying Handbook (helicopters and gyroplanes); Plane Sense, on owning an aircraft; the Aeronautical Information Manual; and the Aeronautical Chart Users' Guide"
+license = "Public domain (U.S. government work, 17 U.S.C. 105)"
+home = "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation"
+chapters = true
+
+[[sources.files]]
+title = "Pilot's Handbook of Aeronautical Knowledge (FAA-H-8083-25C)"
+url = "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/faa-h-8083-25c.pdf"
+sha256 = "247929cace0ab56b376e683eba540cc4c8f39f199ab35414e8b604e24f395cb7"
+file = "faa/phak.pdf"
+outline = [
+  [16, "Chapter 1: Introduction to Flying"],
+  [40, "Chapter 2: Aeronautical Decision-Making"],
+  [72, "Chapter 3: Aircraft Construction"],
+  [88, "Chapter 4: Principles of Flight"],
+  [98, "Chapter 5: Aerodynamics of Flight"],
+  [149, "Chapter 6: Flight Controls"],
+  [161, "Chapter 7: Aircraft Systems"],
+  [203, "Chapter 8: Flight Instruments"],
+  [231, "Chapter 9: Flight Manuals and Other Documents"],
+  [245, "Chapter 10: Weight and Balance"],
+  [257, "Chapter 11: Aircraft Performance"],
+  [285, "Chapter 12: Weather Theory"],
+  [311, "Chapter 13: Aviation Weather Services"],
+  [335, "Chapter 14: Airport Operations"],
+  [376, "Chapter 15: Airspace"],
+  [388, "Chapter 16: Navigation"],
+  [423, "Chapter 17: Aeromedical Factors"],
+  [477, "Glossary"],
+  [513, "Index"],
+]
+
+[[sources.files]]
+title = "Pilot's Handbook of Aeronautical Knowledge: MOSAIC Addendum"
+url = "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/PHAK_Addendum_(MOSAIC).pdf"
+sha256 = "1670b8454eb22c644a723b3f61a94daff3857c0d94710d6b5961fe29c0999b63"
+file = "faa/phak-mosaic.pdf"
+
+[[sources.files]]
+title = "Airplane Flying Handbook (FAA-H-8083-3C)"
+url = "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/airplane_handbook/00_afh_full.pdf"
+sha256 = "90dda95dcbe992bd798f1932b02b5a02d620d8344565c0516a6917f29dea1f8d"
+file = "faa/afh.pdf"
+outline = [
+  [22, "Chapter 1: Introduction to Flight Training"],
+  [38, "Chapter 2: Ground Operations"],
+  [62, "Chapter 3: Basic Flight Maneuvers"],
+  [87, "Chapter 4: Energy Management: Mastering Altitude and Airspeed Control"],
+  [106, "Chapter 5: Maintaining Aircraft Control: Upset Prevention and Recovery Training"],
+  [133, "Chapter 6: Takeoffs and Departure Climbs"],
+  [147, "Chapter 7: Ground Reference Maneuvers"],
+  [165, "Chapter 8: Airport Traffic Patterns"],
+  [172, "Chapter 9: Approaches and Landings"],
+  [210, "Chapter 10: Performance Maneuvers"],
+  [218, "Chapter 11: Night Operations"],
+  [232, "Chapter 12: Transition to Complex Airplanes"],
+  [250, "Chapter 13: Transition to Multiengine Airplanes"],
+  [287, "Chapter 14: Transition to Tailwheel Airplanes"],
+  [295, "Chapter 15: Transition to Turbopropeller-Powered Airplanes"],
+  [310, "Chapter 16: Transition to Jet-Powered Airplanes"],
+  [335, "Chapter 17: Transition to Light Sport Airplanes (LSA)"],
+  [350, "Chapter 18: Emergency Procedures"],
+  [373, "Glossary"],
+  [392, "Index"],
+]
+
+[[sources.files]]
+title = "Airplane Flying Handbook: MOSAIC Addendum"
+url = "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/AFH_Addendum_(MOSAIC).pdf"
+sha256 = "9970b94215d752d1496e77b6c0233d592220ecc262f8d9c951f079f7587e3fcd"
+file = "faa/afh-mosaic.pdf"
+
+[[sources.files]]
+title = "Aviation Weather Handbook (FAA-H-8083-28B)"
+url = "https://www.faa.gov/sites/faa.gov/files/FAA-H-8083-28B.pdf"
+sha256 = "2a87e4a5613e2a8e060aaf83a95dfc55b61b0e576f5b783df9fdcebe62da62c3"
+file = "faa/awh.pdf"
+
+[[sources.files]]
+title = "Risk Management Handbook (FAA-H-8083-2A)"
+url = "https://www.faa.gov/sites/faa.gov/files/2022-06/risk_management_handbook_2A.pdf"
+sha256 = "519443a598eedd34c1824ad2ea482f393af0b80e52649e33c0e24a351e4c78bf"
+file = "faa/rmh.pdf"
+
+[[sources.files]]
+title = "Weight and Balance Handbook (FAA-H-8083-1B)"
+url = "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/FAA-H-8083-1.pdf"
+sha256 = "84015042cdf8f4ab46cfec8a55fd47e9c96cbe95b423f0f6cab14e4425079a10"
+file = "faa/wbh.pdf"
+outline = [
+  [15, "Chapter 1: Weight and Balance Control"],
+  [21, "Chapter 2: Weight and Balance Theory"],
+  [33, "Chapter 3: Weighing the Aircraft and Determining the Empty Weight Center of Gravity"],
+  [43, "Chapter 4: Light Sport Aircraft Weight and Balance Control"],
+  [49, "Chapter 5: Single-Engine Aircraft Weight and Balance Computations"],
+  [55, "Chapter 6: Multiengine Aircraft Weight and Balance Computations"],
+  [61, "Chapter 7: Center of Gravity Change After a Repair or Alteration"],
+  [69, "Chapter 8: Weight and Balance Control: Helicopter"],
+  [73, "Chapter 9: Weight and Balance Control: Commuter Category and Large Aircraft"],
+  [93, "Chapter 10: Use of Computer for Weight and Balance Computations"],
+  [101, "Appendix A"],
+  [103, "Appendix B"],
+  [105, "Glossary"],
+  [111, "Index"],
+]
+
+[[sources.files]]
+title = "Weight and Balance Handbook: MOSAIC Addendum"
+url = "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/Weight_Balance_HB_Addendum_(MOSAIC).pdf"
+sha256 = "c212f795d07b1afd374b57b01f7daf8badb0a7c4da71c6ad9bf1ec27a790421e"
+file = "faa/wbh-mosaic.pdf"
+
+[[sources.files]]
+title = "Glider Flying Handbook (FAA-H-8083-13B)"
+url = "https://www.faa.gov/sites/faa.gov/files/Glider-Flying-Handbook.pdf"
+sha256 = "63f7f139356d20b99f4e1d2532fd47d1f26c5e8a9de9173eb51d6e48bef79c11"
+file = "faa/gfh.pdf"
+outline = [
+  [12, "Chapter 1: Gliders and Sailplanes"],
+  [15, "Chapter 2: Components and Systems"],
+  [23, "Chapter 3: Aerodynamics of Flight"],
+  [39, "Chapter 4: Flight Instruments"],
+  [61, "Chapter 5: Glider Performance"],
+  [80, "Chapter 6: Preflight and Ground Operations"],
+  [90, "Chapter 7: Launch, Flight Maneuvers, Landing, and Recovery Procedures"],
+  [140, "Chapter 8: Abnormal and Emergency Procedures"],
+  [166, "Chapter 9: Glider Flight and Weather"],
+  [193, "Chapter 10: Soaring Techniques"],
+  [222, "Chapter 11: Cross-Country Soaring"],
+  [242, "Chapter 12: Aerotow"],
+  [255, "Chapter 13: Human Factors"],
+  [269, "Glossary and Index"],
+]
+
+[[sources.files]]
+title = "Weight-Shift Control Aircraft Flying Handbook (FAA-H-8083-5)"
+url = "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/FAA-H-8083-5.pdf"
+sha256 = "497a3cab54df64309799e9ffa0ba312d0c99d959b1fb5927ff090b93189737f1"
+file = "faa/wsc.pdf"
+outline = [
+  [15, "Chapter 1: Introduction to Weight-Shift Control"],
+  [29, "Chapter 2: Aerodynamics"],
+  [49, "Chapter 3: Components and Systems"],
+  [71, "Chapter 4: Powerplants"],
+  [89, "Chapter 5: Preflight and Ground Operations"],
+  [117, "Chapter 6: Flight Maneuvers"],
+  [143, "Chapter 7: Takeoff and Departure Climbs"],
+  [157, "Chapter 8: The National Airspace System"],
+  [171, "Chapter 9: Ground Reference Maneuvers"],
+  [183, "Chapter 10: Airport Traffic Patterns"],
+  [193, "Chapter 11: Approaches and Landings"],
+  [223, "Chapter 12: Night Operations"],
+  [237, "Chapter 13: Abnormal and Emergency Procedures"],
+  [257, "Glossary"],
+  [277, "Index"],
+]
+
+[[sources.files]]
+title = "Weight-Shift Control Aircraft Flying Handbook: MOSAIC Addendum"
+url = "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/WSC_HB_Addendum_(MOSAIC).pdf"
+sha256 = "356a64dde59f437cded0e320f4e78e56e309b08492d7f51bbdae61d646c55dd3"
+file = "faa/wsc-mosaic.pdf"
+
+[[sources.files]]
+title = "Powered Parachute Flying Handbook (FAA-H-8083-29)"
+url = "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/powered_parachute_handbook.pdf"
+sha256 = "5a2c22880af2f5f220bc92b8f033c9feb142cb6efe907c9976b51c3d7a97d475"
+file = "faa/ppc.pdf"
+outline = [
+  [10, "Chapter 1: Introduction to the Powered Parachute"],
+  [20, "Chapter 2: Aerodynamics of Flight"],
+  [36, "Chapter 3: Components and Systems"],
+  [46, "Chapter 4: Powerplants"],
+  [60, "Chapter 5: Preflight and Ground Operations"],
+  [78, "Chapter 6: Basic Flight Maneuvers"],
+  [86, "Chapter 7: Takeoffs and Departure Climbs"],
+  [96, "Chapter 8: Airspace Classification and Requirements"],
+  [104, "Chapter 9: Ground Reference Maneuvers"],
+  [114, "Chapter 10: Airport Traffic Patterns and Operations"],
+  [120, "Chapter 11: Approaches and Landings"],
+  [134, "Chapter 12: Night, Abnormal, and Emergency Procedures"],
+  [144, "Glossary"],
+  [156, "Index"],
+]
+
+[[sources.files]]
+title = "Powered Parachute Flying Handbook: MOSAIC Addendum"
+url = "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/PPC_HB_Addendum_(MOSAIC).pdf"
+sha256 = "a1d58f911d9309c86ee675c138267f975f5031635ce8406f2efa005990484386"
+file = "faa/ppc-mosaic.pdf"
+
+[[sources.files]]
+title = "Rotorcraft Flying Handbook (FAA-H-8083-21, 2000)"
+url = "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/faa-h-8083-21.pdf"
+sha256 = "9fe65cde8a9bf9f067ecc4013799c3bc971df110267fb7d0f8cbbce20febf7cd"
+file = "faa/gyroplane.pdf"
+outline = [
+  [12, "Chapter 1: Introduction to the Helicopter"],
+  [16, "Chapter 2: General Aerodynamics"],
+  [22, "Chapter 3: Aerodynamics of Flight"],
+  [34, "Chapter 4: Helicopter Flight Controls"],
+  [38, "Chapter 5: Helicopter Systems"],
+  [50, "Chapter 6: Rotorcraft Flight Manual (Helicopter)"],
+  [54, "Chapter 7: Weight and Balance"],
+  [62, "Chapter 8: Performance"],
+  [68, "Chapter 9: Basic Flight Maneuvers"],
+  [88, "Chapter 10: Advanced Maneuvers"],
+  [98, "Chapter 11: Helicopter Emergencies"],
+  [114, "Chapter 12: Attitude Instrument Flying"],
+  [134, "Chapter 13: Night Operations"],
+  [140, "Chapter 14: Aeronautical Decision Making"],
+  [150, "Chapter 15: Introduction to the Gyroplane"],
+  [154, "Chapter 16: Aerodynamics of the Gyroplane"],
+  [160, "Chapter 17: Gyroplane Flight Controls"],
+  [162, "Chapter 18: Gyroplane Systems"],
+  [168, "Chapter 19: Rotorcraft Flight Manual (Gyroplane)"],
+  [172, "Chapter 20: Gyroplane Flight Operations"],
+  [188, "Chapter 21: Gyroplane Emergencies"],
+  [192, "Chapter 22: Gyroplane Aeronautical Decision Making"],
+  [196, "Glossary"],
+  [202, "Index"],
+]
+
+[[sources.files]]
+title = "Plane Sense: General Aviation Information (FAA-H-8083-19A)"
+url = "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/faa-h-8083-19A.pdf"
+sha256 = "990f7e153f81b21d0d6eb0997a1d8e30918f8d0ec44cfe3912617fd83a4eb37b"
+file = "faa/plane-sense.pdf"
+outline = [
+  [17, "Chapter 1: Aircraft Owner Responsibilities"],
+  [37, "Chapter 2: Buying an Aircraft"],
+  [43, "Chapter 3: Airworthiness Certificate"],
+  [51, "Chapter 4: Aircraft Registration"],
+  [61, "Chapter 5: Special Flight Permits"],
+  [67, "Chapter 6: Light Sport Aircraft"],
+  [69, "Chapter 7: Aircraft Maintenance"],
+  [73, "Chapter 8: Maintenance Records"],
+  [81, "Chapter 9: Airworthiness Directives"],
+  [85, "Chapter 10: Service Difficulty Program"],
+  [89, "Chapter 11: Obtaining FAA Publications and Records"],
+  [95, "Appendix A: FAA Contact Information"],
+  [97, "Appendix B: Regulatory Guidance Index"],
+]
+
+[[sources.files]]
+title = "Aeronautical Information Manual (AIM, with Changes 1-3, July 2026)"
+url = "https://www.faa.gov/air_traffic/publications/media/aim_basic_w_chg1_chg2_and_chg3_dtd_7_9_26_notice_to_airmen.pdf"
+sha256 = "87a4823e9d4298f9791510ebb37c39e63fa211165c7d2894e9d1cfc03143a6e9"
+file = "faa/aim.pdf"
+
+[[sources.files]]
+title = "Aeronautical Chart Users' Guide (July 2026)"
+url = "https://aeronav.faa.gov/user_guide/cug-complete_20260709.pdf"
+sha256 = "6d1bde94d5aee0d2a61e1c65e3061b262965d9b576d91d1f74e6faf681609e56"
+file = "faa/chart-users-guide.pdf"
+
+[[sources]]
+name = "Balloon Flying Handbook"
+about = "The FAA's Balloon Flying Handbook (FAA-H-8083-11B), a document per chapter, and its two balloon safety tips"
+license = "Public domain (U.S. government work, 17 U.S.C. 105)"
+home = "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/Balloon_Flying_Handbook"
+
+[[sources.files]]
+title = "Balloon Flying Handbook (FAA-H-8083-11B): Preface"
+url = "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/Balloon_Flying_Handbook_FAA-H-8083-11B/bfh_front.pdf"
+sha256 = "4ea516823fc4d759f5b835ee29f00297a4d4a6418649ee4187317d2056383fa7"
+file = "faa/bfh/front.pdf"
+
+[[sources.files]]
+title = "Balloon Flying Handbook (FAA-H-8083-11B): Chapter 1: Introduction to Balloon Flight Training"
+url = "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/Balloon_Flying_Handbook_FAA-H-8083-11B/bfh_chapter_1.pdf"
+sha256 = "f343da4fa6a40d51670d260fda45ea075858cda9c4e893be6b1adb395e8c78ba"
+file = "faa/bfh/ch01.pdf"
+
+[[sources.files]]
+title = "Balloon Flying Handbook (FAA-H-8083-11B): Chapter 2: Hot Air Balloon Design, Systems, and Theory"
+url = "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/Balloon_Flying_Handbook_FAA-H-8083-11B/bfh_chapter_2.pdf"
+sha256 = "c4934dad3e2a8c77516ec53a1df3e2e9a84dbd1d6075d814551380ac19a54e11"
+file = "faa/bfh/ch02.pdf"
+
+[[sources.files]]
+title = "Balloon Flying Handbook (FAA-H-8083-11B): Chapter 3: Preflight Planning"
+url = "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/Balloon_Flying_Handbook_FAA-H-8083-11B/bfh_chapter_3.pdf"
+sha256 = "489152683a993d7977e5a7ebcaa7de19c511a4d89374dedccc9969c0457059d9"
+file = "faa/bfh/ch03.pdf"
+
+[[sources.files]]
+title = "Balloon Flying Handbook (FAA-H-8083-11B): Chapter 4: Weather Theory and Reports"
+url = "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/Balloon_Flying_Handbook_FAA-H-8083-11B/bfh_chapter_4.pdf"
+sha256 = "ca4cbc75f4cb5f5ef0e15a06b5b5d4473fa027800c7226a154eba1f7615c0ed9"
+file = "faa/bfh/ch04.pdf"
+
+[[sources.files]]
+title = "Balloon Flying Handbook (FAA-H-8083-11B): Chapter 5: The National Airspace System"
+url = "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/Balloon_Flying_Handbook_FAA-H-8083-11B/bfh_chapter_5.pdf"
+sha256 = "b7a2a12aba0d3d17f0e1b11de1d4c3a37cc8c41242aa82827457141f9c0c7da6"
+file = "faa/bfh/ch05.pdf"
+
+[[sources.files]]
+title = "Balloon Flying Handbook (FAA-H-8083-11B): Chapter 6: Layout to Launch"
+url = "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/Balloon_Flying_Handbook_FAA-H-8083-11B/bfh_chapter_6.pdf"
+sha256 = "8eb3944ce45219b68b9f6f6ce3195dbe34d030f46be6742873d11ddacf72c32e"
+file = "faa/bfh/ch06.pdf"
+
+[[sources.files]]
+title = "Balloon Flying Handbook (FAA-H-8083-11B): Chapter 7: In-flight Maneuvers"
+url = "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/Balloon_Flying_Handbook_FAA-H-8083-11B/bfh_chapter_7.pdf"
+sha256 = "f649f3640d9d25e7f972500dc341dec038934ffe783652011dc72148dd05912e"
+file = "faa/bfh/ch07.pdf"
+
+[[sources.files]]
+title = "Balloon Flying Handbook (FAA-H-8083-11B): Chapter 8: Landing and Recovery"
+url = "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/Balloon_Flying_Handbook_FAA-H-8083-11B/bfh_chapter_8.pdf"
+sha256 = "0046ee06c556134df7abd66301441c87f22259c1898e7a51c25b32618e23321c"
+file = "faa/bfh/ch08.pdf"
+
+[[sources.files]]
+title = "Balloon Flying Handbook (FAA-H-8083-11B): Chapter 9: Aeromedical Factors"
+url = "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/Balloon_Flying_Handbook_FAA-H-8083-11B/bfh_chapter_9.pdf"
+sha256 = "695988b4595cc2a0734f235fb0862ade47ec5ee1168ed15b8331207ea6cbf1d5"
+file = "faa/bfh/ch09.pdf"
+
+[[sources.files]]
+title = "Balloon Flying Handbook (FAA-H-8083-11B): Chapter 10: The Instructional Process"
+url = "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/Balloon_Flying_Handbook_FAA-H-8083-11B/bfh_chapter_10.pdf"
+sha256 = "549c2e96a9440c499ed34d994d814c8940969483361e0abb5d3118bcd257cded"
+file = "faa/bfh/ch10.pdf"
+
+[[sources.files]]
+title = "Balloon Flying Handbook (FAA-H-8083-11B): Chapter 11: The Gas Balloon"
+url = "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/Balloon_Flying_Handbook_FAA-H-8083-11B/bfh_chapter_11.pdf"
+sha256 = "795ad089c700323102ad92167094b4cb691264dfbf2c655e575f37cc19abaa88"
+file = "faa/bfh/ch11.pdf"
+
+[[sources.files]]
+title = "Balloon Flying Handbook (FAA-H-8083-11B): Appendix A: Vapor Pressures of LP Gases"
+url = "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/Balloon_Flying_Handbook_FAA-H-8083-11B/appendix_a.pdf"
+sha256 = "180334d3e82981a601bbd36b641564491a0ab683a77033f360f2d0513d29c23b"
+file = "faa/bfh/appendix-a.pdf"
+
+[[sources.files]]
+title = "Balloon Flying Handbook (FAA-H-8083-11B): Appendix B: Pibal Plotting Grid"
+url = "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/Balloon_Flying_Handbook_FAA-H-8083-11B/appendix_b.pdf"
+sha256 = "434bcad40682fd2632b2c1d92c9c42b14bbae3c29624ce43b89644ee273587eb"
+file = "faa/bfh/appendix-b.pdf"
+
+[[sources.files]]
+title = "Balloon Flying Handbook (FAA-H-8083-11B): Appendix C: Balloon Flight Checklist"
+url = "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/Balloon_Flying_Handbook_FAA-H-8083-11B/appendix_c.pdf"
+sha256 = "9a9de8542968a9d046c5d0b31a7142be5ab3246853fa5c23f7cf4d20b54b144d"
+file = "faa/bfh/appendix-c.pdf"
+
+[[sources.files]]
+title = "Balloon Flying Handbook (FAA-H-8083-11B): Appendix D: Pibal Velocity Versus Size"
+url = "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/Balloon_Flying_Handbook_FAA-H-8083-11B/appendix_d.pdf"
+sha256 = "bd15ac2076c2f47bdd7daba1ea423ba72c8a69241381c960b11360025a376d84"
+file = "faa/bfh/appendix-d.pdf"
+
+[[sources.files]]
+title = "Balloon Flying Handbook (FAA-H-8083-11B): Appendix E: Logbook Endorsement Formats"
+url = "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/Balloon_Flying_Handbook_FAA-H-8083-11B/appendix_e.pdf"
+sha256 = "8e22e1667c360653842d73be6869b6327cf7511fecae442a469d1f6b17d64c39"
+file = "faa/bfh/appendix-e.pdf"
+
+[[sources.files]]
+title = "Balloon Flying Handbook (FAA-H-8083-11B): Appendix F: Lift Table for Helium and Hydrogen"
+url = "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/Balloon_Flying_Handbook_FAA-H-8083-11B/appendix_f.pdf"
+sha256 = "ae820225aae371327df56d68d6f4a2d85085129e83654c066ed8f684765e2721"
+file = "faa/bfh/appendix-f.pdf"
+
+[[sources.files]]
+title = "Balloon Flying Handbook (FAA-H-8083-11B): Glossary"
+url = "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/Balloon_Flying_Handbook_FAA-H-8083-11B/bfh_glossary.pdf"
+sha256 = "4f4ca1e1db2ed9d108ea6bc784c95c26d5ca621f17f3c885de4d8c7f0566061f"
+file = "faa/bfh/glossary.pdf"
+
+[[sources.files]]
+title = "Balloon Safety Tips: False Lift, Shear, and Rotors"
+url = "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/balloon_safety_tips.pdf"
+sha256 = "451623d3ba47c246b22100bbd84b12a4464e102d2db9e6dfbf330b07cc262104"
+file = "faa/bfh/safety-false-lift.pdf"
+
+[[sources.files]]
+title = "Balloon Safety Tips: Powerlines and Thunderstorms"
+url = "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/powerlines_and_thunderstorms.pdf"
+sha256 = "7ab1247da649e1f614fcdb00f547da06c9db59652f785bbf552f40a932a18941"
+file = "faa/bfh/safety-powerlines.pdf"
+
+[[sources]]
+name = "FAA test standards"
+about = "What the practical test checks: the Private Pilot Airplane ACS and its companion guide, and the recreational, sport and private pilot practical test standards for other aircraft"
+license = "Public domain (U.S. government work, 17 U.S.C. 105)"
+home = "https://www.faa.gov/training_testing/testing/acs"
+chapters = true
+
+[[sources.files]]
+title = "Private Pilot for Airplane Category Airman Certification Standards (FAA-S-ACS-6)"
+url = "https://www.faa.gov/training_testing/testing/acs/private_airplane_acs_6.pdf"
+sha256 = "46ed6625723b0b7f37b3274cdb5170519f88baf28aec1f925286ef24909ea824"
+file = "faa/standards/private_airplane_acs_6.pdf"
+
+[[sources.files]]
+title = "Airman Certification Standards Companion Guide for Pilots (FAA-G-ACS-2)"
+url = "https://www.faa.gov/training_testing/testing/acs/acs_companion_guide_pilots.pdf"
+sha256 = "76f753e25524d23905b2cc99a59b1a0c452cfc0a6fd853afbc48681aa3c208af"
+file = "faa/standards/acs_companion_guide_pilots.pdf"
+
+[[sources.files]]
+title = "Recreational Pilot Practical Test Standards for Airplane and Rotorcraft (FAA-S-8081-3)"
+url = "https://www.faa.gov/training_testing/testing/acs/recreational_airplane_helicopter_pts_3.pdf"
+sha256 = "5149b603e199bf4e76a478616166d9335f8a1a745d6edc65479094be88f48ab7"
+file = "faa/standards/recreational_airplane_helicopter_pts_3.pdf"
+
+[[sources.files]]
+title = "Sport Pilot Practical Test Standards for Airplane, Gyroplane, Glider and Flight Instructor (FAA-S-8081-29)"
+url = "https://www.faa.gov/training_testing/testing/acs/sport_airplane_pts_29.pdf"
+sha256 = "4eef1a17fe1230c5ce689a0219ede691bcd3543a2dc3414003c775b22cde69c5"
+file = "faa/standards/sport_airplane_pts_29.pdf"
+
+[[sources.files]]
+title = "Sport Pilot Practical Test Standards for Lighter-Than-Air (FAA-S-8081-30)"
+url = "https://www.faa.gov/training_testing/testing/acs/sport_lta_pts_30.pdf"
+sha256 = "288207bd3e669442d2806b91578eb57569f737246d16a97216a97fd9267839e5"
+file = "faa/standards/sport_lta_pts_30.pdf"
+
+[[sources.files]]
+title = "Sport Pilot Practical Test Standards for Weight-Shift Control and Powered Parachute (FAA-S-8081-31)"
+url = "https://www.faa.gov/training_testing/testing/acs/sport_wsc_pp_pts_31.pdf"
+sha256 = "c67b0e05b9fa68b1396a8617f22324e9c421e2ea6e0f7d21a3e94e5f10c87558"
+file = "faa/standards/sport_wsc_pp_pts_31.pdf"
+
+[[sources.files]]
+title = "Private Pilot Practical Test Standards for Glider (FAA-S-8081-22)"
+url = "https://www.faa.gov/training_testing/testing/acs/private_glider_pts_22.pdf"
+sha256 = "56a2d950ce43646bfaeee9caf5cbf74ccc0d8e5f3abbea4d4f2bea826d7a77cf"
+file = "faa/standards/private_glider_pts_22.pdf"
+
+[[sources.files]]
+title = "Private Pilot Practical Test Standards for Rotorcraft Gyroplane (FAA-S-8081-15)"
+url = "https://www.faa.gov/training_testing/testing/acs/private_gyroplane_pts_15.pdf"
+sha256 = "5f770bb0e912d8895808cb4f9fddd99a97477147d8d3e90dc200a24ea23b0cab"
+file = "faa/standards/private_gyroplane_pts_15.pdf"
+
+[[sources.files]]
+title = "Private Pilot Practical Test Standards for Lighter-Than-Air (FAA-S-8081-17)"
+url = "https://www.faa.gov/training_testing/testing/acs/private_lta_pts_17.pdf"
+sha256 = "03021919e5b2b9663486f0b4f2cc24f1e5487b7f695ee10f72d5957e919e4aa8"
+file = "faa/standards/private_lta_pts_17.pdf"
+
+[[sources.files]]
+title = "Private Pilot Practical Test Standards for Weight-Shift Control and Powered Parachute (FAA-S-8081-32)"
+url = "https://www.faa.gov/training_testing/testing/acs/private_wsc_pp_pts_32.pdf"
+sha256 = "9acfbb30ff9c598e5ad83ba3afcb9847894e7d12c88b4e691a9cb325732876b7"
+file = "faa/standards/private_wsc_pp_pts_32.pdf"
+
+[[sources]]
+name = "FAA pilot safety brochures"
+about = "The FAA Civil Aerospace Medical Institute's brochures on hypoxia, spatial disorientation, carbon monoxide, medications, fatigue, vision and other health matters for pilots"
+license = "Public domain (U.S. government work, 17 U.S.C. 105)"
+home = "https://www.faa.gov/pilots/safety/pilotsafetybrochures"
+
+[[sources.files]]
+title = "Acceleration in Aviation: G-Force"
+url = "https://www.faa.gov/pilots/safety/pilotsafetybrochures/Acceleration.pdf"
+sha256 = "02bd9c390c1f80cba2c2c3a520fe2397bab401ff880ec16dfe42d7e3e3deca57"
+file = "faa/safety/acceleration.pdf"
+
+[[sources.files]]
+title = "Information for Pilots Considering Laser Eye Surgery"
+url = "https://www.faa.gov/sites/faa.gov/files/pilots/safety/pilotsafetybrochures/LaserEye_II.pdf"
+sha256 = "b79efabf083736ad63a95c7229ce8e23e66bed5946494ceae7f7608110c719f9"
+file = "faa/safety/lasereye-ii.pdf"
+
+[[sources.files]]
+title = "Alaska Accidents and Fatigue"
+url = "https://www.faa.gov/pilots/safety/pilotsafetybrochures/Alaska_Accidents.pdf"
+sha256 = "0df4cc652a1f756b31e9f1ca3089e60f4e1c5ec7b801287bc3a83a9a7f8c7b9d"
+file = "faa/safety/alaska-accidents.pdf"
+
+[[sources.files]]
+title = "Laser Eye Protection: Perceptual Effects on Aviation"
+url = "https://www.faa.gov/sites/faa.gov/files/pilots/safety/pilotsafetybrochures/LaserEyeProtection.pdf"
+sha256 = "807478bd61dd8117a800fbbe47c0afd16c939af04a0bbb678511071761f67eb5"
+file = "faa/safety/lasereyeprotection.pdf"
+
+[[sources.files]]
+title = "Alcohol and Flying: A Deadly Combination"
+url = "https://www.faa.gov/sites/faa.gov/files/pilots/safety/pilotsafetybrochures/alcohol.pdf"
+sha256 = "e083ed9d0d07a15305fd3e88b7f72ddb7a0ede97c6cf3917f1c20e789191d43d"
+file = "faa/safety/alcohol.pdf"
+
+[[sources.files]]
+title = "Laser Hazards in Navigable Airspace"
+url = "https://www.faa.gov/sites/faa.gov/files/pilots/safety/pilotsafetybrochures/Laser_Hazards.pdf"
+sha256 = "9dccf9c63ecb0ab28bc35f1014043139907fee8f96ef7926ed4f93a994a9d34a"
+file = "faa/safety/laser-hazards.pdf"
+
+[[sources.files]]
+title = "Altitude-Induced Decompression Sickness"
+url = "https://www.faa.gov/pilots/safety/pilotsafetybrochures/Altitude-Induced_Decompression_Sickness.pdf"
+sha256 = "d84666fd96c948dd73681e33d4232c9d15428663915e1ecfb7f7a32b22217cdf"
+file = "faa/safety/altitude-induced-decompression-sickness.pdf"
+
+[[sources.files]]
+title = "Medical Certification Questions and Answers"
+url = "https://www.faa.gov/pilots/safety/pilotsafetybrochures/Medical_Certification_QnA.pdf"
+sha256 = "42a4dc6342bd66d9ceeb7c5a197d0cf9a365043c7e6b097f9256a98cdbd5c2f9"
+file = "faa/safety/medical-certification-qna.pdf"
+
+[[sources.files]]
+title = "Aviation Physiology Courses for Civil Aviation Pilots"
+url = "https://www.faa.gov/sites/faa.gov/files/pilots/safety/pilotsafetybrochures/physiologc.pdf"
+sha256 = "99b9f96c6131645d4c3abf33b6512897cb8b4e782f2e75b6598ef5bb85efc357"
+file = "faa/safety/physiologc.pdf"
+
+[[sources.files]]
+title = "Medications and Flying"
+url = "https://www.faa.gov/sites/faa.gov/files/pilots/safety/pilotsafetybrochures/Meds_brochure.pdf"
+sha256 = "339009407b0432a6d29c94712208f590d7599d188dabcbb019b94b17314d8483"
+file = "faa/safety/meds-brochure.pdf"
+
+[[sources.files]]
+title = "Obstructive Sleep Apnea"
+url = "https://www.faa.gov/sites/faa.gov/files/pilots/safety/pilotsafetybrochures/Sleep_Apnea.pdf"
+sha256 = "1f469a4590e9ffb8cf7cea0a55fa6c67ff759cf8bcc89023bf354e2e4a563fa2"
+file = "faa/safety/sleep-apnea.pdf"
+
+[[sources.files]]
+title = "Carbon Monoxide: A Deadly Menace"
+url = "https://www.faa.gov/pilots/safety/pilotsafetybrochures/CarbonMonoxide.pdf"
+sha256 = "b0a63f236853e9d1eb89be94c034e8814ffb0bf1b1aa7c50c01cb14740f23120"
+file = "faa/safety/carbonmonoxide.pdf"
+
+[[sources.files]]
+title = "The Opioid Epidemic and Aviation"
+url = "https://www.faa.gov/sites/faa.gov/files/pilots/safety/pilotsafetybrochures/OpioidEpidemicAndAviation.pdf"
+sha256 = "2ef14daba4934660449e80ed756d20f43fd89d846b66f1adb36c3a316a323436"
+file = "faa/safety/opioidepidemicandaviation.pdf"
+
+[[sources.files]]
+title = "Circadian Rhythm Disruption and Flying"
+url = "https://www.faa.gov/sites/faa.gov/files/Circadian_Rhythm_English_0.pdf"
+sha256 = "5a0eb181d36d7e5d82dd3662eae9d1687474c2afe3ecccbf40977de18f04f905"
+file = "faa/safety/circadian-rhythm-english-0.pdf"
+
+[[sources.files]]
+title = "Oxygen Equipment Use in General Aviation Operations"
+url = "https://www.faa.gov/sites/faa.gov/files/pilots/safety/pilotsafetybrochures/Oxygen_Equipment.pdf"
+sha256 = "f7b36e5bd1a8bddc6e554dcdd208e37eea0cac501bf11f49847965d4a63bb120"
+file = "faa/safety/oxygen-equipment.pdf"
+
+[[sources.files]]
+title = "Deep Vein Thrombosis and Travel"
+url = "https://www.faa.gov/pilots/safety/pilotsafetybrochures/Deep_Vein_Thrombosis.pdf"
+sha256 = "d3d9c1a089c122f505e90d034d824754461fadd0fba392771e50090e3ac38be2"
+file = "faa/safety/deep-vein-thrombosis.pdf"
+
+[[sources.files]]
+title = "Pilot Vision"
+url = "https://www.faa.gov/pilots/safety/pilotsafetybrochures/Pilot_Vision_brochure_english.pdf"
+sha256 = "f393abc4a174077182388386110083481e86a4392897037ae1734b8dbbdf7c0d"
+file = "faa/safety/pilot-vision-brochure-english.pdf"
+
+[[sources.files]]
+title = "Seat Belts and Shoulder Harnesses: Smart Protection in Small Airplanes"
+url = "https://www.faa.gov/sites/faa.gov/files/pilots/safety/pilotsafetybrochures/seatbelts.pdf"
+sha256 = "69897615543c46ee99642e722727090a4a31f24555a571b8a39ae54195129502"
+file = "faa/safety/seatbelts.pdf"
+
+[[sources.files]]
+title = "FAA MedXPress: Applying for a Medical Certificate"
+url = "https://www.faa.gov/sites/faa.gov/files/pilots/safety/pilotsafetybrochures/medxpress.pdf"
+sha256 = "19f13f077c5b918c2264461cb3280c27fbb0e9bbd008b9ad7bd9586d403e058c"
+file = "faa/safety/medxpress.pdf"
+
+[[sources.files]]
+title = "Smoke in the Cockpit"
+url = "https://www.faa.gov/sites/faa.gov/files/pilots/safety/pilotsafetybrochures/Smoke.pdf"
+sha256 = "9f3fc59d84d1b02bddfa690584a184e45ddeea314e98330dc2d92c926b4cd648"
+file = "faa/safety/smoke.pdf"
+
+[[sources.files]]
+title = "Fatigue in Aviation"
+url = "https://www.faa.gov/sites/faa.gov/files/pilots/safety/pilotsafetybrochures/Fatigue_Aviation.pdf"
+sha256 = "c86808679999d5041e1a67a36d9163025676298aba7f58d9aae699d8395e6124"
+file = "faa/safety/fatigue-aviation.pdf"
+
+[[sources.files]]
+title = "Spatial Disorientation: Visual Illusions"
+url = "https://www.faa.gov/sites/faa.gov/files/about/initiatives/got_weather/archives/spatiald_visillus.pdf"
+sha256 = "3203b4c1a1bbb60ea5aa543554058bfcef2b83be46500b6ee78fad3c2b9a3582"
+file = "faa/safety/spatiald-visillus.pdf"
+
+[[sources.files]]
+title = "Spatial Disorientation: Why You Shouldn't Fly by the Seat of Your Pants"
+url = "https://www.faa.gov/pilots/safety/pilotsafetybrochures/SpatialD.pdf"
+sha256 = "73f6a3d1b11ad0a91f725cf3aaee55ad8aa88dc966dc0f18d74f174b38ecc168"
+file = "faa/safety/spatiald.pdf"
+
+[[sources.files]]
+title = "Hearing and Noise in Aviation"
+url = "https://www.faa.gov/sites/faa.gov/files/pilots/safety/pilotsafetybrochures/hearing.pdf"
+sha256 = "01af44864a4b157ee496e5d90380887d2368e176579a06de09daf5ccd96a57e8"
+file = "faa/safety/hearing.pdf"
+
+[[sources.files]]
+title = "Sunglasses for Pilots: Beyond the Image"
+url = "https://www.faa.gov/pilots/safety/pilotsafetybrochures/Sunglasses.pdf"
+sha256 = "35fdc751d343f44d955288fb6a7f4473625c42d3e4bdfadad569f611ab2b7104"
+file = "faa/safety/sunglasses.pdf"
+
+[[sources.files]]
+title = "Hypoxia: The Higher You Fly, the Less Air in the Sky"
+url = "https://www.faa.gov/pilots/safety/pilotsafetybrochures/Hypoxia.pdf"
+sha256 = "082b1b690d378ec5554843d7356b35c157cef62ff7ca7646f35f64f908397eee"
+file = "faa/safety/hypoxia.pdf"
+
+[[sources.files]]
+title = "Towers: Unlit, Unmarked, Uncharted, Undetected"
+url = "https://www.faa.gov/sites/faa.gov/files/pilots/safety/pilotsafetybrochures/towers.pdf"
+sha256 = "01470f832206591c4b34316955e24aa009202d8dd4f5439a36259f2466bb8ed9"
+file = "faa/safety/towers.pdf"
+
+[[sources]]
+name = "Federal Aviation Regulations"
+about = "The rules for pilots and light aircraft, as of 2026-12-01: 14 CFR Part 1 (definitions), the Part 61 subparts for student, recreational, private and sport pilots, Part 68 (BasicMed), Part 91 subparts A-E (general operating and flight rules), Part 103 (ultralights) and 49 CFR Part 830 (reporting accidents)"
+license = "Public domain (U.S. government work, 17 U.S.C. 105)"
+home = "https://www.ecfr.gov"
+
+[[sources.files]]
+title = "14 CFR Part 1: Definitions and Abbreviations"
+url = "https://www.ecfr.gov/api/renderer/v1/content/enhanced/2026-12-01/title-14?part=1"
+sha256 = "e878c4376274801b87d878e771e518e5e7fcbb5ee3f9840eb33fa90ae49ad483"
+file = "cfr/14-part1.html"
+link = "https://www.ecfr.gov/on/2026-12-01/title-14/part-1"
+
+[[sources.files]]
+title = "14 CFR Part 61, Subpart A: Certification of Pilots: General"
+url = "https://www.ecfr.gov/api/renderer/v1/content/enhanced/2026-12-01/title-14?part=61&subpart=A"
+sha256 = "04bf993f75047a5f2c4d970a53f371fceaf1cd7b38465a4561d6a4c0ce07f6a5"
+file = "cfr/14-part61-subpart-a.html"
+link = "https://www.ecfr.gov/on/2026-12-01/title-14/part-61/subpart-A"
+
+[[sources.files]]
+title = "14 CFR Part 61, Subpart B: Aircraft Ratings and Pilot Authorizations"
+url = "https://www.ecfr.gov/api/renderer/v1/content/enhanced/2026-12-01/title-14?part=61&subpart=B"
+sha256 = "de90d676ec89f56385df1efc6e8e6014d2d2f709972c04eae3245cd2fdd9f932"
+file = "cfr/14-part61-subpart-b.html"
+link = "https://www.ecfr.gov/on/2026-12-01/title-14/part-61/subpart-B"
+
+[[sources.files]]
+title = "14 CFR Part 61, Subpart C: Student Pilots"
+url = "https://www.ecfr.gov/api/renderer/v1/content/enhanced/2026-12-01/title-14?part=61&subpart=C"
+sha256 = "79befe57625415251dd9523806b0d9cd0fb38fe245bf91071f8f70927a67b678"
+file = "cfr/14-part61-subpart-c.html"
+link = "https://www.ecfr.gov/on/2026-12-01/title-14/part-61/subpart-C"
+
+[[sources.files]]
+title = "14 CFR Part 61, Subpart D: Recreational Pilots"
+url = "https://www.ecfr.gov/api/renderer/v1/content/enhanced/2026-12-01/title-14?part=61&subpart=D"
+sha256 = "af7c4c74071debd7f3f1ad743901d2ef0856a9a9de2db669ad47a4c334fce297"
+file = "cfr/14-part61-subpart-d.html"
+link = "https://www.ecfr.gov/on/2026-12-01/title-14/part-61/subpart-D"
+
+[[sources.files]]
+title = "14 CFR Part 61, Subpart E: Private Pilots"
+url = "https://www.ecfr.gov/api/renderer/v1/content/enhanced/2026-12-01/title-14?part=61&subpart=E"
+sha256 = "8c5af653bc910d999e88cdc1c6acf47ac6ea25d8fcbaa718ec906677da8d349d"
+file = "cfr/14-part61-subpart-e.html"
+link = "https://www.ecfr.gov/on/2026-12-01/title-14/part-61/subpart-E"
+
+[[sources.files]]
+title = "14 CFR Part 61, Subpart J: Sport Pilots"
+url = "https://www.ecfr.gov/api/renderer/v1/content/enhanced/2026-12-01/title-14?part=61&subpart=J"
+sha256 = "d3a57003641bf5f1abe1eee68ed468779634355c1cbba9023c8935c80b3fe3bd"
+file = "cfr/14-part61-subpart-j.html"
+link = "https://www.ecfr.gov/on/2026-12-01/title-14/part-61/subpart-J"
+
+[[sources.files]]
+title = "14 CFR Part 68: Requirements for Operating Certain Small Aircraft Without a Medical Certificate (BasicMed)"
+url = "https://www.ecfr.gov/api/renderer/v1/content/enhanced/2026-12-01/title-14?part=68"
+sha256 = "f1ddb83f6fddb6cfc9108f89f33ed1bb4b9c174e9547a34d12692908276688ff"
+file = "cfr/14-part68.html"
+link = "https://www.ecfr.gov/on/2026-12-01/title-14/part-68"
+
+[[sources.files]]
+title = "14 CFR Part 91, Subpart A: General Operating and Flight Rules: General"
+url = "https://www.ecfr.gov/api/renderer/v1/content/enhanced/2026-12-01/title-14?part=91&subpart=A"
+sha256 = "b4b69f435895d6cea9546cde13ff9ee3dfe189df625a21c0402db29cfbdc923b"
+file = "cfr/14-part91-subpart-a.html"
+link = "https://www.ecfr.gov/on/2026-12-01/title-14/part-91/subpart-A"
+
+[[sources.files]]
+title = "14 CFR Part 91, Subpart B: Flight Rules"
+url = "https://www.ecfr.gov/api/renderer/v1/content/enhanced/2026-12-01/title-14?part=91&subpart=B"
+sha256 = "cfcc8ad2afe9d04f975b690332e9fa1641ab68a6c9e78575edda4ccde6417301"
+file = "cfr/14-part91-subpart-b.html"
+link = "https://www.ecfr.gov/on/2026-12-01/title-14/part-91/subpart-B"
+
+[[sources.files]]
+title = "14 CFR Part 91, Subpart C: Equipment, Instrument, and Certificate Requirements"
+url = "https://www.ecfr.gov/api/renderer/v1/content/enhanced/2026-12-01/title-14?part=91&subpart=C"
+sha256 = "fdf05e8efb9bd153789ce216594d48a41bf654ffc5274af96b807acad2649a42"
+file = "cfr/14-part91-subpart-c.html"
+link = "https://www.ecfr.gov/on/2026-12-01/title-14/part-91/subpart-C"
+
+[[sources.files]]
+title = "14 CFR Part 91, Subpart D: Special Flight Operations"
+url = "https://www.ecfr.gov/api/renderer/v1/content/enhanced/2026-12-01/title-14?part=91&subpart=D"
+sha256 = "967be6d7a509432bf92c17e64fc004824d0149420296810762c15254c0ad745c"
+file = "cfr/14-part91-subpart-d.html"
+link = "https://www.ecfr.gov/on/2026-12-01/title-14/part-91/subpart-D"
+
+[[sources.files]]
+title = "14 CFR Part 91, Subpart E: Maintenance, Preventive Maintenance, and Alterations"
+url = "https://www.ecfr.gov/api/renderer/v1/content/enhanced/2026-12-01/title-14?part=91&subpart=E"
+sha256 = "59c233299aa2621ae1d3fa8d0ad3f01c5a53c84f8cf6d0de1ce53f39dfb3a56c"
+file = "cfr/14-part91-subpart-e.html"
+link = "https://www.ecfr.gov/on/2026-12-01/title-14/part-91/subpart-E"
+
+[[sources.files]]
+title = "14 CFR Part 103: Ultralight Vehicles"
+url = "https://www.ecfr.gov/api/renderer/v1/content/enhanced/2026-12-01/title-14?part=103"
+sha256 = "b43563322e81024982ca4d051e4df00cdfa754386d193f6c24231770d3a26d40"
+file = "cfr/14-part103.html"
+link = "https://www.ecfr.gov/on/2026-12-01/title-14/part-103"
+
+[[sources.files]]
+title = "49 CFR Part 830: Notification and Reporting of Aircraft Accidents or Incidents and Overdue Aircraft (NTSB)"
+url = "https://www.ecfr.gov/api/renderer/v1/content/enhanced/2026-12-01/title-49?part=830"
+sha256 = "f4a675fbe3128c89086ff9cde0102f25a0788942aa40d4fa4cb8ee1592982186"
+file = "cfr/49-part830.html"
+link = "https://www.ecfr.gov/on/2026-12-01/title-49/part-830"
+
+[[sources]]
+name = "Stack Exchange: Aviation"
+about = "Questions and answers on flying, aircraft, airspace, weather and pilot training, with each post's author"
+license = "CC BY-SA 2.5, 3.0 or 4.0 by post date (stackoverflow.com/help/licensing)"
+home = "https://aviation.stackexchange.com"
+url = "https://download.kiwix.org/zim/stack_exchange/aviation.stackexchange.com_en_all_2026-10.zim"
+sha256 = "31e9c2c9bb1955a64158d2fbe4db20f1bb3b5ece5ccc30ff7a9c46e8bc6f64f3"
+link = "https://aviation.stackexchange.com/{path}"
+include = ["^questions/[0-9]+/"]
+drop = [".s-user-card--rep", ".s-user-card--awards", ".s-avatar", ".votecell", ".comment-score", ".comment-actions", ".user-gravatar32", ".post-taglist"]

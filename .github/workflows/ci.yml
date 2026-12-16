@@ -1,0 +1,114 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Test (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        # CI covers Linux and Windows; macOS is built and tested locally.
+        os: [ubuntu-24.04, windows-2025]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+      - name: Formatting
+        if: runner.os == 'Linux'
+        run: cargo fmt --all --check
+      - name: Check the update feed
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y minisign
+          python3 .github/scripts/test_latest_json.py
+          .github/scripts/test_tag_notes.sh
+      - name: Build
+        run: cargo build --locked
+      - name: PDFium
+        # So the tests that read PDFs run here too.
+        shell: bash
+        run: engine/fetch-pdfium.sh
+      - name: Test
+        shell: bash
+        run: |
+          if [[ "$RUNNER_OS" == "Linux" ]]; then
+            export ALMANAC_SANDBOX_HELPER="$PWD/target/debug/almanac"
+          fi
+          cargo test --locked
+      - name: Windows Files On-Demand (local provider)
+        if: runner.os == 'Windows'
+        timeout-minutes: 6
+        run: cargo test --locked --test windows_cloud_files local_placeholders -- --ignored --exact --nocapture
+
+  app:
+    name: Desktop app (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2025]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - name: WebKitGTK
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libxdo-dev libssl-dev librsvg2-dev
+      - name: Window
+        working-directory: app
+        run: |
+          npm ci
+          node --test scripts/selftest.test.mjs
+      - name: Stand-in engine
+        # The real engine is built by engine/build.sh; the app only needs a file to bundle.
+        shell: bash
+        run: |
+          triple=$(rustc -vV | sed -n 's/^host: //p')
+          ext=""; [[ "$RUNNER_OS" == "Windows" ]] && ext=".exe"
+          mkdir -p engine/bin && touch "engine/bin/llama-server-$triple$ext"
+      - name: PDFium
+        shell: bash
+        run: engine/fetch-pdfium.sh
+      - name: Chat permission tests
+        run: cargo test --locked -p almanac-app --lib
+      - name: Build and bundle
+        # A debug build of the installer (it builds the window and the almanac command too), checked
+        # for the PDF library and the command.
+        working-directory: app
+        shell: bash
+        run: |
+          if [[ "$RUNNER_OS" == "Linux" ]]; then
+            npx tauri build --debug --ci --bundles deb --config src-tauri/tauri.bundle.conf.json -- --locked
+            dpkg -c ../target/debug/bundle/deb/*.deb > "$RUNNER_TEMP/package.txt"
+            grep -E 'usr/lib/Almanac/libpdfium\.so$' "$RUNNER_TEMP/package.txt"
+            grep -E '(^|[[:space:]/])usr/bin/almanac$' "$RUNNER_TEMP/package.txt"
+          else
+            npx tauri build --debug --ci --bundles nsis --config src-tauri/tauri.bundle.conf.json -- --locked
+            7z l ../target/debug/bundle/nsis/*.exe > "$RUNNER_TEMP/package.txt"
+            grep -i 'pdfium\.dll' "$RUNNER_TEMP/package.txt"
+            grep -iE '(^|[[:space:]/\\])almanac\.exe[[:space:]]*$' "$RUNNER_TEMP/package.txt"
+          fi
+          grep -E '(^|[[:space:]/\\])LICENSE[[:space:]]*$' "$RUNNER_TEMP/package.txt"
+          for notice in THIRD_PARTY_NOTICES.md LLAMA_CPP_LICENSE.txt LLAMA_CPP_VENDOR_LICENSES.txt PDFIUM_LICENSES.txt; do
+            grep -F "$notice" "$RUNNER_TEMP/package.txt"
+          done

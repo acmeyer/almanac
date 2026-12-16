@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <!-- What macOS shows when Almanac first asks to use the microphone (the microphone button in
+       the message box) and Apple's speech recognition. -->
+  <key>NSMicrophoneUsageDescription</key>
+  <string>Almanac records what you say when you click the microphone, and writes it down on this computer.</string>
+  <key>NSSpeechRecognitionUsageDescription</key>
+  <string>Almanac can use your Mac's own speech recognition, on this Mac, to write down what you say.</string>
+</dict>
+</plist>

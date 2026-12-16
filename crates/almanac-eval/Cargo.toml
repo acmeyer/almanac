@@ -1,0 +1,22 @@
+[package]
+name = "almanac-eval"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Runs Almanac's eval question sets against models and scores the answers"
+publish = false
+
+[dependencies]
+almanac-core = { version = "0.1.0", path = "../almanac-core" }
+anyhow = "1.0.105"
+chrono = "0.4.46"
+clap = { version = "4.6.10", features = ["derive"] }
+dunce = "1.0.5"
+regex = "1.13.2"
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+tempfile = "3.27.0"
+tokio = { version = "1.54.1", features = ["rt-multi-thread", "macros", "time"] }
+tokio-util = "0.7.20"
+toml = "1.2.3"

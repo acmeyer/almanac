@@ -1,0 +1,174 @@
+# Survival: emergency preparedness, first aid, water, shelter and field manuals.
+# Licenses checked 2026-12-14, following survival-llm's review (github.com/anonnerdfrenzy/survival-llm).
+slug = "survival"
+name = "Survival"
+description = "Emergency preparedness, first aid, water, food storage, cold and heat, and field manuals"
+version = "2026-12"
+license = "Mostly public domain (U.S. government); also CC BY-SA and some non-commercial guides"
+
+[[sources]]
+name = "Ready.gov"
+about = "FEMA's guides to preparing for each kind of disaster"
+license = "Public domain (FEMA)"
+home = "https://www.ready.gov"
+url = "https://download.kiwix.org/zim/zimit/ready.gov_en_all_2026-10.zim"
+sha256 = "c88ce03db2a6dd855c1075d87abb6dceac678718e0dd3fa7912009469b9ca225"
+link = "https://{path}"
+# Pages of other websites the crawl picked up are left out, except other U.S. government ones.
+include = ["^www\\.(ready|fema|dhs)\\.gov/"]
+types = ["text/html", "application/pdf"]
+drop = [".translations-available", ".usa-alert", ".usa-identifier"]
+title_strip = ["\\s*\\|\\s*Ready\\.gov$"]
+
+[[sources]]
+name = "U.S. government survival and first-aid manuals"
+about = "The Air Force survival handbook; Army survival, first aid, cold weather, field sanitation, field water and heat manuals; FEMA's citizen preparedness guide and CERT manual; Joint Trauma System prolonged casualty care"
+license = "Public domain (U.S. government work, 17 U.S.C. 105)"
+home = "https://armypubs.army.mil"
+
+[[sources.files]]
+title = "ATP 3-50.21: Survival (U.S. Army)"
+url = "https://armypubs.army.mil/epubs/DR_pubs/DR_a/pdf/web/ARN12086_ATP%203-50x21%20FINAL%20WEB%202.pdf"
+sha256 = "440035273e6e2ddab5f6ba8b79a4b0d5c901f3804538998381b343092512a813"
+file = "manuals/atp3-50.21.pdf"
+
+[[sources.files]]
+title = "ATP 4-02.11: Casualty Response, Tactical Combat Casualty Care and First Aid (U.S. Army, 2026)"
+url = "https://armypubs.army.mil/epubs/DR_pubs/DR_a/ARN46159-ATP_4-02.11-000-WEB-1.pdf"
+sha256 = "a4a0650f5bb14c1c7163b9b1e9f08bcc012fb3fe49ea4432f0ccaffb9af86542"
+file = "manuals/atp4-02.11.pdf"
+
+[[sources.files]]
+title = "TC 21-3: Cold Weather Survival and Operations (U.S. Army)"
+url = "https://armypubs.army.mil/epubs/DR_pubs/DR_a/ARN45217-TC_21-3-000-WEB-1.pdf"
+sha256 = "6b30ad48fd05573b3dd7da1bd45bdee651047e2d4f85c757428d97a22187dd29"
+file = "manuals/tc21-3.pdf"
+
+[[sources.files]]
+title = "ATP 4-25.12: Unit Field Sanitation (U.S. Army)"
+url = "https://armypubs.army.mil/epubs/DR_pubs/DR_a/ARN44577-ATP_4-25.12-002-WEB-3.pdf"
+sha256 = "2f51ec9f16984bd9a780cf14abd4d304d3e7f220f1f8e2a148eb360dff0b3f04"
+file = "manuals/atp4-25.12.pdf"
+
+[[sources.files]]
+title = "TB MED 577: Sanitary Control and Surveillance of Field Water Supplies (U.S. Army)"
+url = "https://armypubs.army.mil/epubs/DR_pubs/DR_a/pdf/web/tbmed577.pdf"
+sha256 = "c6545d275891af9b1204bcc4c6e924250e03579578fd29acc847bd0a66986df7"
+file = "manuals/tbmed577.pdf"
+
+[[sources.files]]
+title = "TB MED 507: Heat Stress Control and Heat Casualty Management (U.S. Army)"
+url = "https://armypubs.army.mil/epubs/DR_pubs/DR_a/ARN43608-TB_MED_507-001-WEB-2.pdf"
+sha256 = "4324016869827d39034a4acf705ccdb8209822a9bce7629226db5b2b50e2342e"
+file = "manuals/tbmed507.pdf"
+
+[[sources.files]]
+title = "Are You Ready? An In-Depth Guide to Citizen Preparedness (FEMA)"
+url = "https://www.ready.gov/sites/default/files/2021-11/are-you-ready-guide.pdf"
+sha256 = "3873f8ae7528389adacab72259c37b9ae3c507bd3ae23783122e06586560040c"
+file = "manuals/are-you-ready.pdf"
+
+[[sources.files]]
+title = "CERT Basic Training Participant Manual (FEMA)"
+url = "https://www.ready.gov/sites/default/files/2019.CERT_.Basic_.PM_FINAL_508c.pdf"
+sha256 = "ca297bbc329c322ccbcb252fae7a1c89fd95f93dbf72b78b165b53cafa664026"
+file = "manuals/cert.pdf"
+
+[[sources.files]]
+title = "Prolonged Casualty Care Guidelines (Joint Trauma System, 2021)"
+url = "https://jts.health.mil/assets/docs/cpgs/Prolonged_Casualty_Care_Guidelines_21_Dec_2021_ID91v1.1.pdf"
+sha256 = "f6f0c30b18e5697f8d1d3fc4ec7682272e2774e0393a6f7a7ff899f014f371a7"
+file = "manuals/jts-pcc.pdf"
+
+# The Air Force's site refuses downloads that don't come from a browser: download this one by
+# hand into the sources folder (see packs/README.md).
+[[sources.files]]
+title = "AFH 10-644: Survival, Evasion, Resistance, and Escape (SERE) Operations (U.S. Air Force, 2026)"
+url = "https://static.e-publishing.af.mil/production/1/af_a3/publication/afh10-644/afh10-644.pdf"
+sha256 = "da16cf22282856c052d51a85c9a485c31b3c298f2c29431afc7278f2c62c8b3c"
+file = "manuals/afh10-644.pdf"
+
+[[sources]]
+name = "Emergency Response Guidebook 2024"
+about = "What to do in the first minutes of a spill, leak or fire involving hazardous materials: the guide for each material by name or ID number, and isolation and evacuation distances"
+# Its terms let it be copied without permission, but the participating governments' names and
+# seals go only on exact copies, in the original's format and colors. This is a text copy.
+license = "May be reproduced without further permission (ERG2024). A text copy, not the official guidebook: see phmsa.dot.gov/hazmat/erg"
+home = "https://www.phmsa.dot.gov/hazmat/erg/emergency-response-guidebook-erg"
+
+# PHMSA's site refuses downloads that don't come from a browser: download this one by hand into
+# the sources folder (see packs/README.md).
+[[sources.files]]
+title = "Emergency Response Guidebook 2024 (ERG2024)"
+url = "https://www.phmsa.dot.gov/sites/phmsa.dot.gov/files/2024-04/ERG2024-Eng-Web-a.pdf"
+sha256 = "180eb92e649d1ada7d2f39855da70d5742ff211d6863a8804ed2abb835c96e30"
+file = "manuals/erg2024.pdf"
+
+[[sources]]
+name = "Nuclear War Survival Skills"
+about = "Cresson Kearny's guide to fallout shelters, ventilation, water and food (Oak Ridge National Laboratory)"
+license = "Oak Ridge National Laboratory report ORNL-5037 (1987 edition), distributed by the U.S. Office of Scientific and Technical Information. The 1986 additions are copyright Cresson H. Kearny, reproduced under his notice, which is kept in the text."
+home = "https://www.osti.gov/biblio/814213"
+
+[[sources.files]]
+title = "Nuclear War Survival Skills (Cresson Kearny, ORNL)"
+url = "https://www.osti.gov/servlets/purl/814213"
+sha256 = "8a101a9f55cc0b6a058985174b1fca2495e767d7cb4a1cb47363f2f798eccad0"
+file = "manuals/nwss.pdf"
+
+[[sources]]
+name = "USDA Complete Guide to Home Canning"
+about = "Safe canning of fruit, tomatoes, vegetables, meat and pickles, and avoiding botulism"
+license = "Public domain (USDA)"
+home = "https://nchfp.uga.edu/resources/category/usda-guide"
+url = "https://download.kiwix.org/zim/other/usda-2015_en_2025-04.zim"
+sha256 = "089738e934f54c3b0343a01b1d93364b953d9fd40f53f62d0656973340cc4081"
+link = "https://nchfp.uga.edu/resources/category/usda-guide"
+types = ["application/pdf"]
+
+[sources.titles]
+"files/INTRO_HomeCanrev0715.pdf" = "USDA Complete Guide to Home Canning: Introduction"
+"files/GUIDE01_HomeCan_rev0715.pdf" = "USDA Home Canning Guide 1: Principles of Home Canning"
+"files/GUIDE02_HomeCan_rev0715.pdf" = "USDA Home Canning Guide 2: Fruit and Fruit Products"
+"files/GUIDE03_HomeCan_rev0715.pdf" = "USDA Home Canning Guide 3: Tomatoes and Tomato Products"
+"files/GUIDE04_HomeCan_rev0715.pdf" = "USDA Home Canning Guide 4: Vegetables and Vegetable Products"
+"files/GUIDE05_HomeCan_rev0715.pdf" = "USDA Home Canning Guide 5: Poultry, Red Meats and Seafoods"
+"files/GUIDE06_HomeCan_rev0715.pdf" = "USDA Home Canning Guide 6: Fermented Foods and Pickled Vegetables"
+"files/GUIDE07_HomeCan_rev0715.pdf" = "USDA Home Canning Guide 7: Jams and Jellies"
+
+[[sources]]
+name = "IFRC first aid guidelines"
+about = "International First Aid, Resuscitation and Education Guidelines 2020"
+license = "© IFRC; copying allowed for non-commercial use with acknowledgement"
+noncommercial = true
+home = "https://www.ifrc.org/document/international-first-aid-resuscitation-and-education-guidelines"
+
+[[sources.files]]
+title = "International First Aid, Resuscitation and Education Guidelines 2020 (IFRC)"
+url = "https://www.ifrc.org/sites/default/files/2022-02/EN_GFARC_GUIDELINES_2020.pdf"
+sha256 = "e14ab9dbc492a5b6f61ac11cfcddbb5e327cb7690ae9006ac5f9b4c308af3ec7"
+file = "manuals/ifrc-2020.pdf"
+
+[[sources]]
+name = "WHO Guidelines for Drinking-water Quality"
+about = "Safe drinking water: hazards, treatment and testing (4th edition, 2022)"
+license = "CC BY-NC-SA 3.0 IGO (non-commercial). WHO does not endorse Almanac."
+noncommercial = true
+home = "https://www.who.int/publications/i/item/9789240045064"
+
+[[sources.files]]
+title = "Guidelines for Drinking-water Quality, 4th edition (WHO, 2022)"
+url = "https://iris.who.int/server/api/core/bitstreams/69c17edd-ee26-425b-9d34-33799377e886/content"
+sha256 = "a0ac96fa5eac13e4a14f9fd77ea86440eda9349e04fb58e5a86bee9c06db93d0"
+file = "manuals/who-water.pdf"
+
+[[sources]]
+name = "Stack Exchange: The Great Outdoors"
+about = "Questions and answers on camping, hiking, navigation and wilderness skills, with each post's author"
+license = "CC BY-SA 2.5, 3.0 or 4.0 by post date (stackoverflow.com/help/licensing)"
+home = "https://outdoors.stackexchange.com"
+url = "https://download.kiwix.org/zim/stack_exchange/outdoors.stackexchange.com_en_all_2026-10.zim"
+sha256 = "73752057bd2253af6cf80c69caf0def158bcf378188f0fbc7ab8ed07bbbe9bc5"
+link = "https://outdoors.stackexchange.com/{path}"
+include = ["^questions/[0-9]+/"]
+drop = [".s-user-card--rep", ".s-user-card--awards", ".s-avatar", ".votecell", ".comment-score", ".comment-actions", ".user-gravatar32", ".post-taglist"]

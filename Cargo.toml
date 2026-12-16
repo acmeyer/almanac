@@ -1,0 +1,17 @@
+[workspace]
+resolver = "3"
+members = ["crates/almanac-core", "crates/almanac-cli", "crates/almanac-eval", "app/src-tauri"]
+# The desktop app needs its window built first (app/: npm run build), so plain `cargo build`
+# and `cargo test` leave it out; build it with `cargo build -p almanac-app` or `npm run tauri`.
+default-members = ["crates/almanac-core", "crates/almanac-cli", "crates/almanac-eval"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+repository = "https://github.com/acmeyer/almanac"
+
+[profile.release]
+lto = "thin"
+strip = true
+codegen-units = 4

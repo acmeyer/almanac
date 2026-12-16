@@ -1,0 +1,136 @@
+# Home, repair and off-grid: repair guides, home improvement, solar and appropriate technology.
+# Licenses checked 2026-12-14, following survival-llm's review (github.com/anonnerdfrenzy/survival-llm).
+slug = "home-repair"
+name = "Home, repair and off-grid"
+description = "Repair guides for devices and appliances, home improvement, car repair, solar power, cookstoves and appropriate technology"
+version = "2026-12"
+license = "CC BY-SA (Appropedia, Energypedia, WikiCiv, Stack Exchange) and CC BY-NC-SA (iFixit, non-commercial)"
+
+[[sources]]
+name = "iFixit"
+about = "Step-by-step repair guides for phones, computers, appliances, tools and cars, with each guide's author"
+license = "CC BY-NC-SA 3.0 (non-commercial), iFixit contributors"
+noncommercial = true
+home = "https://www.ifixit.com"
+url = "https://download.kiwix.org/zim/ifixit/ifixit_en_all_2025-12.zim"
+sha256 = "9bb5f3408707fd0300c6ef47a425c3217187f144cd9154a928183816aa72eead"
+link = "https://www.ifixit.com/{path}"
+# Profiles of iFixit's users are left out: they list what people did, not how to repair anything.
+exclude = ["^User/"]
+
+[[sources]]
+name = "Stack Exchange: Home Improvement"
+about = "Questions and answers on wiring, plumbing, carpentry, heating and repairs, with each post's author"
+license = "CC BY-SA 2.5, 3.0 or 4.0 by post date (stackoverflow.com/help/licensing)"
+home = "https://diy.stackexchange.com"
+url = "https://download.kiwix.org/zim/stack_exchange/diy.stackexchange.com_en_all_2026-10.zim"
+sha256 = "df795a094698282164ddee422814f88bf84841a2413c89ac23401efd71f22731"
+link = "https://diy.stackexchange.com/{path}"
+include = ["^questions/[0-9]+/"]
+drop = [".s-user-card--rep", ".s-user-card--awards", ".s-avatar", ".votecell", ".comment-score", ".comment-actions", ".user-gravatar32", ".post-taglist"]
+
+[[sources]]
+name = "Stack Exchange: Motor Vehicle Maintenance and Repair"
+about = "Questions and answers on car and motorcycle repair, with each post's author"
+license = "CC BY-SA 2.5, 3.0 or 4.0 by post date (stackoverflow.com/help/licensing)"
+home = "https://mechanics.stackexchange.com"
+url = "https://download.kiwix.org/zim/stack_exchange/mechanics.stackexchange.com_en_all_2026-10.zim"
+sha256 = "3b8790dcde480f466d0d55fae23941cdb1f06ff464a77168f27110f98d8eb923"
+link = "https://mechanics.stackexchange.com/{path}"
+include = ["^questions/[0-9]+/"]
+drop = [".s-user-card--rep", ".s-user-card--awards", ".s-avatar", ".votecell", ".comment-score", ".comment-actions", ".user-gravatar32", ".post-taglist"]
+
+[[sources]]
+name = "Stack Exchange: Sustainable Living"
+about = "Questions and answers on saving energy and water, composting and living off-grid"
+license = "CC BY-SA 2.5, 3.0 or 4.0 by post date (stackoverflow.com/help/licensing)"
+home = "https://sustainability.stackexchange.com"
+url = "https://download.kiwix.org/zim/stack_exchange/sustainability.stackexchange.com_en_all_2026-10.zim"
+sha256 = "1516f252827b1409b7b55c1a44671e7e59b857bf2bb3732f3af62c996e40412f"
+link = "https://sustainability.stackexchange.com/{path}"
+include = ["^questions/[0-9]+/"]
+drop = [".s-user-card--rep", ".s-user-card--awards", ".s-avatar", ".votecell", ".comment-score", ".comment-actions", ".user-gravatar32", ".post-taglist"]
+
+[[sources]]
+name = "Stack Exchange: Amateur Radio"
+about = "Questions and answers on ham radio: licensing, antennas, emergency communications"
+license = "CC BY-SA 2.5, 3.0 or 4.0 by post date (stackoverflow.com/help/licensing)"
+home = "https://ham.stackexchange.com"
+url = "https://download.kiwix.org/zim/stack_exchange/ham.stackexchange.com_en_all_2026-10.zim"
+sha256 = "cb8a0cd7ae0078279ace1cd2a05e60505aa2494c29e82dac1942bf4cd54fcf9c"
+link = "https://ham.stackexchange.com/{path}"
+include = ["^questions/[0-9]+/"]
+drop = [".s-user-card--rep", ".s-user-card--awards", ".s-avatar", ".votecell", ".comment-score", ".comment-actions", ".user-gravatar32", ".post-taglist"]
+
+[[sources]]
+name = "Stack Exchange: Lifehacks"
+about = "Questions and answers on everyday problems and simple tricks"
+license = "CC BY-SA 2.5, 3.0 or 4.0 by post date (stackoverflow.com/help/licensing)"
+home = "https://lifehacks.stackexchange.com"
+url = "https://download.kiwix.org/zim/stack_exchange/lifehacks.stackexchange.com_en_all_2026-10.zim"
+sha256 = "c21597543fa086ede89e9759111fb5ab673adb3c8cd8563471e3402d2d64b191"
+link = "https://lifehacks.stackexchange.com/{path}"
+include = ["^questions/[0-9]+/"]
+drop = [".s-user-card--rep", ".s-user-card--awards", ".s-avatar", ".votecell", ".comment-score", ".comment-actions", ".user-gravatar32", ".post-taglist"]
+
+[[sources]]
+name = "Appropedia"
+about = "Appropriate technology and sustainability: water, sanitation, building, energy, food"
+license = "CC BY-SA 3.0 or 4.0 (by page), Appropedia contributors"
+home = "https://www.appropedia.org"
+url = "https://download.kiwix.org/zim/other/appropedia_en_all_maxi_2026-02.zim"
+sha256 = "dcf200ba723c27397e1c9a2e4891ff91fa13993df1fa285315190d8525a53469"
+link = "https://www.appropedia.org/{path}"
+# Wiki pages that aren't articles (user pages, talk pages, templates) are left out.
+exclude = ["^(User|User_talk|Talk|[A-Za-z]+_talk|Template|Special|MediaWiki|Module):"]
+
+[[sources]]
+name = "Energypedia"
+about = "Solar power, batteries, micro-hydro, biogas and cookstoves"
+license = "CC BY-SA 3.0 or 4.0 (by page), Energypedia contributors"
+home = "https://energypedia.info"
+url = "https://download.kiwix.org/zim/other/energypedia_en_all_nopic_2026-06.zim"
+sha256 = "f1b2cf0afde2927eab9acd2b6365144eae35986894c2a8eac7071045fd01d295"
+link = "https://energypedia.info/wiki/{path}"
+
+[[sources]]
+name = "WikiCiv"
+about = "How to rebuild basic technology from scratch: tools, materials, chemistry, food"
+license = "CC BY-SA 4.0, WikiCiv contributors"
+home = "https://wikiciv.org"
+url = "https://download.kiwix.org/zim/other/wikiciv_en_all_maxi_2025-11.zim"
+sha256 = "738b57c7d12f8d4924051e6af417cfd13f0b1a8a31da7095e2ddb6b784e7ad20"
+link = "https://wikiciv.org/wiki/{path}"
+
+[[sources]]
+name = "Stack Exchange: Bicycles"
+about = "Questions and answers on bicycle repair and riding, with each post's author"
+license = "CC BY-SA 2.5, 3.0 or 4.0 by post date (stackoverflow.com/help/licensing)"
+home = "https://bicycles.stackexchange.com"
+url = "https://download.kiwix.org/zim/stack_exchange/bicycles.stackexchange.com_en_all_2026-10.zim"
+sha256 = "151c3966c4db62245e6b070d1e61a68501d205655bc3f9a56fe74ab59f0bd1d8"
+link = "https://bicycles.stackexchange.com/{path}"
+include = ["^questions/[0-9]+/"]
+drop = [".s-user-card--rep", ".s-user-card--awards", ".s-avatar", ".votecell", ".comment-score", ".comment-actions", ".user-gravatar32", ".post-taglist"]
+
+[[sources]]
+name = "Stack Exchange: Woodworking"
+about = "Questions and answers on woodworking, with each post's author"
+license = "CC BY-SA 2.5, 3.0 or 4.0 by post date (stackoverflow.com/help/licensing)"
+home = "https://woodworking.stackexchange.com"
+url = "https://download.kiwix.org/zim/stack_exchange/woodworking.stackexchange.com_en_all_2026-10.zim"
+sha256 = "2ba925d1028f9442c153569701868b5b7abc6dbb2551c620680a92be9272b062"
+link = "https://woodworking.stackexchange.com/{path}"
+include = ["^questions/[0-9]+/"]
+drop = [".s-user-card--rep", ".s-user-card--awards", ".s-avatar", ".votecell", ".comment-score", ".comment-actions", ".user-gravatar32", ".post-taglist"]
+
+[[sources]]
+name = "Stack Exchange: Electrical Engineering"
+about = "Questions and answers on electronics and circuits, with each post's author"
+license = "CC BY-SA 2.5, 3.0 or 4.0 by post date (stackoverflow.com/help/licensing)"
+home = "https://electronics.stackexchange.com"
+url = "https://download.kiwix.org/zim/stack_exchange/electronics.stackexchange.com_en_all_2026-10.zim"
+sha256 = "b28e58b24ed55c602265729b34b0c6cc4e12228e6fe2f55df5b5e9eae169b266"
+link = "https://electronics.stackexchange.com/{path}"
+include = ["^questions/[0-9]+/"]
+drop = [".s-user-card--rep", ".s-user-card--awards", ".s-avatar", ".votecell", ".comment-score", ".comment-actions", ".user-gravatar32", ".post-taglist"]

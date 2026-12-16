@@ -1,0 +1,18 @@
+# Encyclopedia, lite size: English Wikipedia, text only, from Kiwix's wikipedia_en_top_nopic_2026-09.zim.
+slug = "wikipedia-lite"
+name = "Wikipedia (Lite)"
+description = "The most-read English Wikipedia articles, text only"
+version = "2026-12"
+license = "CC BY-SA 4.0, Wikipedia contributors"
+
+[[sources]]
+name = "Wikipedia"
+about = "The most-read English Wikipedia articles"
+license = "CC BY-SA 4.0, Wikipedia contributors"
+home = "https://en.wikipedia.org"
+url = "https://download.kiwix.org/zim/wikipedia/wikipedia_en_top_nopic_2026-09.zim"
+sha256 = "8369b95b6b2179051b56ebed0d43fd3646020d03367eb03d7fc34d84090c501b"
+link = "https://en.wikipedia.org/wiki/{path}"
+# Category pages are lists of links, and portals feature excerpts of articles, pictures and
+# anniversaries: neither is an article. Kiwix adds a user page as the archive's landing page.
+exclude = ["^(_categories_partials_)?Category:", "^Portal:", "^User:"]
