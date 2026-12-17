@@ -6,7 +6,8 @@
 //   node ../site/shoot.mjs                     # from app/, with Google Chrome installed
 //
 // CHROME=/path/to/chrome picks another Chrome, ALMANAC_URL=http://localhost:1430 another dev server,
-// and SCENES=settings,updates takes only those. site/img/ gets the window as it is (the page
+// and SCENES=settings,updates takes only those (SCENES=card, the picture for shared links, needs no
+// dev server). site/img/ gets the window as it is (the page
 // draws the window's frame) and, for phones, the main pane alone (`-narrow`); docs/img/ gets
 // the window with its frame and shadow drawn in, since a README can't style images.
 
@@ -166,6 +167,53 @@ async function framed(png, scheme, out) {
   const el = await page.$(".pad");
   await el.screenshot({ path: out, omitBackground: true });
   await page.close();
+}
+
+// The picture shown when someone shares a link to the site (`og:image` in index.html): its
+// headline and pack covers, in its own styles and font. It needs no dev server.
+if (!only || only.includes("card")) {
+  const page = await browser.newPage();
+  await page.setViewport({ width: 1200, height: 630, deviceScaleFactor: 2 });
+  await page.emulateMediaFeatures([{ name: "prefers-color-scheme", value: "light" }]);
+  await page.goto(pathToFileURL(join(here, "index.html")).href, { waitUntil: "load" });
+  await page.evaluate(() => {
+    const keep = (selector) => document.querySelector(selector).outerHTML;
+    const title = document.querySelector("#hero-title").innerHTML;
+    document.body.innerHTML = `${keep(".sprite")}
+      <div class="card">
+        <div class="card-text">
+          <p class="card-name"><img src="icon.svg" alt="">Almanac</p>
+          <h1>${title}</h1>
+          <p class="card-line">${document.querySelector(".hero-kicker").textContent}</p>
+        </div>
+        ${keep(".hero-shelf")}
+      </div>`;
+    const style = document.createElement("style");
+    // Big and few words: in a feed or a chat the card is often 300 to 500 pixels wide.
+    style.textContent = `
+      body { margin: 0; overflow: hidden; }
+      .card { display: grid; grid-template-columns: 540px 1fr; column-gap: 34px; align-items: center;
+        box-sizing: border-box; width: 1200px; height: 630px; padding: 0 42px 0 60px; background: var(--paper); }
+      .card p, .card h1 { margin: 0; }
+      .card-name { display: flex; align-items: center; gap: 14px; font-size: 38px; font-weight: 700; letter-spacing: -0.02em; }
+      .card-name img { width: 68px; height: 68px; margin-left: -6px; }
+      .card h1 { margin: 34px 0 36px; font-size: 80px; line-height: 1.03; letter-spacing: -0.035em; }
+      .card-line { width: fit-content; padding: 10px 24px; border-radius: 99px; background: var(--accent-soft);
+        color: var(--accent-ink); font-size: 27px; font-weight: 600; line-height: 1.3; white-space: nowrap; }
+      .card .hero-shelf { grid-column: 2; grid-row: 1; margin: 0; gap: 12px; }
+      .card .cover { min-height: 0; height: 176px; padding: 18px 14px 16px 16px; border-radius: 24px; }
+      .card .cover .icon { width: 50px; height: 50px; }
+      .card .cover b { font-size: 20.5px; line-height: 1.12; letter-spacing: -0.015em; }
+      .card .cover small { display: none; }`;
+    document.head.append(style);
+  });
+  await page.evaluate(() => Promise.all([document.fonts.ready, ...[...document.images].map((i) => i.decode())]));
+  const spills = await page.$$eval(".card-line, .card h1, .card .cover b", (els) =>
+    els.filter((e) => e.scrollWidth > e.clientWidth + 1 || e.getBoundingClientRect().height > 260).map((e) => e.textContent));
+  if (spills.length) errors.push(`The card's text doesn't fit: ${spills.join(", ")}`);
+  await page.screenshot({ path: join(SITE, "card.png") });
+  await page.close();
+  console.log("card");
 }
 
 // README only. Use the Windows mock without the macOS window frame.

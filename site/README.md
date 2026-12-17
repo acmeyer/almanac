@@ -13,7 +13,7 @@ scripts, trackers or analytics, and its font, Figtree, is served from `fonts/`.
 | `shoot.mjs` | Takes the screenshots, in `img/` and the README's framed ones in `docs/img/` |
 | `fonts/` | Figtree, upright and italic, with its license (SIL OFL 1.1) |
 | `icon.svg`, `apple-touch-icon.png` | The app's icon, from `app/assets/icon.svg` and `app/src-tauri/icons/` |
-| `img/` | Screenshots of the app's window, light and dark, wide and cropped for phones |
+| `img/` | Screenshots of the app's window, light and dark, wide and cropped for phones, and `card.png`, the picture for shared links |
 
 ## Previewing it
 
@@ -51,6 +51,21 @@ pixels wide where the sidebar takes the first 211 pixels. The page draws the win
 buttons itself. The README's copies, in `docs/img/`, have the frame drawn in, since GitHub shows
 them as plain images.
 
+## The card for shared links
+
+When someone shares the site's address on social media or in a chat, it shows the title,
+description and picture in the `og:` tags at the top of `index.html`. The picture, `img/card.png`,
+is made from the page's own headline and pack covers, so make it again when those change:
+
+```sh
+cd app
+SCENES=card node ../site/shoot.mjs       # needs puppeteer-core, as above, but not the dev server
+```
+
+Sites keep their copy of a card for days or longer. To show a new picture sooner, change its
+address in `index.html` (`img/card.png?2`), or ask for a fresh copy with the site's own tool, such as
+LinkedIn's Post Inspector or Facebook's Sharing Debugger.
+
 ## Publishing it
 
 The site is on GitHub Pages at <https://almanac.alexcmeyer.com>, deployed by
@@ -63,4 +78,6 @@ The workflow runs on every push to `main` that changes `site/` (or the workflow 
 change to the site goes live a minute or so after it's pushed. To deploy without a change, open
 **Actions → Pages** and choose **Run workflow** (or run `gh workflow run pages.yml`).
 
-All links in the page are relative or full GitHub addresses, so it works at any address.
+All links in the page are relative or full GitHub addresses, so it works at any address. The
+exceptions are the canonical address and the shared link's card, which name
+`almanac.alexcmeyer.com`: change them in `index.html` if the site moves.
