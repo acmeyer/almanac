@@ -362,7 +362,8 @@ async fn models_cmd(ws: Workspace, cmd: ModelsCmd) -> Result<()> {
                 println!("{}", dim(&format!("Copying {}…", term::size(meta.len()))));
             }
             let m = models::add(&ws, &path, link)?;
-            println!("{} {}", if link { "Linked" } else { "Added" }, bold(&m.name));
+            let vision = if m.mmproj.is_some() { dim(" (can see images)") } else { String::new() };
+            println!("{} {}{vision}", if link { "Linked" } else { "Added" }, bold(&m.name));
             Ok(())
         }
         ModelsCmd::Use { name } => {
