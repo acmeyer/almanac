@@ -4,6 +4,7 @@ use anyhow::{Context, Result, bail};
 use futures_util::StreamExt;
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
+use std::time::Duration;
 use tokio_util::sync::CancellationToken;
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq)]
@@ -125,12 +126,30 @@ fn wire(m: &Message) -> Value {
 impl Llm {
     pub fn new(base: String, key: String) -> Self {
         // Requests can include private documents. Keep them on the chosen loopback endpoint.
+        // Each request gets a new connection: one kept open between requests can be closed by
+        // the engine just as the next request goes out on it, and a loopback connection costs
+        // next to nothing.
         let http = reqwest::Client::builder()
             .no_proxy()
             .redirect(reqwest::redirect::Policy::none())
+            .pool_max_idle_per_host(0)
             .build()
             .expect("http client");
         Llm { http, base, key }
+    }
+
+    /// Sends a chat request. If the connection fails before any answer comes back, it's tried
+    /// once more after a moment: the engine either never got the request or dropped it unanswered.
+    async fn post_chat(&self, body: &Value) -> reqwest::Result<reqwest::Response> {
+        let send =
+            || self.http.post(format!("{}/v1/chat/completions", self.base)).bearer_auth(&self.key).json(body).send();
+        match send().await {
+            Err(e) if e.is_connect() || e.is_request() => {
+                tokio::time::sleep(Duration::from_millis(300)).await;
+                send().await
+            }
+            sent => sent,
+        }
     }
 
     pub async fn health(&self) -> Result<bool> {
@@ -168,13 +187,7 @@ impl Llm {
 
     /// One answer, without streaming: for short side tasks.
     pub async fn complete(&self, req: &Request<'_>) -> Result<String> {
-        let resp = self
-            .http
-            .post(format!("{}/v1/chat/completions", self.base))
-            .bearer_auth(&self.key)
-            .json(&Self::body(req, false))
-            .send()
-            .await?;
+        let resp = self.post_chat(&Self::body(req, false)).await?;
         let status = resp.status();
         let v: Value = resp.json().await?;
         if !status.is_success() {
@@ -191,12 +204,8 @@ impl Llm {
         cancel: &CancellationToken,
         mut on: impl FnMut(Delta),
     ) -> Result<Completion> {
-        let send = self
-            .http
-            .post(format!("{}/v1/chat/completions", self.base))
-            .bearer_auth(&self.key)
-            .json(&Self::body(req, true))
-            .send();
+        let body = Self::body(req, true);
+        let send = self.post_chat(&body);
         let resp = tokio::select! {
             r = send => r.context("the engine isn't answering")?,
             _ = cancel.cancelled() => return Ok(Completion { cancelled: true, ..Default::default() }),
@@ -402,6 +411,52 @@ mod tests {
         });
         // Following the redirect would try to connect to the closed listener.
         assert!(!Llm::new(base, "test".into()).health().await.unwrap());
+        server.join().unwrap();
+    }
+
+    #[tokio::test]
+    async fn a_dropped_connection_is_tried_again() {
+        use std::io::{BufRead, BufReader, Read, Write};
+
+        let listener = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+        let base = format!("http://{}", listener.local_addr().unwrap());
+        let server = std::thread::spawn(move || {
+            // The first connection closes as soon as the request's headers are in, unanswered.
+            let (socket, _) = listener.accept().unwrap();
+            for line in BufReader::new(&socket).lines() {
+                if line.unwrap().is_empty() {
+                    break;
+                }
+            }
+            drop(socket);
+            // The second gets an answer.
+            let (mut socket, _) = listener.accept().unwrap();
+            let mut reader = BufReader::new(socket.try_clone().unwrap());
+            let mut length = 0;
+            loop {
+                let mut line = String::new();
+                reader.read_line(&mut line).unwrap();
+                if let Some(n) = line.to_ascii_lowercase().strip_prefix("content-length:") {
+                    length = n.trim().parse().unwrap();
+                }
+                if line.trim().is_empty() {
+                    break;
+                }
+            }
+            let mut body = vec![0; length];
+            reader.read_exact(&mut body).unwrap();
+            let event = json!({"choices":[{"delta":{"content":"hello"}}]});
+            write!(
+                socket,
+                "HTTP/1.1 200 OK\r\nContent-Type: text/event-stream\r\nConnection: close\r\n\r\ndata: {event}\n\ndata: [DONE]\n\n"
+            )
+            .unwrap();
+        });
+        let llm = Llm::new(base, "test".into());
+        let messages = [Message::user("hi")];
+        let req = Request { messages: &messages, ..Default::default() };
+        let done = llm.stream(&req, &CancellationToken::new(), |_| {}).await.unwrap();
+        assert_eq!(done.content, "hello");
         server.join().unwrap();
     }
 
