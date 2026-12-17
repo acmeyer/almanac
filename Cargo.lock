@@ -46,7 +46,7 @@ dependencies = [
 
 [[package]]
 name = "almanac-app"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "almanac-core",
  "anyhow",
@@ -72,7 +72,7 @@ dependencies = [
 
 [[package]]
 name = "almanac-cli"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "almanac-core",
  "anyhow",
@@ -87,7 +87,7 @@ dependencies = [
 
 [[package]]
 name = "almanac-core"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "anyhow",
  "base64 0.23.1",
@@ -125,7 +125,7 @@ dependencies = [
 
 [[package]]
 name = "almanac-eval"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "almanac-core",
  "anyhow",
