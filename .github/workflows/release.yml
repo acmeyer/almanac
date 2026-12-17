@@ -248,8 +248,9 @@ jobs:
             echo "::error::macOS doesn't accept the app as notarized"
             exit 1
           fi
-          # The disk image around it, so it opens without a warning too.
-          codesign --sign "$SIGNING_IDENTITY" --timestamp "$dmg"
+          # The disk image around it, so it opens without a warning too. Tauri signs it already;
+          # signing it again here makes sure it carries the Developer ID and a secure timestamp.
+          codesign --force --sign "$SIGNING_IDENTITY" --timestamp "$dmg"
           xcrun notarytool submit "$dmg" --key "$APPLE_API_KEY_PATH" --key-id "$APPLE_API_KEY" \
             --issuer "$APPLE_API_ISSUER" --wait --output-format json | tee "$RUNNER_TEMP/notary.json"
           if [[ "$(jq -r .status "$RUNNER_TEMP/notary.json")" != Accepted ]]; then
