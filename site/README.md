@@ -59,8 +59,8 @@ The site is on GitHub Pages at <https://almanac.alexcmeyer.com>, deployed by
 (CNAME `almanac` → `acmeyer.github.io`, DNS only, not proxied) points it at GitHub, and
 `https://acmeyer.github.io/almanac/` redirects there.
 
-The workflow runs only when started by hand, so after changing the site, open **Actions → Pages**
-and choose **Run workflow** (or run `gh workflow run pages.yml`). To deploy on every push to
-`main` instead, add a `push` trigger with `paths: [site/**]` to the workflow's `on:`.
+The workflow runs on every push to `main` that changes `site/` (or the workflow itself), so a
+change to the site goes live a minute or so after it's pushed. To deploy without a change, open
+**Actions → Pages** and choose **Run workflow** (or run `gh workflow run pages.yml`).
 
 All links in the page are relative or full GitHub addresses, so it works at any address.

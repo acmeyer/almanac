@@ -1,10 +1,15 @@
 name: Pages
 
-# Publishes site/ to GitHub Pages. It runs only when started by hand (Actions > Pages > Run
-# workflow), and only does anything once Pages is set to deploy from GitHub Actions in the
-# repository's settings. See site/README.md.
+# Publishes site/ to GitHub Pages, at almanac.alexcmeyer.com. It runs on each push to main
+# that changes site/ or this file, and can be started by hand (Actions > Pages > Run
+# workflow). See site/README.md.
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - "site/**"
+      - ".github/workflows/pages.yml"
   workflow_dispatch:
 
 permissions:
