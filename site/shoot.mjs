@@ -189,15 +189,17 @@ if (!only || only.includes("card")) {
         ${keep(".hero-shelf")}
       </div>`;
     const style = document.createElement("style");
-    // Big and few words: in a feed or a chat the card is often 300 to 500 pixels wide.
+    // Big and few words: in a feed or a chat the card is often 300 to 500 pixels wide. The words
+    // sit high because X prints the page's title over the bottom left corner.
     style.textContent = `
       body { margin: 0; overflow: hidden; }
       .card { display: grid; grid-template-columns: 540px 1fr; column-gap: 34px; align-items: center;
         box-sizing: border-box; width: 1200px; height: 630px; padding: 0 42px 0 60px; background: var(--paper); }
       .card p, .card h1 { margin: 0; }
+      .card-text { align-self: start; padding-top: 48px; }
       .card-name { display: flex; align-items: center; gap: 14px; font-size: 38px; font-weight: 700; letter-spacing: -0.02em; }
       .card-name img { width: 68px; height: 68px; margin-left: -6px; }
-      .card h1 { margin: 34px 0 36px; font-size: 80px; line-height: 1.03; letter-spacing: -0.035em; }
+      .card h1 { margin: 28px 0 30px; font-size: 80px; line-height: 1.03; letter-spacing: -0.035em; }
       .card-line { width: fit-content; padding: 10px 24px; border-radius: 99px; background: var(--accent-soft);
         color: var(--accent-ink); font-size: 27px; font-weight: 600; line-height: 1.3; white-space: nowrap; }
       .card .hero-shelf { grid-column: 2; grid-row: 1; margin: 0; gap: 12px; }

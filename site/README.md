@@ -63,8 +63,10 @@ SCENES=card node ../site/shoot.mjs       # needs puppeteer-core, as above, but n
 ```
 
 Sites keep their copy of a card for days or longer. To show a new picture sooner, change its
-address in `index.html` (`img/card.png?2`), or ask for a fresh copy with the site's own tool, such as
-LinkedIn's Post Inspector or Facebook's Sharing Debugger.
+address in `index.html` (the number after `img/card.png?`), or ask for a fresh copy with the
+site's own tool, such as LinkedIn's Post Inspector (whose own preview can be blurry when posts
+aren't) or Facebook's Sharing Debugger. X has no such tool and keeps a card by the link's address, so a
+link with something added, such as `https://almanac.alexcmeyer.com/?1`, gets a new one.
 
 ## Publishing it
 
