@@ -11,7 +11,7 @@ Type your questions or ask them out loud, and have answers read back to you: spe
   <img alt="Almanac answering how much bleach makes a gallon of water safe to drink, after searching its survival library, with the source it read under the answer" src="docs/img/chat-light.png">
 </picture>
 
-**[Download Almanac](#download-and-install)** for macOS, Windows or Linux.
+**[Download Almanac](#download-and-install)** for macOS, Windows or Linux, or read about it on [the website](https://almanac.alexcmeyer.com).
 
 ## Why use it
 
@@ -27,7 +27,7 @@ Type your questions or ask them out loud, and have answers read back to you: spe
 
 - **Local models.** Download a recommended model in one click, with the one that suits your computer's memory marked, or use any GGUF model that llama.cpp runs. The engine, llama.cpp's `llama-server`, ships inside Almanac: Metal on Apple Silicon, the CPU on Intel Macs, and Vulkan or the CPU on Linux and Windows.
 - **Libraries.** Keyword search (SQLite FTS5, BM25) over packs and your own files, with results from every library scored on one scale. Reads PDF, DOCX, EPUB, HTML, Markdown, plain text, source code and other text files.
-- **Checked sources.** A source the answer names that the model never found is replaced with the documents it did use, or with "Sources: none (from my own knowledge)" when it used none.
+- **Checked sources.** A source the answer names that the model never found is replaced with the documents it did use, or with "Sources: none (from my own knowledge)" when it used none (the desktop app leaves that line off).
 - **Packs.** Ready-made libraries, one file each, downloaded and installed from the app or the command line, each part checked against its SHA-256. Use one where it sits on an external drive, turn a Kiwix ZIM archive into one, or [make your own](#make-your-own-packs) from your files and share it.
 - **Voice.** Speak a question instead of typing it, and have answers read aloud. On a Mac with macOS 26 or later, Apple's own speech recognition writes down what you say; anywhere else, a speech model Almanac downloads does, run by the same engine. Answers are read by the computer's own voices, or by Kokoro, a natural-sounding voice model. Recordings never leave your computer.
 - **Notes and memory.** It keeps notes and things it makes in its own folder, and finds them again in later chats. What it remembers about you is a plain file you can edit.

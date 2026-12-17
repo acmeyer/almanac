@@ -53,15 +53,14 @@ them as plain images.
 
 ## Publishing it
 
-The site deploys to GitHub Pages with `.github/workflows/pages.yml`, which runs only when
-started by hand. Nothing is published until then. To turn it on:
+The site is on GitHub Pages at <https://almanac.alexcmeyer.com>, deployed by
+`.github/workflows/pages.yml`. In the repository's **Settings → Pages**, **Source** is
+**GitHub Actions** and the custom domain is `almanac.alexcmeyer.com`; a DNS record at Cloudflare
+(CNAME `almanac` → `acmeyer.github.io`, DNS only, not proxied) points it at GitHub, and
+`https://acmeyer.github.io/almanac/` redirects there.
 
-1. In the repository's **Settings → Pages**, set **Source** to **GitHub Actions**. (Pages on a
-   private repository needs a paid plan; a public repository needs nothing more.)
-2. In **Actions → Pages**, choose **Run workflow**. It uploads `site/` and deploys it; the run
-   shows the address, `https://acmeyer.github.io/almanac/` unless a custom domain is set.
-3. Run it again after each change to the site. To deploy on every push to `main` instead, add
-   a `push` trigger with `paths: [site/**]` to the workflow's `on:`.
+The workflow runs only when started by hand, so after changing the site, open **Actions → Pages**
+and choose **Run workflow** (or run `gh workflow run pages.yml`). To deploy on every push to
+`main` instead, add a `push` trigger with `paths: [site/**]` to the workflow's `on:`.
 
-All links in the page are relative or full GitHub addresses, so it works at any address,
-including a custom domain.
+All links in the page are relative or full GitHub addresses, so it works at any address.
