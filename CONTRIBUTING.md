@@ -222,6 +222,26 @@ The update files are signed with Almanac's release key, kept as the environment 
 outside the repository: if it's lost, installed copies can't be updated again, and everyone has
 to download the next version by hand. A tag build stops if the secret is missing.
 
+The Mac apps are signed with a Developer ID and notarized by Apple, so macOS opens them after a
+single confirmation. That takes five more secrets in `release`:
+
+| Secret | What it is |
+|---|---|
+| `APPLE_CERTIFICATE` | The **Developer ID Application** certificate with its private key and Apple's Developer ID G2 intermediate, as a base64 `.p12` |
+| `APPLE_CERTIFICATE_PASSWORD` | The `.p12`'s password |
+| `APPLE_API_KEY` | The key ID of an App Store Connect API team key with Developer access, for notarization |
+| `APPLE_API_ISSUER` | That key's issuer ID |
+| `APPLE_API_KEY_P8` | The key's `.p8` file, as text |
+
+Only the developer team's Account Holder can create a Developer ID certificate. The release
+workflow imports it into a keychain made for the run; Tauri signs the app, the helpers inside it
+and PDFium with the hardened runtime and `app/src-tauri/Entitlements.plist`, notarizes the app
+and staples Apple's ticket to it, and the workflow then signs, notarizes and staples the disk
+image and checks that Gatekeeper accepts the app. A tag build stops if any of the five is
+missing. Dry runs and local builds sign ad hoc. The certificate expires (the current one on
+2028-01-16): apps signed and notarized before then keep opening after it does, but the next
+release needs a new certificate, made the same way, in `APPLE_CERTIFICATE`.
+
 Running the workflow by hand (Actions, Release, Run workflow) is a dry run: it builds everything
 with a throwaway key and keeps the files as workflow artifacts, without making a release.
 

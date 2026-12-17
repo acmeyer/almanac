@@ -1,7 +1,7 @@
 {
   "name": "almanac-app",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Almanac's desktop app: the window, over the Rust commands in src-tauri",
   "license": "MIT",
   "type": "module",

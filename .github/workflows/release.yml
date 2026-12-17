@@ -12,7 +12,11 @@ name: Release
 #
 # Releases need two secrets in the release environment: TAURI_SIGNING_PRIVATE_KEY (the updater's private key,
 # whose public half is in app/src-tauri/tauri.conf.json) and TAURI_SIGNING_PRIVATE_KEY_PASSWORD.
-# See CONTRIBUTING.md.
+# The Mac apps are signed with a Developer ID and notarized by Apple, with five more:
+# APPLE_CERTIFICATE (the Developer ID Application certificate and its key, a base64 .p12),
+# APPLE_CERTIFICATE_PASSWORD, and an App Store Connect API key for notarization: APPLE_API_KEY
+# (its key ID), APPLE_API_ISSUER and APPLE_API_KEY_P8 (the .p8 file's text). Dry runs sign the
+# Mac apps ad hoc. See CONTRIBUTING.md.
 
 on:
   push:
@@ -113,6 +117,54 @@ jobs:
         working-directory: app
         run: npm ci
 
+      # A release's Mac apps are signed with the Developer ID certificate, from a keychain made for
+      # this run, and notarized with the API key. Tauri signs the app, the helpers inside it and
+      # PDFium, sends the app to Apple and staples the result; the step after the build does the
+      # same for the disk image.
+      - name: Mac signing
+        if: runner.os == 'macOS' && github.event_name == 'push'
+        shell: bash
+        env:
+          APPLE_CERTIFICATE: ${{ secrets.APPLE_CERTIFICATE }}
+          APPLE_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
+          APPLE_API_KEY: ${{ secrets.APPLE_API_KEY }}
+          APPLE_API_ISSUER: ${{ secrets.APPLE_API_ISSUER }}
+          APPLE_API_KEY_P8: ${{ secrets.APPLE_API_KEY_P8 }}
+        run: |
+          for name in APPLE_CERTIFICATE APPLE_CERTIFICATE_PASSWORD APPLE_API_KEY APPLE_API_ISSUER APPLE_API_KEY_P8; do
+            if [[ -z "${!name}" ]]; then
+              echo "::error::A release needs the $name secret to sign and notarize the Mac app (see CONTRIBUTING.md)."
+              exit 1
+            fi
+          done
+          keychain="$RUNNER_TEMP/signing.keychain-db"
+          password="$(openssl rand -hex 24)"
+          security create-keychain -p "$password" "$keychain"
+          security set-keychain-settings -lut 21600 "$keychain"
+          security unlock-keychain -p "$password" "$keychain"
+          (umask 077; printf '%s' "$APPLE_CERTIFICATE" | base64 --decode > "$RUNNER_TEMP/developer-id.p12")
+          security import "$RUNNER_TEMP/developer-id.p12" -k "$keychain" -P "$APPLE_CERTIFICATE_PASSWORD" \
+            -f pkcs12 -T /usr/bin/codesign
+          rm -f "$RUNNER_TEMP/developer-id.p12"
+          security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$password" "$keychain" > /dev/null
+          security list-keychains -d user -s "$keychain" $(security list-keychains -d user | tr -d '"')
+          identity="$(security find-identity -v -p codesigning "$keychain" \
+            | sed -n 's/.*"\(Developer ID Application: .*\)"$/\1/p' | head -1)"
+          if [[ -z "$identity" ]]; then
+            echo "::error::APPLE_CERTIFICATE has no Developer ID Application identity."
+            security find-identity -v -p codesigning "$keychain"
+            exit 1
+          fi
+          echo "Signing as $identity"
+          (umask 077; printf '%s\n' "$APPLE_API_KEY_P8" > "$RUNNER_TEMP/notarize.p8")
+          jq -n --arg id "$identity" '{bundle: {macOS: {signingIdentity: $id}}}' > "$RUNNER_TEMP/signing.json"
+          {
+            echo "SIGNING_IDENTITY=$identity"
+            echo "APPLE_API_KEY=$APPLE_API_KEY"
+            echo "APPLE_API_ISSUER=$APPLE_API_ISSUER"
+            echo "APPLE_API_KEY_PATH=$RUNNER_TEMP/notarize.p8"
+          } >> "$GITHUB_ENV"
+
       - name: Desktop app
         working-directory: app
         shell: bash
@@ -140,6 +192,8 @@ jobs:
           # Mac one adds the helper for Apple's speech recognition too.
           mac=()
           if [[ "$RUNNER_OS" == macOS ]]; then mac=(--config src-tauri/tauri.bundle.macos.conf.json); fi
+          # A release's Developer ID, from the Mac signing step; without it the app is signed ad hoc.
+          if [[ -n "${SIGNING_IDENTITY:-}" ]]; then mac+=(--config "$RUNNER_TEMP/signing.json"); fi
           npx tauri build --ci ${TARGET:+--target "$TARGET"} --bundles ${{ matrix.bundles }} \
             --config src-tauri/tauri.bundle.conf.json "${mac[@]}" --config "$RUNNER_TEMP/release.json" -- --locked
 
@@ -170,6 +224,42 @@ jobs:
               echo "::warning::No Rosetta on this runner, so the Intel build wasn't run."
             fi
           fi
+
+      - name: Notarize the disk image
+        if: runner.os == 'macOS' && github.event_name == 'push'
+        shell: bash
+        run: |
+          release=target/release
+          if [[ -n "$TARGET" ]]; then release="target/$TARGET/release"; fi
+          app="$(find "$release/bundle/macos" -maxdepth 1 -name '*.app' | head -1)"
+          dmg="$(find "$release/bundle/dmg" -maxdepth 1 -name '*.dmg' | head -1)"
+          # The app: Developer ID throughout, notarized, with Apple's ticket stapled to it.
+          codesign --verify --deep --strict --verbose=2 "$app"
+          for f in "$app/Contents/MacOS/"* "$app/Contents/Frameworks/libpdfium.dylib" "$app"; do
+            codesign -dvv "$f" 2>&1 | grep -F "Authority=$SIGNING_IDENTITY" > /dev/null \
+              || { echo "::error::$f isn't signed with $SIGNING_IDENTITY"; exit 1; }
+          done
+          xcrun stapler validate "$app"
+          # Gatekeeper's own verdict, as a downloaded copy would get it (if the runner has it on).
+          spctl --assess --type execute --verbose=4 "$app" 2>&1 | tee "$RUNNER_TEMP/spctl.txt" || true
+          if grep -F 'assessments disabled' "$RUNNER_TEMP/spctl.txt" > /dev/null; then
+            echo "::warning::Gatekeeper is off on this runner, so only the signature and ticket were checked."
+          elif ! grep -F 'source=Notarized Developer ID' "$RUNNER_TEMP/spctl.txt" > /dev/null; then
+            echo "::error::macOS doesn't accept the app as notarized"
+            exit 1
+          fi
+          # The disk image around it, so it opens without a warning too.
+          codesign --sign "$SIGNING_IDENTITY" --timestamp "$dmg"
+          xcrun notarytool submit "$dmg" --key "$APPLE_API_KEY_PATH" --key-id "$APPLE_API_KEY" \
+            --issuer "$APPLE_API_ISSUER" --wait --output-format json | tee "$RUNNER_TEMP/notary.json"
+          if [[ "$(jq -r .status "$RUNNER_TEMP/notary.json")" != Accepted ]]; then
+            xcrun notarytool log "$(jq -r .id "$RUNNER_TEMP/notary.json")" --key "$APPLE_API_KEY_PATH" \
+              --key-id "$APPLE_API_KEY" --issuer "$APPLE_API_ISSUER" || true
+            echo "::error::Apple didn't notarize the disk image"
+            exit 1
+          fi
+          xcrun stapler staple "$dmg"
+          xcrun stapler validate "$dmg"
 
       - name: Package
         shell: bash
