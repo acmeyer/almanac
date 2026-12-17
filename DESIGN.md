@@ -198,7 +198,7 @@ The app's version is the Cargo workspace's (`Cargo.toml`), which the app reads a
 
 The app updates itself with Tauri's updater. It reads `latest.json` from the latest release, which lists each platform's update file, its signature and the version; `.github/scripts/latest_json.py` writes it and refuses a signature made with another key or for another version. The app installs an update only if its minisign signature matches the public key built into it (`tauri.conf.json`) and names the version it claims to be. Checking happens when the person clicks Check for updates in Settings, or at startup when they turned on `check_for_updates` (off by default). Installing waits for their click, and on Windows refuses while an answer is running, since the installer closes the app. On macOS the app is replaced in place; on Windows the installer runs without questions; on Linux the AppImage is replaced, or the Debian package reinstalled.
 
-The macOS app is signed ad hoc, so macOS asks before opening it the first time; signing with a Developer ID and notarizing would remove that.
+The macOS app is signed with a Developer ID and notarized by Apple, so macOS opens it after the usual one-time question for apps from the internet. The release workflow signs the app, the helpers inside it and PDFium with the hardened runtime, notarizes the app and the disk image, and staples Apple's tickets to both; dry runs and local builds are signed ad hoc.
 
 ### Desktop app
 

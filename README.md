@@ -75,7 +75,7 @@ To see which Mac you have, choose Apple menu > About This Mac: a **Chip** line m
 
 Each release lists the SHA-256 of every file in `SHA256SUMS.txt`.
 
-- **macOS.** Open the `.dmg` and drag Almanac to Applications. Almanac isn't distributed through the App Store, so the first time you open it, macOS says it can't verify the app. Click Done, open System Settings, go to Privacy & Security, scroll to Security, click **Open Anyway** next to Almanac, and confirm. After that it opens normally.
+- **macOS.** Open the `.dmg` and drag Almanac to Applications. The first time you open it, macOS asks whether you want to open an app downloaded from the internet: click **Open**. Almanac is signed with a Developer ID and notarized by Apple.
 - **Windows.** Run the installer. If Windows SmartScreen says it protected your PC, click **More info**, then **Run anyway**. Almanac installs for your user account, with no administrator rights needed.
 - **Linux.** Make the AppImage executable and run it (`chmod +x Almanac-Linux-x86_64.AppImage && ./Almanac-Linux-x86_64.AppImage`), or install the package with `sudo apt install ./Almanac-Linux-amd64.deb`. The engine uses Vulkan for the GPU; most desktops have it, and on Debian and Ubuntu it's the `libvulkan1` package.
 
