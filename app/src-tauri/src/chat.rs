@@ -1,5 +1,6 @@
 //! Chats: opening them, and running a turn with its events streamed to the window.
 
+use std::collections::HashMap;
 use std::path::{Path, PathBuf};
 
 use almanac_core::agent::{Action, Agent, Allowances, Condensation, ContextReport, Decision, Event, TurnStats};
@@ -190,6 +191,54 @@ pub async fn chat_rename(state: State<'_, AppState>, id: String, title: String) 
     }
     drop(sessions);
     chats::rename(&ws, &id, &title).msg()
+}
+
+/// The chat as the app holds it, if it's open, and whether an answer is working on it now.
+fn held(state: &AppState, id: &str) -> (Option<Chat>, bool) {
+    match state.sessions.lock().unwrap().get(id) {
+        Some(s) => (s.chat.clone(), s.chat.is_none()),
+        None => (None, false),
+    }
+}
+
+/// The name to suggest for saving chat `id`: its title, made safe for a file name.
+#[tauri::command]
+pub async fn chat_export_name(state: State<'_, AppState>, id: String) -> Res<String> {
+    let ws = state.ws()?;
+    let title = match held(&state, &id).0 {
+        Some(chat) => chat.display_title(),
+        None => Chat::load(&ws, &id).map(|c| c.display_title()).unwrap_or_else(|_| chats::UNTITLED.into()),
+    };
+    Ok(format!("{}.md", chats::safe_file_name(&title)))
+}
+
+/// Saves chat `id` at `path`: as Markdown, or as Almanac's own JSON when the name ends in .json.
+#[tauri::command]
+pub async fn chat_export(state: State<'_, AppState>, id: String, path: PathBuf) -> Res<()> {
+    let ws = state.ws()?;
+    let (open, answering) = held(&state, &id);
+    let now = chrono::Local::now().naive_local();
+    tauri::async_runtime::spawn_blocking(move || {
+        // While it answers, the copy on disk is from before this answer; a new chat has none yet.
+        if answering && !ws.chats_dir().join(format!("{id}.json")).exists() {
+            return Err("Wait for the answer to finish, then export the chat.".to_owned());
+        }
+        chats::export(&ws, &id, open.as_ref(), &path, now).msg()
+    })
+    .await
+    .msg()?
+}
+
+/// Saves every chat in a new folder in `dir` (see `chats::export_all`), and returns the folder.
+#[tauri::command]
+pub async fn chats_export_all(state: State<'_, AppState>, dir: PathBuf) -> Res<String> {
+    let ws = state.ws()?;
+    let open: HashMap<String, Chat> =
+        state.sessions.lock().unwrap().iter().filter_map(|(id, s)| Some((id.clone(), s.chat.clone()?))).collect();
+    let now = chrono::Local::now().naive_local();
+    let folder =
+        tauri::async_runtime::spawn_blocking(move || chats::export_all(&ws, &dir, &open, now)).await.msg()?.msg()?;
+    Ok(folder.to_string_lossy().into_owned())
 }
 
 #[tauri::command]

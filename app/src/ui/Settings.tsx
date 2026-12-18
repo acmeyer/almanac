@@ -67,6 +67,7 @@ export function Settings() {
             <VoiceSection />
             <Folders />
             <Memory />
+            <Chats />
             <Appearance settings={settings} set={set} />
             <Updates settings={settings} set={set} />
             <About settings={settings} />
@@ -554,6 +555,53 @@ function Memory() {
             </div>
           </>
         )}
+      </div>
+    </section>
+  );
+}
+
+/** A copy of every chat, to keep, read elsewhere, or take to another app. */
+function Chats() {
+  const [busy, setBusy] = useState(false);
+  const [folder, setFolder] = useState<string | null>(null);
+  const exportAll = async () => {
+    const dir = await api.pickFolder("Choose where to save your chats");
+    if (!dir) return;
+    setBusy(true);
+    try {
+      const made = await api.chatsExportAll(dir);
+      setFolder(made);
+      showToast(`Saved your chats in ${shortPath(made)}.`);
+    } catch (e) {
+      fail(e);
+    } finally {
+      setBusy(false);
+    }
+  };
+  return (
+    <section class="settings-section">
+      <h2>Chats</h2>
+      <div class="card rows">
+        <div class="setting">
+          <div class="grow">
+            <strong>Export all chats</strong>
+            <p class="muted small">
+              Saves a copy of every chat in a new folder: one Markdown file for each, which any text editor can open, and
+              Almanac's own files in a folder called json. Your chats stay in Almanac too.
+            </p>
+            {folder && (
+              <p class="muted small">
+                Saved in <span class="mono">{shortPath(folder)}</span>{" "}
+                <button type="button" class="link-btn" onClick={() => api.reveal(folder).catch(fail)}>
+                  Show
+                </button>
+              </p>
+            )}
+          </div>
+          <Button small onClick={exportAll} disabled={busy}>
+            {busy ? <Spinner size={11} /> : <I.Export size={14} />} Export all chats…
+          </Button>
+        </div>
       </div>
     </section>
   );

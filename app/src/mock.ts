@@ -632,6 +632,17 @@ export function mockBackend(): Backend {
     },
     chatDelete: async () => {},
     chatRename: async () => {},
+    chatExportName: async (id) => {
+      const title = chats.get(id)?.title || summaries.find((s) => s.id === id)?.title || "";
+      return `${title.replace(/[\\/:*?"<>|]+/g, "-").trim() || "Untitled chat"}.md`;
+    },
+    chatExport: async () => {
+      await sleep(300);
+    },
+    chatsExportAll: async (dir) => {
+      await sleep(800);
+      return `${dir}${windows ? "\\" : "/"}Almanac chats 2026-12-18`;
+    },
     chatSetMode: async () => {},
     chatSetWorkdir: async (id, workdir) => ({ ...(chats.get(id) ?? sampleChat()), workdir }),
     stopTurn: async () => {},
@@ -760,7 +771,8 @@ export function mockBackend(): Backend {
     openUrl: async (url) => {
       window.open(url, "_blank");
     },
-    pickFolder: async () => project,
+    pickFolder: async (title) => (title.includes("chats") ? (windows ? "C:\\Users\\you\\Documents" : "/Users/you/Documents") : project),
+    pickSavePath: async (_title, name) => (windows ? `C:\\Users\\you\\Documents\\${name}` : `/Users/you/Documents/${name}`),
     pickFiles: async (title) =>
       title.startsWith("Attach")
         ? ["/Users/you/Pictures/IMG_2052.HEIC", "/Users/you/Documents/Prep/Well permit.pdf", "/Users/you/Downloads/maps.zip"]

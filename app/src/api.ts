@@ -455,6 +455,12 @@ export interface Backend {
   chatCondense(id: string): Promise<ChatView>;
   chatDelete(id: string): Promise<void>;
   chatRename(id: string, title: string): Promise<void>;
+  /** The file name to suggest for saving a chat: its title, made safe for a file name, and ".md". */
+  chatExportName(id: string): Promise<string>;
+  /** Saves a chat at `path`: as Markdown, or as Almanac's own JSON when the name ends in ".json". */
+  chatExport(id: string, path: string): Promise<void>;
+  /** Saves every chat in a new folder inside `dir`; returns that folder. */
+  chatsExportAll(dir: string): Promise<string>;
   chatSetMode(id: string, mode: Mode): Promise<void>;
   chatSetWorkdir(id: string, workdir: string | null): Promise<ChatView>;
   /** Sends a message, with the attachments staged for it (their ids). */
@@ -501,6 +507,8 @@ export interface Backend {
   openUrl(url: string): Promise<void>;
   pickFolder(title: string): Promise<string | null>;
   pickFiles(title: string, extensions?: string[]): Promise<string[]>;
+  /** Asks where to save a file, suggesting `name`; the first filter is chosen at first. */
+  pickSavePath(title: string, name: string, filters: { name: string; extensions: string[] }[]): Promise<string | null>;
 }
 
 function channel<T>(cb: (e: T) => void): Channel<T> {
@@ -570,6 +578,9 @@ const tauri: Backend = {
   chatCondense: (id) => invoke("chat_condense", { id }),
   chatDelete: (id) => invoke("chat_delete", { id }),
   chatRename: (id, title) => invoke("chat_rename", { id, title }),
+  chatExportName: (id) => invoke("chat_export_name", { id }),
+  chatExport: (id, path) => invoke("chat_export", { id, path }),
+  chatsExportAll: (dir) => invoke("chats_export_all", { dir }),
   chatSetMode: (id, mode) => invoke("chat_set_mode", { id, mode }),
   chatSetWorkdir: (id, workdir) => invoke("chat_set_workdir", { id, workdir }),
   sendMessage: (id, text, attachments, onEvent) =>
@@ -628,6 +639,10 @@ const tauri: Backend = {
     const filters = extensions ? [{ name: extensions.join(", "), extensions }] : undefined;
     const picked = await open({ multiple: true, title, filters });
     return Array.isArray(picked) ? picked : picked ? [picked] : [];
+  },
+  pickSavePath: async (title, name, filters) => {
+    const { save } = await import("@tauri-apps/plugin-dialog");
+    return save({ title, defaultPath: name, filters });
   },
 };
 

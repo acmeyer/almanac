@@ -51,6 +51,7 @@ dependencies = [
  "almanac-core",
  "anyhow",
  "block2",
+ "chrono",
  "dunce",
  "objc2",
  "objc2-foundation",

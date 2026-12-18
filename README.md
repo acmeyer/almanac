@@ -174,7 +174,7 @@ Install one size each of Wikipedia and Textbooks: a larger size holds the smalle
 
 ## The desktop app
 
-- **Chats** are in the sidebar, grouped by date. Double-click one to rename it. They're saved, and reopen where you left off. Several can run at once: under each title the sidebar says what that chat is doing, marks one that's waiting for your OK, and marks one with an answer you haven't seen. The copy button under an answer copies it, and each block of code in an answer has its own Copy.
+- **Chats** are in the sidebar, grouped by date. Double-click one to rename it. They're saved, and reopen where you left off. Several can run at once: under each title the sidebar says what that chat is doing, marks one that's waiting for your OK, and marks one with an answer you haven't seen. The copy button under an answer copies it, and each block of code in an answer has its own Copy. Export a chat as a Markdown file from its button in the sidebar or its header, or every chat at once from Settings, Chats.
 - **Notifications.** When another chat finishes or needs your OK, a note in the corner opens it. While you're in another app, your computer shows a notification (click it to open the chat), and the dock icon on a Mac counts the chats waiting for you. Turn notifications off in Settings, Appearance.
 - **The message box** sets the chat's permission mode (Ask first, Auto or Read-only) and, if you like, a folder for this chat to work in. Esc stops an answer.
 - **Approvals.** When the assistant wants to change a file or run a command, a card shows the change or the command. Allow it once or decline with a note telling the model what to do instead. For file edits and ordinary sandboxed commands, you can also allow that kind of action for the rest of the chat.

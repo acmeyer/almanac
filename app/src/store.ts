@@ -304,6 +304,23 @@ export async function renameChat(id: string, title: string) {
   }
 }
 
+/** Saves a copy of a chat where the person chooses: Markdown to read anywhere, or Almanac's own
+ *  JSON if they pick that or name the file .json. */
+export async function exportChat(id: string) {
+  try {
+    const name = await api.chatExportName(id);
+    const path = await api.pickSavePath("Export chat", name, [
+      { name: "Markdown", extensions: ["md"] },
+      { name: "Almanac chat (JSON)", extensions: ["json"] },
+    ]);
+    if (!path) return;
+    await api.chatExport(id, path);
+    showToast(`Saved ${shortPath(path)}.`);
+  } catch (e) {
+    fail(e);
+  }
+}
+
 export async function setMode(mode: Mode) {
   const c = current.value;
   try {

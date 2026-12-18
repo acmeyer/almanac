@@ -153,6 +153,13 @@ export function toolIcon(name: string) {
   }
 }
 export const Download = icon(<path d="M12 4v11m-5-5 5 5 5-5M5 20h14" />);
+/** Saving a copy out of Almanac: an arrow leaving a tray. */
+export const Export = icon(
+  <>
+    <path d="M12 15V4M7.5 8.5 12 4l4.5 4.5" />
+    <path d="M5 13v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5" />
+  </>,
+);
 
 export const Mic = icon(
   <>

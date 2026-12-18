@@ -25,6 +25,7 @@ import {
   draft,
   engine,
   exchanges,
+  exportChat,
   fail,
   info,
   packJobs,
@@ -105,6 +106,11 @@ export function ChatPane() {
         </div>
         <ContextMeter chat={chat} />
         <EnginePill />
+        {chat && entries.length > 0 && (
+          <IconButton label="Export this chat" onClick={() => exportChat(chat.id)}>
+            <I.Export size={16} />
+          </IconButton>
+        )}
       </header>
       <div class="scroll-wrap">
         <div

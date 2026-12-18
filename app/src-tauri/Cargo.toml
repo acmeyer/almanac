@@ -21,6 +21,7 @@ tauri-build = { version = "2.8", features = [] }
 [dependencies]
 almanac-core = { path = "../../crates/almanac-core" }
 anyhow = "1"
+chrono = "0.4.46"
 dunce = "1"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"

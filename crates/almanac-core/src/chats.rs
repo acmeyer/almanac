@@ -1,9 +1,10 @@
 //! Saved conversations: `chats/<id>.json`, one file per chat.
 
-use std::collections::{BTreeMap, BTreeSet};
-use std::path::PathBuf;
+use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
+use std::path::{Path, PathBuf};
 
 use anyhow::{Context, Result};
+use chrono::NaiveDateTime;
 use serde::{Deserialize, Serialize};
 
 use crate::agent::tools::SourceRef;
@@ -117,6 +118,8 @@ pub const EXCERPTS_MARK: &str = "\n\nLibrary excerpts:\n\n";
 pub const ATTACHMENTS_MARK: &str = "\n\n[Attached files]\n";
 /// Added to an answer that was stopped.
 pub const STOPPED_MARK: &str = " [stopped]";
+/// What a chat with no title and nothing said yet is called.
+pub const UNTITLED: &str = "Untitled chat";
 
 /// What the person wrote in a message, without the attachments and excerpts added to it.
 pub fn said(text: &str) -> &str {
@@ -206,12 +209,85 @@ impl Chat {
     }
 
     pub fn load(ws: &Workspace, id: &str) -> Result<Chat> {
-        if id.contains(['/', '\\']) || id.starts_with('.') {
-            anyhow::bail!("no chat {id}");
-        }
-        let path = ws.chats_dir().join(format!("{id}.json"));
-        let text = std::fs::read_to_string(&path).with_context(|| format!("no chat {id}"))?;
+        let text = std::fs::read_to_string(saved(ws, id)?).with_context(|| format!("no chat {id}"))?;
         Ok(serde_json::from_str(&text)?)
+    }
+
+    /// What the chat is called: its title, or until it has one, the start of its first message.
+    pub fn display_title(&self) -> String {
+        let title = self.title.trim();
+        if !title.is_empty() {
+            return title.to_owned();
+        }
+        let provisional = self.provisional_title();
+        if provisional.trim().is_empty() { UNTITLED.to_owned() } else { provisional }
+    }
+
+    /// The chat as Markdown, as the person saw it, to read outside Almanac. `exported` is when,
+    /// as YYYY-MM-DD HH:MM. Keep the format steady: other apps may read what people export.
+    pub fn to_markdown(&self, exported: &str) -> String {
+        let mut blocks = vec![format!("# {}", one_line(&self.display_title()))];
+        let mut about = format!("Started {}", self.created);
+        if !self.model.is_empty() {
+            about.push_str(&format!(" · Model: {}", self.model));
+        }
+        about.push_str(&format!(" · Exported from Almanac {exported}"));
+        blocks.push(about);
+        // All the steps and answers between two of the person's messages go under one heading.
+        let mut answering = false;
+        let almanac = |blocks: &mut Vec<String>, answering: &mut bool| {
+            if !std::mem::replace(answering, true) {
+                blocks.push("## Almanac".into());
+            }
+        };
+        for item in self.transcript() {
+            match item {
+                Item::User { text, attachments } => {
+                    blocks.push("## You".into());
+                    answering = false;
+                    push_text(&mut blocks, &text);
+                    if !attachments.is_empty() {
+                        let names: Vec<&str> = attachments.iter().map(|a| a.name.as_str()).collect();
+                        blocks.push(format!("Attached: {}", names.join(", ")));
+                    }
+                }
+                Item::Reasoning { text } => {
+                    almanac(&mut blocks, &mut answering);
+                    let mut quote = String::new();
+                    for (i, line) in text.trim().lines().enumerate() {
+                        let line = line.trim_end();
+                        if i > 0 {
+                            quote.push('\n');
+                        }
+                        // A blank line stays in the quote, without a trailing space.
+                        quote.push_str(match (i, line.is_empty()) {
+                            (0, _) => "> Thinking: ",
+                            (_, true) => ">",
+                            _ => "> ",
+                        });
+                        quote.push_str(line);
+                    }
+                    blocks.push(quote);
+                }
+                Item::Tool { summary, result, .. } => {
+                    almanac(&mut blocks, &mut answering);
+                    let (summary, result) = (one_line(&summary), one_line(&result));
+                    blocks.push(if result.is_empty() {
+                        format!("> {summary}")
+                    } else {
+                        format!("> {summary} — {result}")
+                    });
+                }
+                Item::Text { text, .. } => {
+                    almanac(&mut blocks, &mut answering);
+                    push_text(&mut blocks, &text);
+                }
+                Item::Condensed { summary } => {
+                    blocks.push(format!("*Earlier messages were condensed for the model:* {}", summary.trim()));
+                }
+            }
+        }
+        blocks.join("\n\n") + "\n"
     }
 
     /// A title from the first thing the person said, until a better one is made.
@@ -244,13 +320,17 @@ pub struct ChatSummary {
     pub workdir: Option<PathBuf>,
 }
 
-/// Deletes a saved chat.
-pub fn delete(ws: &Workspace, id: &str) -> Result<()> {
+/// Where chat `id` is saved. An id that would reach outside the chats folder is refused.
+fn saved(ws: &Workspace, id: &str) -> Result<PathBuf> {
     if id.contains(['/', '\\']) || id.starts_with('.') {
         anyhow::bail!("no chat {id}");
     }
-    let path = ws.chats_dir().join(format!("{id}.json"));
-    std::fs::remove_file(&path).with_context(|| format!("no chat {id}"))?;
+    Ok(ws.chats_dir().join(format!("{id}.json")))
+}
+
+/// Deletes a saved chat.
+pub fn delete(ws: &Workspace, id: &str) -> Result<()> {
+    std::fs::remove_file(saved(ws, id)?).with_context(|| format!("no chat {id}"))?;
     crate::attachments::remove_chat(ws, id);
     Ok(())
 }
@@ -279,6 +359,137 @@ pub fn list(ws: &Workspace) -> Vec<ChatSummary> {
     }
     out.sort_by(|a, b| b.id.cmp(&a.id));
     out
+}
+
+/// Saves chat `id` at `path`: as Almanac's own JSON when the name ends in .json, else as
+/// Markdown. `open` is the chat as the app holds it, which may not be saved yet.
+pub fn export(ws: &Workspace, id: &str, open: Option<&Chat>, path: &Path, now: NaiveDateTime) -> Result<()> {
+    let json = path.extension().is_some_and(|x| x.eq_ignore_ascii_case("json"));
+    let exported = now.format("%Y-%m-%d %H:%M").to_string();
+    let bytes = match (open, json) {
+        (Some(chat), true) => serde_json::to_string_pretty(chat)?.into_bytes(),
+        (Some(chat), false) => chat.to_markdown(&exported).into_bytes(),
+        // The file as it is, with any fields a newer Almanac added.
+        (None, true) => std::fs::read(saved(ws, id)?).with_context(|| format!("no chat {id}"))?,
+        (None, false) => Chat::load(ws, id)?.to_markdown(&exported).into_bytes(),
+    };
+    fsutil::write_atomic(path, &bytes)
+}
+
+/// Saves every chat in a new folder in `into`, "Almanac chats <date>": a Markdown file for each,
+/// named for its date and title, and their own JSON files, unchanged, in `json/`. `open` has the
+/// chats the app holds, which may be newer than what's saved. Returns the folder.
+pub fn export_all(ws: &Workspace, into: &Path, open: &HashMap<String, Chat>, now: NaiveDateTime) -> Result<PathBuf> {
+    let mut files: Vec<PathBuf> = match std::fs::read_dir(ws.chats_dir()) {
+        Ok(entries) => {
+            entries.flatten().map(|e| e.path()).filter(|p| p.extension().is_some_and(|x| x == "json")).collect()
+        }
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => Vec::new(),
+        Err(e) => return Err(e).context("reading the chats folder"),
+    };
+    files.sort();
+    let folder = new_folder(into, &format!("Almanac chats {}", now.format("%Y-%m-%d")))?;
+    let json = folder.join("json");
+    std::fs::create_dir(&json).with_context(|| format!("creating {}", json.display()))?;
+    let exported = now.format("%Y-%m-%d %H:%M").to_string();
+    // Lowercase, since Macs and Windows don't tell "Water.md" from "water.md".
+    let mut taken = HashSet::new();
+    for file in files {
+        let (Some(name), Some(id)) = (file.file_name(), file.file_stem().and_then(|s| s.to_str())) else { continue };
+        std::fs::copy(&file, json.join(name)).with_context(|| format!("copying {}", file.display()))?;
+        // A chat this version can't read still has its JSON copied.
+        let chat = match open.get(id) {
+            Some(chat) => chat.clone(),
+            None => match std::fs::read_to_string(&file).ok().and_then(|t| serde_json::from_str::<Chat>(&t).ok()) {
+                Some(chat) => chat,
+                None => continue,
+            },
+        };
+        let day = chat.created.split_whitespace().next().unwrap_or_default();
+        let stem = format!("{day} {}", safe_file_name(&chat.display_title())).trim().to_owned();
+        let mut name = format!("{stem}.md");
+        for n in 2.. {
+            if taken.insert(name.to_lowercase()) {
+                break;
+            }
+            name = format!("{stem} {n}.md");
+        }
+        fsutil::write_atomic(&folder.join(&name), chat.to_markdown(&exported).as_bytes())?;
+    }
+    Ok(folder)
+}
+
+/// Makes a folder named `name` in `dir`, or "<name> 2", "<name> 3" and so on if it's taken.
+fn new_folder(dir: &Path, name: &str) -> Result<PathBuf> {
+    for n in 1.. {
+        let path = if n == 1 { dir.join(name) } else { dir.join(format!("{name} {n}")) };
+        match std::fs::create_dir(&path) {
+            Ok(()) => return Ok(path),
+            Err(e) if e.kind() == std::io::ErrorKind::AlreadyExists => continue,
+            Err(e) => return Err(e).with_context(|| format!("creating {}", path.display())),
+        }
+    }
+    unreachable!()
+}
+
+/// Bytes a file name made from a title may take, leaving room for a date and a number.
+const FILE_NAME_MAX: usize = 100;
+
+/// A title made into a file name that works on any computer: without the characters Windows or
+/// macOS refuse, a leading dot (which hides a file) or a name Windows keeps for itself, and short
+/// enough to keep a date and a number beside it.
+pub fn safe_file_name(title: &str) -> String {
+    let mut name = String::new();
+    let mut chars = title.chars().peekable();
+    while let Some(c) = chars.next() {
+        match c {
+            // "Water: how much" reads "Water - how much"; "10:30" reads "10-30".
+            ':' if chars.peek().is_none_or(|n| n.is_whitespace()) => name.push_str(" -"),
+            '/' | '\\' | '|' | ':' => name.push('-'),
+            '*' | '?' | '"' | '<' | '>' => {}
+            c if c.is_control() => name.push(' '),
+            c => name.push(c),
+        }
+    }
+    let mut name = name.split_whitespace().collect::<Vec<_>>().join(" ");
+    name = name.trim_start_matches(['.', ' ']).to_owned();
+    if name.len() > FILE_NAME_MAX {
+        let mut end = FILE_NAME_MAX;
+        while !name.is_char_boundary(end) {
+            end -= 1;
+        }
+        // End at a word if one ends in the second half.
+        end = match name[..end].rfind(' ') {
+            Some(space) if space > FILE_NAME_MAX / 2 => space,
+            _ => end,
+        };
+        name.truncate(end);
+    }
+    // Windows drops dots and spaces at the end of a name.
+    let name = name.trim_end_matches(['.', ' ']);
+    if name.is_empty() {
+        return UNTITLED.to_owned();
+    }
+    let stem = name.split('.').next().unwrap_or_default().trim_end().to_ascii_uppercase();
+    let reserved = matches!(stem.as_str(), "CON" | "PRN" | "AUX" | "NUL")
+        || (stem.len() == 4
+            && (stem.starts_with("COM") || stem.starts_with("LPT"))
+            && stem.as_bytes()[3].is_ascii_digit()
+            && stem.as_bytes()[3] != b'0');
+    if reserved { format!("Chat {name}") } else { name.to_owned() }
+}
+
+/// Text on one line, for a heading or a step.
+fn one_line(text: &str) -> String {
+    text.lines().map(str::trim).filter(|l| !l.is_empty()).collect::<Vec<_>>().join(" ")
+}
+
+/// Adds what was written as a block, unless there's nothing.
+fn push_text(blocks: &mut Vec<String>, text: &str) {
+    let text = text.trim_start_matches(['\n', '\r']).trim_end();
+    if !text.is_empty() {
+        blocks.push(text.to_owned());
+    }
 }
 
 #[cfg(test)]
@@ -381,5 +592,208 @@ mod tests {
         std::fs::write(dir.join("IMG_2041.jpg"), b"jpeg").unwrap();
         delete(&ws, &chat.id).unwrap();
         assert!(!dir.exists());
+    }
+
+    fn call(id: &str, name: &str, arguments: &str) -> ToolCall {
+        ToolCall {
+            id: id.into(),
+            kind: "function".into(),
+            function: FunctionCall { name: name.into(), arguments: arguments.into() },
+        }
+    }
+
+    fn answer(text: &str) -> Message {
+        Message { role: "assistant".into(), content: Some(text.into()), ..Default::default() }
+    }
+
+    #[test]
+    fn markdown_shows_the_chat_as_the_person_saw_it() {
+        use crate::attachments::Kind;
+        let mut chat = Chat::new("Qwen4-35B-A3B-Q4_K_M");
+        chat.title = "Disinfecting water with bleach".into();
+        chat.created = "2026-12-12 09:15".into();
+        chat.messages.push(Message::user("Our power may be out for a week. What about water?"));
+        chat.messages.push(answer("Store a gallon per person per day."));
+        chat.condensed = Some(Condensed { upto: 2, summary: "Planning water for a week without power.\n".into() });
+        chat.messages.push(Message::user(format!(
+            "How much bleach for this jug?{ATTACHMENTS_MARK}Photo: jug.jpg (shown to you)\n"
+        )));
+        chat.attachments.insert(
+            2,
+            vec![
+                Attachment { name: "jug.jpg".into(), kind: Kind::Image, bytes: 210_000 },
+                Attachment { name: "Water test.pdf".into(), kind: Kind::Document, bytes: 88_000 },
+            ],
+        );
+        chat.messages.push(Message {
+            role: "assistant".into(),
+            reasoning_content: Some("They want a dose.\n\nThe prep docs have a table.  \n".into()),
+            tool_calls: vec![
+                call("c1", "search_library", r#"{"query":"bleach drops per gallon"}"#),
+                call("c2", "read_passage", r#"{"id":"prep-docs:12"}"#),
+            ],
+            ..Default::default()
+        });
+        chat.messages.push(Message::tool("c1", "results…"));
+        chat.messages.push(Message::tool("c2", "passage…"));
+        chat.tool_results.insert(
+            "c1".into(),
+            ToolResult {
+                ok: true,
+                summary: "2 results: Making water safe to drink; family-plan".into(),
+                change: None,
+                file: None,
+            },
+        );
+        // c2 was stopped before it had a result.
+        chat.messages.push(answer("8 drops per gallon.\n\nSources: Prep docs (Bleach)\n\nSources: Prep docs"));
+        chat.shown.insert(
+            6,
+            Shown {
+                text: "8 drops per gallon.\n\nSources: Prep docs (Disinfecting with bleach)\n".into(),
+                sources: vec![],
+            },
+        );
+
+        assert_eq!(
+            chat.to_markdown("2026-12-18 14:05"),
+            "# Disinfecting water with bleach
+
+Started 2026-12-12 09:15 · Model: Qwen4-35B-A3B-Q4_K_M · Exported from Almanac 2026-12-18 14:05
+
+## You
+
+Our power may be out for a week. What about water?
+
+## Almanac
+
+Store a gallon per person per day.
+
+*Earlier messages were condensed for the model:* Planning water for a week without power.
+
+## You
+
+How much bleach for this jug?
+
+Attached: jug.jpg, Water test.pdf
+
+## Almanac
+
+> Thinking: They want a dose.
+>
+> The prep docs have a table.
+
+> Searching for \"bleach drops per gallon\" — 2 results: Making water safe to drink; family-plan
+
+> Reading prep-docs:12
+
+8 drops per gallon.
+
+Sources: Prep docs (Disinfecting with bleach)
+"
+        );
+    }
+
+    #[test]
+    fn markdown_of_an_untitled_chat() {
+        let mut chat = Chat::new("");
+        chat.created = "2026-12-12 09:15".into();
+        assert_eq!(
+            chat.to_markdown("2026-12-18 14:05"),
+            "# Untitled chat\n\nStarted 2026-12-12 09:15 · Exported from Almanac 2026-12-18 14:05\n"
+        );
+
+        // Named for what was said until it has a title, and a photo alone gets no empty block.
+        chat.messages.push(Message::user(format!("{ATTACHMENTS_MARK}Photo: fern.jpg (shown to you)\n")));
+        let fern = Attachment { name: "fern.jpg".into(), kind: crate::attachments::Kind::Image, bytes: 1 };
+        chat.attachments.insert(0, vec![fern]);
+        chat.messages.push(answer("A fern."));
+        assert!(chat.to_markdown("2026-12-18 14:05").starts_with("# fern.jpg\n\n"));
+        assert!(
+            chat.to_markdown("2026-12-18 14:05").ends_with("## You\n\nAttached: fern.jpg\n\n## Almanac\n\nA fern.\n")
+        );
+    }
+
+    #[test]
+    fn file_names_work_on_any_computer() {
+        assert_eq!(safe_file_name("Bleach: how much?"), "Bleach - how much");
+        assert_eq!(safe_file_name("Meet at 10:30"), "Meet at 10-30");
+        assert_eq!(safe_file_name("1/2 cup\\water|ice"), "1-2 cup-water-ice");
+        assert_eq!(safe_file_name(r#"The "best" <knot>*"#), "The best knot");
+        assert_eq!(safe_file_name("Line one\nline two\ttab"), "Line one line two tab");
+        // A leading dot would hide the file; Windows drops trailing dots.
+        assert_eq!(safe_file_name("  .hidden  notes "), "hidden notes");
+        assert_eq!(safe_file_name("Wait for it..."), "Wait for it");
+        for empty in ["", "   ", "...", "???", " \n "] {
+            assert_eq!(safe_file_name(empty), UNTITLED, "{empty:?}");
+        }
+        // Names Windows keeps for devices.
+        assert_eq!(safe_file_name("con"), "Chat con");
+        assert_eq!(safe_file_name("LPT1.notes"), "Chat LPT1.notes");
+        assert_eq!(safe_file_name("COM0"), "COM0");
+        assert_eq!(safe_file_name("Console"), "Console");
+
+        let long = safe_file_name(&"word ".repeat(60));
+        assert!(long.len() <= FILE_NAME_MAX && long.len() > FILE_NAME_MAX / 2, "{long:?}");
+        assert!(long.split(' ').all(|w| w == "word"), "{long:?}");
+        // Cut between characters, not inside one.
+        let water = safe_file_name(&"水".repeat(80));
+        assert_eq!(water, "水".repeat(FILE_NAME_MAX / 3));
+    }
+
+    #[test]
+    fn exporting_chats() {
+        let home = tempfile::tempdir().unwrap();
+        let ws = Workspace::open(&home.path().join("Almanac")).unwrap();
+        let out = home.path().join("Documents");
+        std::fs::create_dir_all(out.join("Almanac chats 2026-12-18")).unwrap();
+        let now = chrono::NaiveDate::from_ymd_opt(2026, 12, 18).unwrap().and_hms_opt(14, 5, 0).unwrap();
+
+        let mut chats = Vec::new();
+        for (id, said) in [("2026-12-12-091500-aaaa", "First"), ("2026-12-12-101500-bbbb", "Second")] {
+            let mut chat = Chat::new("m");
+            chat.id = id.into();
+            chat.title = "Water: how much?".into();
+            chat.created = "2026-12-12 09:15".into();
+            chat.messages.push(Message::user(said));
+            chat.save(&ws).unwrap();
+            chats.push(chat);
+        }
+        // A newer Almanac's chat, which this one can't read, is still kept.
+        std::fs::write(ws.chats_dir().join("2026-12-13-080000-cccc.json"), b"{\"future\": true}").unwrap();
+        // The open copy of a chat is newer than the saved one.
+        let mut newer = chats[1].clone();
+        newer.messages.push(answer("Eight drops."));
+        let open = HashMap::from([(newer.id.clone(), newer)]);
+
+        let folder = export_all(&ws, &out, &open, now).unwrap();
+        assert_eq!(folder, out.join("Almanac chats 2026-12-18 2"));
+        let first = std::fs::read_to_string(folder.join("2026-12-12 Water - how much.md")).unwrap();
+        assert!(first.starts_with(
+            "# Water: how much?\n\nStarted 2026-12-12 09:15 · Model: m · Exported from Almanac 2026-12-18 14:05\n"
+        ));
+        assert!(first.ends_with("## You\n\nFirst\n"));
+        let second = std::fs::read_to_string(folder.join("2026-12-12 Water - how much 2.md")).unwrap();
+        assert!(second.ends_with("## You\n\nSecond\n\n## Almanac\n\nEight drops.\n"));
+        for id in ["2026-12-12-091500-aaaa", "2026-12-12-101500-bbbb", "2026-12-13-080000-cccc"] {
+            let name = format!("{id}.json");
+            let saved = std::fs::read(ws.chats_dir().join(&name)).unwrap();
+            assert_eq!(std::fs::read(folder.join("json").join(&name)).unwrap(), saved);
+        }
+        assert_eq!(std::fs::read_dir(&folder).unwrap().count(), 3);
+
+        // One chat: Markdown, or its JSON when the name says so.
+        let md = out.join("water.md");
+        export(&ws, &chats[0].id, None, &md, now).unwrap();
+        assert_eq!(std::fs::read_to_string(&md).unwrap(), first);
+        let json = out.join("water.JSON");
+        export(&ws, &chats[0].id, None, &json, now).unwrap();
+        assert_eq!(std::fs::read(&json).unwrap(), std::fs::read(chats[0].path(&ws)).unwrap());
+        // A chat open in the app but not saved yet.
+        let mut draft = Chat::new("m");
+        draft.messages.push(Message::user("Not saved yet"));
+        export(&ws, &draft.id, Some(&draft), &md, now).unwrap();
+        assert!(std::fs::read_to_string(&md).unwrap().ends_with("## You\n\nNot saved yet\n"));
+        assert!(export(&ws, "../settings", None, &md, now).is_err());
     }
 }

@@ -10,6 +10,7 @@ import {
   chats,
   currentId,
   deleteChat,
+  exportChat,
   newChat,
   openChat,
   page,
@@ -167,6 +168,15 @@ function ChatLink({ chat }: { chat: ChatSummary }) {
           }}
         >
           <I.Pencil size={13} />
+        </IconButton>
+        <IconButton
+          label="Export"
+          onClick={(e: Event) => {
+            e.stopPropagation();
+            exportChat(chat.id);
+          }}
+        >
+          <I.Export size={13} />
         </IconButton>
         <IconButton label="Delete" onClick={remove}>
           <I.Trash size={13} />
