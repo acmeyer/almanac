@@ -6,7 +6,7 @@ members = ["crates/almanac-core", "crates/almanac-cli", "crates/almanac-eval", "
 default-members = ["crates/almanac-core", "crates/almanac-cli", "crates/almanac-eval"]
 
 [workspace.package]
-version = "0.1.4"
+version = "0.1.5"
 edition = "2024"
 license = "MIT"
 repository = "https://github.com/acmeyer/almanac"
