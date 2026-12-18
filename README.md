@@ -203,6 +203,8 @@ almanac                                   # chat
 almanac ask "how do I purify water?"      # one question, one answer
 almanac chats                             # saved chats
 almanac -r last                           # continue the last chat, or give a chat's id
+almanac export last > chat.md             # a chat as Markdown (-o FILE to save it, .json for Almanac's own)
+almanac export --all ~/Documents          # every chat, in a new folder
 ```
 
 Options for `almanac`, `almanac chat` and `almanac ask`:

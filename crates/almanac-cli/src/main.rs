@@ -3,8 +3,10 @@
 mod chat;
 mod term;
 
+use std::collections::HashMap;
 use std::path::PathBuf;
 
+use almanac_core::chats;
 use almanac_core::fsutil::display;
 use almanac_core::library::{self, Kind, Libraries, SyncProgress};
 use almanac_core::settings::SettingsEditor;
@@ -73,6 +75,22 @@ enum Command {
     Memory,
     /// List saved chats.
     Chats,
+    /// Print a chat as Markdown, or save it with -o; or save every chat with --all.
+    #[command(
+        after_help = "Examples:\n  almanac export last > chat.md\n  almanac export ID -o chat.json\n  almanac export --all ~/Documents"
+    )]
+    Export {
+        /// The chat's id (see `almanac chats`), or "last".
+        #[arg(required_unless_present = "all")]
+        id: Option<String>,
+        /// Save it here instead: Markdown, or Almanac's own JSON when the name ends in .json.
+        #[arg(long, short, value_name = "FILE")]
+        output: Option<PathBuf>,
+        /// Save every chat in a new folder, "Almanac chats <date>", in DIR (default: this folder): a
+        /// Markdown file for each, and Almanac's own files in json/.
+        #[arg(long, value_name = "DIR", num_args = 0..=1, default_missing_value = ".", conflicts_with_all = ["id", "output"])]
+        all: Option<PathBuf>,
+    },
     /// Check that everything Almanac needs is in place.
     Doctor,
     /// Runs a command inside the Linux sandbox (used internally).
@@ -331,15 +349,39 @@ async fn run() -> Result<()> {
             Ok(())
         }
         Some(Command::Chats) => {
-            for c in almanac_core::chats::list(&ws).iter().take(30) {
+            for c in chats::list(&ws).iter().take(30) {
                 println!("{}  {}  {}", dim(&c.created), c.title, dim(&c.id));
             }
             println!("{}", dim("Continue one with: almanac chat --resume ID (or --resume last)"));
             Ok(())
         }
+        Some(Command::Export { id, output, all }) => export(&ws, id, output, all),
         Some(Command::Doctor) => doctor(&ws),
         Some(Command::Sandbox { .. }) => unreachable!(),
     }
+}
+
+/// `almanac export`: a chat to the screen or a file, or every chat to a new folder.
+fn export(ws: &Workspace, id: Option<String>, output: Option<PathBuf>, all: Option<PathBuf>) -> Result<()> {
+    let now = chrono::Local::now().naive_local();
+    if let Some(dir) = all {
+        let folder = chats::export_all(ws, &dir, &HashMap::new(), now)?;
+        println!("{}", green(&format!("Saved your chats in {}", display(&folder))));
+        return Ok(());
+    }
+    let id = match id.as_deref() {
+        Some("last") => chats::list(ws).into_iter().next().context("no saved chats yet")?.id,
+        Some(id) => id.to_owned(),
+        None => bail!("give a chat's id, or last"),
+    };
+    match output {
+        Some(path) => {
+            chats::export(ws, &id, None, &path, now)?;
+            eprintln!("{}", green(&format!("Saved {}", display(&path))));
+        }
+        None => print!("{}", chats::Chat::load(ws, &id)?.to_markdown(&now.format("%Y-%m-%d %H:%M").to_string())),
+    }
+    Ok(())
 }
 
 async fn models_cmd(ws: Workspace, cmd: ModelsCmd) -> Result<()> {

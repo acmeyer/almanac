@@ -13,6 +13,7 @@ path = "src/main.rs"
 [dependencies]
 almanac-core = { version = "0.1.0", path = "../almanac-core" }
 anyhow = "1.0.105"
+chrono = "0.4.46"
 clap = { version = "4.6.10", features = ["derive"] }
 dunce = "1.0.5"
 rustyline = "19.0.0"
