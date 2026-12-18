@@ -29,6 +29,8 @@ pub fn run() {
     // Macs post notifications through Apple's notification center (notify.rs) instead.
     #[cfg(any(windows, target_os = "linux"))]
     let builder = builder.plugin(tauri_plugin_notification::init());
+    #[cfg(target_os = "macos")]
+    let builder = builder.on_page_load(raise_when_loaded);
     let app = builder
         .manage(state::AppState::new(root))
         .manage(update::Pending::default())
@@ -137,10 +139,16 @@ pub fn run() {
         ])
         .build(tauri::generate_context!())
         .expect("error while starting Almanac");
-    app.run(|_app, event| {
-        if let RunEvent::Exit = event {
+    let mut restarting = false;
+    app.run(move |app, event| match event {
+        RunEvent::ExitRequested { code, .. } => restarting = code == Some(tauri::RESTART_EXIT_CODE),
+        RunEvent::Exit => {
             almanac_core::engine::stop_all_now();
+            if restarting && cfg!(target_os = "macos") {
+                update::reopen_in_front(app);
+            }
         }
+        _ => {}
     });
 }
 
@@ -157,4 +165,24 @@ fn fit_window(app: &tauri::App) {
         let _ = window.center();
     }
     let _ = window.show();
+}
+
+/// Puts the main window above other apps' windows once its page has loaded, for when macOS won't let
+/// this app come forward: up to 0.1.3, updating opened the new version in the background, where its
+/// window went unseen. macOS ignores this while the app is still starting.
+#[cfg(target_os = "macos")]
+fn raise_when_loaded(webview: &tauri::Webview, page: &tauri::webview::PageLoadPayload<'_>) {
+    use objc2::{msg_send, runtime::AnyObject};
+    if webview.label() != "main" || page.event() != tauri::webview::PageLoadEvent::Finished {
+        return;
+    }
+    let window = webview.window();
+    let _ = webview.run_on_main_thread(move || {
+        let Ok(ns_window) = window.ns_window() else { return };
+        // SAFETY: it's the NSWindow of `window`, which keeps it, used on the main thread.
+        unsafe {
+            let ns_window: &AnyObject = &*ns_window.cast();
+            let _: () = msg_send![ns_window, orderFrontRegardless];
+        }
+    });
 }

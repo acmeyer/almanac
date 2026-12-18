@@ -9,7 +9,7 @@ use std::time::{Duration, Instant};
 
 use serde::Serialize;
 use tauri::ipc::Channel;
-use tauri::{AppHandle, State};
+use tauri::{AppHandle, Manager, State};
 use tauri_plugin_updater::{Error, Update, UpdaterExt};
 
 use crate::state::{AppState, OrMessage, Res};
@@ -113,4 +113,51 @@ pub fn app_restart(app: AppHandle, state: State<'_, AppState>) -> Res<()> {
     }
     app.request_restart();
     Ok(())
+}
+
+/// Opens a Mac app again, in front, as the last step of a restart, and exits. Tauri's own restart
+/// opens it in the background, and macOS won't let one opened that way come forward: its
+/// window stays behind the other apps', as if it never reopened. Returns only if it can't (a
+/// development build isn't an app bundle), which leaves the restart to Tauri.
+pub fn reopen_in_front(app: &AppHandle) {
+    use std::process::{Command, Stdio};
+    let Ok(exe) = tauri::process::current_binary(&app.env()) else { return };
+    let Some(bundle) = app_bundle(&exe) else { return };
+    let opened = Command::new("/usr/bin/open")
+        .arg("-n") // a new copy: this one is still running
+        .arg(bundle)
+        .stdin(Stdio::null())
+        .stdout(Stdio::null())
+        .stderr(Stdio::null())
+        .status();
+    if opened.is_ok_and(|s| s.success()) {
+        app.cleanup_before_exit();
+        std::process::exit(0);
+    }
+}
+
+/// The app bundle a program is the main program of: `Almanac.app` for
+/// `Almanac.app/Contents/MacOS/almanac-app`.
+fn app_bundle(exe: &std::path::Path) -> Option<&std::path::Path> {
+    let macos = exe.parent().filter(|p| p.ends_with("Contents/MacOS"))?;
+    macos.ancestors().nth(2).filter(|p| p.extension().is_some_and(|e| e == "app"))
+}
+
+#[cfg(test)]
+mod tests {
+    use std::path::Path;
+
+    use super::app_bundle;
+
+    #[test]
+    fn finds_the_app_to_reopen() {
+        let bundle = |exe: &'static str| app_bundle(Path::new(exe));
+        assert_eq!(
+            bundle("/Applications/Almanac.app/Contents/MacOS/almanac-app"),
+            Some(Path::new("/Applications/Almanac.app"))
+        );
+        assert_eq!(bundle("/src/almanac/target/debug/almanac-app"), None);
+        assert_eq!(bundle("/src/almanac/Contents/MacOS/almanac-app"), None);
+        assert_eq!(bundle("almanac-app"), None);
+    }
 }
