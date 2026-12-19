@@ -396,8 +396,9 @@ Run it from the checkout. Each model runs in a fresh temporary Almanac folder, s
 | Gemma-4-26B-A4B | QAT Q4_0 | 69/74 | 6 | [2026-12-15-1632](evals/results/2026-12-15-1632.md) |
 | Granite-4.1-8B | Q4_K_M | 63/74 | 5 | [2026-12-15-1632](evals/results/2026-12-15-1632.md) |
 | gpt-oss-20B | MXFP4 | 57/74 | 4 | [2026-12-15-1632](evals/results/2026-12-15-1632.md) |
+| NemoChonk-Nano-95B-A7B-Preview | IQ2_M | 0/12, stopped early | 360, the limit | [2026-12-18-1229](evals/results/2026-12-18-1229.md) |
 
-All ran on an Apple M5 Pro. Gemma 4, Granite and gpt-oss were run again after a fix to how Almanac reads a Sources list without bullets; Muse Glimmer's one affected question is in [2026-12-15-1635](evals/results/2026-12-15-1635.md), and its 73 counts it. The five models the app offers are listed in [Get a model](#2-get-a-model).
+All ran on an Apple M5 Pro. Gemma 4, Granite and gpt-oss were run again after a fix to how Almanac reads a Sources list without bullets; Muse Glimmer's one affected question is in [2026-12-15-1635](evals/results/2026-12-15-1635.md), and its 73 counts it. NemoChonk Nano (Mistral 5 Nano) ran on a newer llama.cpp than Almanac's. Its 2-bit file gets stuck when it has tools to use; the 60 GB file, with Mistral's original expert weights, passed the 6 answers it was given, but needed special settings to run on a 64 GB Mac. The five models the app offers are listed in [Get a model](#2-get-a-model).
 
 `almanac-eval --packs DIR` runs the search checks for packs, which need no model: 106 questions, each searched the way the assistant searches, passing when a document that answers it is among the 8 results the assistant sees (`--full` checks the full sizes). In the [latest run](evals/results/2026-12-14-1630-packs.md), an answering document came up for 85 of 95 questions with every pack installed, 56 of them ranked first, and for 94 of 95 with each pack searched alone. See [evals/README.md](evals/README.md).
 
