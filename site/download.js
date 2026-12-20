@@ -1,3 +1,16 @@
+// Adds the website the visitor came from (its name only, such as news.ycombinator.com) to the
+// download links, which count clicks. The footer says what is counted.
+(() => {
+  let from = "";
+  try {
+    from = new URL(document.referrer).hostname;
+  } catch {}
+  if (!from || from === location.hostname) return;
+  for (const link of document.querySelectorAll('a[href^="https://alexcmeyer.com/api/download/"]')) {
+    link.href += `?from=${encodeURIComponent(from)}`;
+  }
+})();
+
 // Names the visitor's system on the hero's download button, and marks that system's card.
 // Reads only what the browser reports about itself; the page works without this.
 (() => {

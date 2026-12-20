@@ -3,13 +3,17 @@
 Almanac's website: one static page, plain HTML and CSS with a few lines of JavaScript for the
 download cards. It's written for anyone thinking of using Almanac; the technical detail lives in
 the repository's README and DESIGN.md. There's no build step, and it loads nothing from other servers: no
-scripts, trackers or analytics, and its font, Figtree, is served from `fonts/`.
+scripts or analytics, and its font, Figtree, is served from `fonts/`.
+
+The download buttons go through `alexcmeyer.com/api/download/<name>`, which counts the click and
+redirects to the latest release's file on GitHub. The page's footer says what is counted; keep the
+two in step.
 
 | File | What it is |
 |---|---|
 | `index.html` | The page |
 | `styles.css` | Its styles, light and dark (`prefers-color-scheme`), from the colors and type in `DESIGN-SYSTEM.md` |
-| `download.js` | Marks the visitor's system among the downloads, from what the browser reports; the page works without it |
+| `download.js` | Marks the visitor's system among the downloads, from what the browser reports, and passes the name of the website they came from to the download count; the page works without it |
 | `shoot.mjs` | Takes the screenshots, in `img/` and the README's framed ones in `docs/img/` |
 | `fonts/` | Figtree, upright and italic, with its license (SIL OFL 1.1) |
 | `icon.svg`, `apple-touch-icon.png` | The app's icon, from `app/assets/icon.svg` and `app/src-tauri/icons/` |
