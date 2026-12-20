@@ -6,8 +6,8 @@ the repository's README and DESIGN.md. There's no build step, and it loads nothi
 scripts or analytics, and its font, Figtree, is served from `fonts/`.
 
 The download buttons go through `alexcmeyer.com/api/download/<name>`, which counts the click and
-redirects to the latest release's file on GitHub. The page's footer says what is counted; keep the
-two in step.
+redirects to the latest release's file on GitHub. What it records is described in the alexcmeyer.com
+repository's README.
 
 | File | What it is |
 |---|---|

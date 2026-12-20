@@ -1,5 +1,5 @@
 // Adds the website the visitor came from (its name only, such as news.ycombinator.com) to the
-// download links, which count clicks. The footer says what is counted.
+// download links, which count clicks.
 (() => {
   let from = "";
   try {
