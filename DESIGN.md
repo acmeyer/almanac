@@ -31,7 +31,7 @@ Supported formats: PDF, DOCX, EPUB, HTML, Markdown and plain text, plus source c
 
 Search is keyword search (SQLite FTS5, BM25 ranking), the approach [survival-llm](https://github.com/anonnerdfrenzy/survival-llm) showed works well for agentic lookup: the model chooses keywords, reads the best passages and tries again with other words when the first search misses. Search by meaning is planned for phase 4.
 
-Answers that use a library end with a Sources line. Almanac checks it against what the model actually opened, and replaces names it never read, so it cannot cite sources it made up. Where the answer says a page it checked didn't help, Almanac keeps only the pages the answer's wording traces back to, or says "Sources: none (from my own knowledge)".
+Answers that use a library end with a Sources line. Almanac checks it against what the model actually opened, and replaces names it never read, so it cannot cite sources it made up. When the model leaves the line out, Almanac adds one naming the pages and files the answer's wording traces back to, or, for an answer too short to trace that credits the library in its own words ("the binder says Dad is allergic"), the pages it opened that share words with it. Where the answer says a page it checked didn't help, Almanac keeps only the pages the answer's wording traces back to, or says "Sources: none (from my own knowledge)".
 
 ### The workspace
 

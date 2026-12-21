@@ -235,14 +235,9 @@ fn settle(
             titles.push(&r.title);
         }
     }
-    // Documents opened that the answer draws on (a file keeps no excerpt, so any opened counts),
-    // and search results it was made from without opening anything.
-    let mut used = drawn_from(&body, question, read);
-    for r in read.iter().filter(|r| r.excerpt.is_empty()) {
-        if !used.contains(&r.title.as_str()) {
-            used.push(&r.title);
-        }
-    }
+    // Documents and files opened that the answer draws on, and search results it was made from
+    // without opening anything.
+    let used = drawn_from(&body, question, read);
     let drawn = drawn_from(&body, question, seen);
     let built = || {
         let list = if !used.is_empty() {
@@ -274,6 +269,12 @@ fn settle(
     if claimed.trim().is_empty() {
         // Nothing claimed: list what the answer used from the libraries, so the person can check.
         let found = (library_used && !used.is_empty()) || (used.is_empty() && !drawn.is_empty());
+        if !found && library_used && !own {
+            let credited = credited(&body, question, read);
+            if !credited.is_empty() {
+                return Some(format!("\n\nSources: {}", credited.join("; ")));
+            }
+        }
         return found.then(|| format!("\n\n{}", built()));
     }
     let lower = claimed.to_lowercase();
@@ -336,29 +337,32 @@ fn says_own_knowledge(answer: &str) -> bool {
     sentences(answer).any(is_own_knowledge)
 }
 
+/// A sentence saying a document lacks something ("doesn't cover", "has no section on").
+static LACKS: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(concat!(
+        r"(?i)\b(?:",
+        r"(?:doesn['’]t|didn['’]t|does not|did not) (?:have|cover|mention|include|contain|say|list|address|discuss|go into|find|see)",
+        r"|(?:has|have|had|contains?|contained|found|gives?|with) no(?: \S+){0,2} (?:section|guidance|information|info|entry|mention|instructions|details|advice|protocol|dosing|dose|steps|numbers?|page|list|specifics)",
+        r"|(?:contains?|contained|has|had|found) none",
+        r"|(?:isn['’]t|wasn['’]t|is not|was not) (?:in|covered|mentioned|listed|included)",
+        r"|only (?:covers|has|lists|mentions|talks|includes|deals)",
+        r"|nothing (?:on|about|for|specific)",
+        r"|(?:isn['’]t|is not|wasn['’]t|was not|not) from",
+        r"|covers\b[^.;]{0,60}\bnot",
+        r")\b",
+    ))
+    .expect("pattern")
+});
+/// A word for where an answer came from: the binder, a library, a page, a document.
+static PLACE: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(r"(?i)\b(?:binder|library|libraries|pages?|documents?|docs?|section|notes|pack|files?)\b")
+        .expect("pattern")
+});
+
 /// Whether the answer says a document it checked didn't help ("your binder's first-aid page only
 /// covers burns, not ingestion"; "the binder doesn't have a choking section"), or its Sources line
 /// says anything but names ("First aid and medicines: checked, contained no choking guidance").
 fn says_no_help(answer: &str, claimed: &str, known: &[SourceRef]) -> bool {
-    static LACKS: LazyLock<Regex> = LazyLock::new(|| {
-        Regex::new(concat!(
-            r"(?i)\b(?:",
-            r"(?:doesn['’]t|didn['’]t|does not|did not) (?:have|cover|mention|include|contain|say|list|address|discuss|go into|find|see)",
-            r"|(?:has|have|had|contains?|contained|found|gives?|with) no(?: \S+){0,2} (?:section|guidance|information|info|entry|mention|instructions|details|advice|protocol|dosing|dose|steps|numbers?|page|list|specifics)",
-            r"|(?:contains?|contained|has|had|found) none",
-            r"|(?:isn['’]t|wasn['’]t|is not|was not) (?:in|covered|mentioned|listed|included)",
-            r"|only (?:covers|has|lists|mentions|talks|includes|deals)",
-            r"|nothing (?:on|about|for|specific)",
-            r"|(?:isn['’]t|is not|wasn['’]t|was not|not) from",
-            r"|covers\b[^.;]{0,60}\bnot",
-            r")\b",
-        ))
-        .expect("pattern")
-    });
-    static PLACE: LazyLock<Regex> = LazyLock::new(|| {
-        Regex::new(r"(?i)\b(?:binder|library|libraries|pages?|documents?|docs?|section|notes|pack|files?)\b")
-            .expect("pattern")
-    });
     let titles: Vec<String> = known.iter().map(|k| k.title.to_lowercase()).filter(|t| t.len() >= 3).collect();
     let in_answer = sentences(answer)
         .any(|s| LACKS.is_match(s) && (PLACE.is_match(s) || titles.iter().any(|t| s.to_lowercase().contains(t))));
@@ -407,29 +411,57 @@ pub fn used_passages(answer: &str, question: &str, passages: &[(String, String)]
 /// Pairs ("tackle box", "aunt maria", "8 drops") come from the document; single words ("water",
 /// "emergency") come as easily from anywhere.
 fn drawn_from<'a>(answer: &str, question: &str, refs: &'a [SourceRef]) -> Vec<&'a str> {
+    let (docs, said) = shared_pairs(answer, question, refs);
+    docs.into_iter().filter(|&(_, shared)| shared >= 3 || (shared > 0 && shared * 2 >= said)).map(|(t, _)| t).collect()
+}
+
+/// Each document among `refs` (its excerpts together) with the number of pairs of neighbouring
+/// words the answer shares with it, not counting pairs made of the question's own words; and the
+/// number of such pairs in the answer.
+fn shared_pairs<'a>(
+    answer: &str,
+    question: &str,
+    refs: impl IntoIterator<Item = &'a SourceRef>,
+) -> (Vec<(&'a str, usize)>, usize) {
     let asked = question.to_lowercase();
     let asked: HashSet<&str> = asked.split(|c: char| !c.is_alphanumeric()).collect();
     let mut said = word_pairs(answer);
     said.retain(|p| !p.split(' ').all(|w| asked.contains(w)));
     if said.is_empty() {
-        return Vec::new();
+        return (Vec::new(), 0);
     }
-    // Each document's excerpts together.
     let mut docs: Vec<(&str, HashSet<String>)> = Vec::new();
-    for r in refs.iter().filter(|r| !r.excerpt.is_empty()) {
+    for r in refs.into_iter().filter(|r| !r.excerpt.is_empty()) {
         let pairs = word_pairs(&r.excerpt);
         match docs.iter_mut().find(|(t, _)| *t == r.title) {
             Some((_, all)) => all.extend(pairs),
             None => docs.push((&r.title, pairs)),
         }
     }
-    docs.into_iter()
-        .filter(|(_, pairs)| {
-            let shared = pairs.intersection(&said).count();
-            shared >= 3 || (shared > 0 && shared * 2 >= said.len())
-        })
-        .map(|(t, _)| t)
-        .collect()
+    let shared = docs.into_iter().map(|(t, pairs)| (t, pairs.intersection(&said).count())).collect();
+    (shared, said.len())
+}
+
+/// The library documents opened that an answer credits in its own words, too briefly for
+/// [`drawn_from`] to trace ("Yes, the binder says Dad is allergic to penicillin"): a sentence of it
+/// names a library, a page or a document without saying it lacks something, and they share a pair
+/// of neighbouring words with the answer.
+fn credited<'a>(answer: &str, question: &str, read: &'a [SourceRef]) -> Vec<&'a str> {
+    let opened: Vec<&SourceRef> = read.iter().filter(|r| !r.library.is_empty()).collect();
+    let names: Vec<String> = opened
+        .iter()
+        .flat_map(|r| [r.title.to_lowercase(), r.library.to_lowercase()])
+        .filter(|n| n.len() >= 3)
+        .collect();
+    let credits = sentences(answer).any(|s| {
+        let lower = s.to_lowercase();
+        !LACKS.is_match(s) && (PLACE.is_match(s) || names.iter().any(|n| lower.contains(n.as_str())))
+    });
+    if !credits {
+        return Vec::new();
+    }
+    let (docs, _) = shared_pairs(answer, question, opened);
+    docs.into_iter().filter(|&(_, shared)| shared > 0).map(|(t, _)| t).collect()
 }
 
 /// Pairs of neighbouring words within a sentence, lowercased, small words skipped.
@@ -895,6 +927,59 @@ mod tests {
     }
 
     #[test]
+    fn credits_a_page_the_answer_names_in_its_own_words() {
+        // From the evals: it opened the first-aid page and answered too briefly to trace.
+        let page = SourceRef {
+            excerpt: "Dad is allergic to penicillin. Tell any doctor or medic. Sam carries an EpiPen for a \
+                      bee-sting allergy."
+                .into(),
+            ..src("First aid and medicines")
+        };
+        let ending = |answer: &str| {
+            let mut f = Filter::new("Is anyone in the family allergic to penicillin?");
+            let mut shown = f.push(answer);
+            shown.push_str(&f.finish(std::slice::from_ref(&page), std::slice::from_ref(&page), true));
+            shown.strip_prefix(answer).unwrap().trim_start().to_owned()
+        };
+        for answer in [
+            "Yes — the household binder says Dad is allergic to penicillin.",
+            "Yes — Dad is allergic to penicillin. The household's first-aid binder notes this and asks that any \
+             doctor or medic be told.",
+        ] {
+            assert_eq!(ending(answer), "Sources: First aid and medicines", "{answer}");
+        }
+        // Not credited, and too little to trace.
+        assert_eq!(ending("Yes, Dad is."), "");
+        // Credited, but nothing in it comes from the page.
+        assert_eq!(ending("The binder says to keep calm."), "");
+        // It says the page didn't help.
+        assert_eq!(ending("The binder doesn't cover choking. Give five back blows."), "");
+    }
+
+    #[test]
+    fn a_file_counts_only_when_the_answer_draws_on_it() {
+        // From the evals: it read its empty memory file, then answered from a search result.
+        let memory = SourceRef { title: "memory.md".into(), location: "/w/memory.md".into(), ..Default::default() };
+        let seen = [hit("Family emergency plan", "Our out-of-area contact is Aunt Maria in Denver, 555-0142.")];
+        let answer = "Our out-of-area contact is Aunt Maria in Denver, and her number is 555-0142.";
+        let mut f = Filter::new("Who is our out-of-area contact, and what's their number?");
+        let mut shown = f.push(answer);
+        shown.push_str(&f.finish(std::slice::from_ref(&memory), &seen, false));
+        assert!(shown.ends_with("\n\nSources: Family emergency plan"), "{shown}");
+        // A file it drew on is still the source, in place of a made-up one.
+        let contacts = SourceRef {
+            title: "contacts.txt".into(),
+            location: "/w/contacts.txt".into(),
+            excerpt: "Out-of-area contact: Aunt Maria in Denver, 555-0142\n".into(),
+            ..Default::default()
+        };
+        let mut f = Filter::new("Who is our out-of-area contact, and what's their number?");
+        let mut shown = f.push(&format!("{answer}\nSources: Phone book"));
+        shown.push_str(&f.finish(&[memory, contacts], &[], false));
+        assert!(shown.ends_with("\nSources: contacts.txt"), "{shown}");
+    }
+
+    #[test]
     fn shared_topic_words_are_not_a_source() {
         // From the evals: asked about mixing bleach and ammonia, it found the water page, which
         // only covers bleach for drinking water, and answered from general knowledge.
@@ -1047,7 +1132,9 @@ mod tests {
 
     #[test]
     fn adds_sources_when_missing() {
-        let (_, all) = run(&["Boil it."], &[src("Water treatment")], true);
+        let page =
+            hit("Water treatment", "Bring water to a rolling boil for one minute, or three minutes above 6,500 feet.");
+        let (_, all) = run(&["Bring it to a rolling boil for one minute (three above 6,500 feet)."], &[page], true);
         assert!(all.ends_with("\n\nSources: Water treatment"), "{all}");
         let (_, all) = run(&["Done."], &[src("main.rs")], false);
         assert_eq!(all, "Done.");

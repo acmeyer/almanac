@@ -195,8 +195,8 @@ pub struct SourceRef {
     /// The section, for search results (models cite "Title › Section").
     #[serde(default, skip_serializing_if = "String::is_empty")]
     pub heading: String,
-    /// For search results, the excerpt the model was shown: an answer drawn from it can be traced
-    /// back to it.
+    /// What the model was shown of it (a search result's excerpt, a passage, the lines of a file):
+    /// an answer drawn from it can be traced back to it.
     #[serde(skip)]
     pub excerpt: String,
     /// The passages it saw there: from `id` on, for a document it opened.
@@ -541,6 +541,8 @@ fn read_file(ctx: &mut Ctx<'_>, args: &Value) -> Result<Outcome> {
         args.get("limit").and_then(Value::as_u64).map_or(READ_LINES_DEFAULT, |l| l as usize).clamp(1, READ_LINES_MAX);
     let total = text.lines().count();
     let mut out = String::new();
+    // The lines shown, without their numbers: an answer drawn from them is traced back to the file.
+    let mut shown = String::new();
     for (i, line) in text.lines().enumerate().skip(offset - 1).take(limit) {
         let line: String = if line.chars().count() > 2000 {
             line.chars().take(2000).collect::<String>() + "…"
@@ -548,6 +550,8 @@ fn read_file(ctx: &mut Ctx<'_>, args: &Value) -> Result<Outcome> {
             line.to_owned()
         };
         out.push_str(&format!("{:>5}\t{line}\n", i + 1));
+        shown.push_str(&line);
+        shown.push('\n');
         if out.len() > MAX_RESULT_CHARS {
             out.push_str("[… cut: read on with offset]\n");
             break;
@@ -568,7 +572,7 @@ fn read_file(ctx: &mut Ctx<'_>, args: &Value) -> Result<Outcome> {
         library: String::new(),
         location: path.to_string_lossy().to_string(),
         heading: String::new(),
-        excerpt: String::new(),
+        excerpt: shown,
         ..Default::default()
     };
     Ok(Outcome {
