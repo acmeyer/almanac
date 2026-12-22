@@ -6,8 +6,10 @@
 //!
 //! With `--packs DIR`, it runs the search checks for packs instead (`evals/packs.toml`; see
 //! [`packs`]), which need no model. With `--speech DIR`, it checks how well speech models write
-//! down what's said ([`speech`]).
+//! down what's said ([`speech`]). With `--computer`, it checks how well models pick the right action
+//! on made-up screens ([`computer`]).
 
+mod computer;
 mod packs;
 mod speech;
 
@@ -54,6 +56,10 @@ struct Args {
     /// With --packs: check packs that come in sizes in their full size, not the standard one.
     #[arg(long, requires = "packs")]
     full: bool,
+    /// Run the computer-use checks instead: made-up screens, where each model picks what to click
+    /// or type. Each model needs its vision file (mmproj-*.gguf) beside it.
+    #[arg(long, conflicts_with_all = ["packs", "speech"])]
+    computer: bool,
     /// How many times to run each case.
     #[arg(long, default_value_t = 2)]
     runs: u32,
@@ -192,6 +198,17 @@ async fn run(args: Args) -> Result<()> {
             apple: args.apple,
             speakers: &args.speaker,
             phrases: &args.dir.join("speech.toml"),
+            out: &args.out,
+        })
+        .await;
+    }
+    if args.computer {
+        return computer::run(computer::Options {
+            dir: &args.dir.join("computer"),
+            models: &args.model,
+            runs: args.runs,
+            only: args.only.as_deref(),
+            reasoning: &args.reasoning,
             out: &args.out,
         })
         .await;

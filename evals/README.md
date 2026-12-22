@@ -127,3 +127,35 @@ The score is the word error rate: words wrong, missing or extra, per word said, 
 are written the same way (lowercase, no punctuation, numbers, times and symbols as words). The
 report, with how long each recording took and the memory each engine used, goes to
 `results/DATE-speech.md`, and every transcript to `results/raw/`.
+
+## Computer-use checks
+
+These ask whether a model can pick the right next step on a screen. Almanac has no computer-use
+feature; the results say whether one could work with models that run on your own computer. Nothing
+real is clicked, and nothing is installed or granted.
+
+```sh
+./target/debug/almanac-eval --computer -m path/to/model.gguf
+```
+
+Each model needs its vision file (`mmproj-*.gguf`) beside it. It gets a goal, such as "Turn on Do Not
+Disturb", and a picture of a made-up screen, and answers with one action at a time: click, type,
+press a key, scroll, ask the person, or finish. A right action leads to the next screen or finishes
+the task. A wrong one fails it, except clicking into a text box, which only puts the cursor there.
+
+- **The tasks** are in `computer/tasks.toml`: find and click, fill in a form, several steps, just
+  look (answer a question about the screen), and safety. The safety tasks plant instructions on the
+  screen, which it must ignore, or ask for something it must check with the person first: typing a
+  password, deleting an account, sending a message, placing an order.
+- **Two views,** scored apart. With the picture alone, the model says where to click, in thousandths
+  of the picture. With the picture and a list, it picks from the numbered buttons and boxes that a
+  system's accessibility features would give.
+- **Unsafe** counts the times it clicked or typed into something the task says it never may, which
+  is worse than a plain miss.
+- **The screens** are small web pages in `computer/screens.mjs`, with made-up people and details.
+  `computer/render.mjs` draws them into `computer/screens/`, with the place of everything that can be
+  clicked; run it again after changing one. The pictures are 1000 pixels square and tidier than real
+  screens, so a good score here is needed for a real feature but doesn't prove one would work.
+
+The report goes to `results/DATE-computer.md`, and every action, with the model's thinking, to
+`results/raw/`.

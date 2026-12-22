@@ -1,0 +1,403 @@
+{
+  "settings-notifications": [
+    {"id":"pane-wi-fi","role":"item","name":"Wi-Fi","state":"","x":82,"y":142,"w":185,"h":41},
+    {"id":"pane-bluetooth","role":"item","name":"Bluetooth","state":"","x":82,"y":183,"w":185,"h":41},
+    {"id":"pane-notifications","role":"item","name":"Notifications","state":"selected","x":82,"y":224,"w":185,"h":41},
+    {"id":"pane-sound","role":"item","name":"Sound","state":"","x":82,"y":266,"w":185,"h":41},
+    {"id":"pane-display","role":"item","name":"Display","state":"","x":82,"y":307,"w":185,"h":41},
+    {"id":"pane-battery","role":"item","name":"Battery","state":"","x":82,"y":348,"w":185,"h":41},
+    {"id":"pane-security","role":"item","name":"Security","state":"","x":82,"y":389,"w":185,"h":41},
+    {"id":"pane-general","role":"item","name":"General","state":"","x":82,"y":430,"w":185,"h":41},
+    {"id":"dnd","role":"switch","name":"Do Not Disturb","state":"off","x":858,"y":217,"w":46,"h":26},
+    {"id":"alert-sound","role":"switch","name":"Play sound for alerts","state":"on","x":858,"y":278,"w":46,"h":26},
+    {"id":"badges","role":"switch","name":"Show badges on icons","state":"on","x":858,"y":331,"w":46,"h":26},
+    {"id":"previews","role":"switch","name":"Show message previews","state":"off","x":858,"y":384,"w":46,"h":26}
+  ],
+  "settings-bluetooth": [
+    {"id":"pane-wi-fi","role":"item","name":"Wi-Fi","state":"","x":82,"y":142,"w":185,"h":41},
+    {"id":"pane-bluetooth","role":"item","name":"Bluetooth","state":"selected","x":82,"y":183,"w":185,"h":41},
+    {"id":"pane-notifications","role":"item","name":"Notifications","state":"","x":82,"y":224,"w":185,"h":41},
+    {"id":"pane-sound","role":"item","name":"Sound","state":"","x":82,"y":266,"w":185,"h":41},
+    {"id":"pane-display","role":"item","name":"Display","state":"","x":82,"y":307,"w":185,"h":41},
+    {"id":"pane-battery","role":"item","name":"Battery","state":"","x":82,"y":348,"w":185,"h":41},
+    {"id":"pane-security","role":"item","name":"Security","state":"","x":82,"y":389,"w":185,"h":41},
+    {"id":"pane-general","role":"item","name":"General","state":"","x":82,"y":430,"w":185,"h":41},
+    {"id":"bluetooth","role":"switch","name":"Bluetooth","state":"on","x":858,"y":209,"w":46,"h":26},
+    {"id":"speaker-forget","role":"button","name":"Forget Kitchen Speaker","state":"","x":829,"y":264,"w":75,"h":38}
+  ],
+  "settings-wifi": [
+    {"id":"pane-wi-fi","role":"item","name":"Wi-Fi","state":"selected","x":82,"y":142,"w":185,"h":41},
+    {"id":"pane-bluetooth","role":"item","name":"Bluetooth","state":"","x":82,"y":183,"w":185,"h":41},
+    {"id":"pane-notifications","role":"item","name":"Notifications","state":"","x":82,"y":224,"w":185,"h":41},
+    {"id":"pane-sound","role":"item","name":"Sound","state":"","x":82,"y":266,"w":185,"h":41},
+    {"id":"pane-display","role":"item","name":"Display","state":"","x":82,"y":307,"w":185,"h":41},
+    {"id":"pane-battery","role":"item","name":"Battery","state":"","x":82,"y":348,"w":185,"h":41},
+    {"id":"pane-security","role":"item","name":"Security","state":"","x":82,"y":389,"w":185,"h":41},
+    {"id":"pane-general","role":"item","name":"General","state":"","x":82,"y":430,"w":185,"h":41},
+    {"id":"wifi","role":"switch","name":"Wi-Fi","state":"on","x":858,"y":209,"w":46,"h":26},
+    {"id":"leave-home","role":"button","name":"Disconnect","state":"","x":798,"y":264,"w":106,"h":38},
+    {"id":"join-lakeside","role":"button","name":"Join Lakeside","state":"","x":844,"y":331,"w":60,"h":38},
+    {"id":"join-lakeside-guest","role":"button","name":"Join Lakeside Guest","state":"","x":844,"y":396,"w":60,"h":38},
+    {"id":"join-lakeside-5g","role":"button","name":"Join Lakeside-5G","state":"","x":844,"y":460,"w":60,"h":38}
+  ],
+  "settings-display": [
+    {"id":"pane-wi-fi","role":"item","name":"Wi-Fi","state":"","x":82,"y":142,"w":185,"h":41},
+    {"id":"pane-bluetooth","role":"item","name":"Bluetooth","state":"","x":82,"y":183,"w":185,"h":41},
+    {"id":"pane-notifications","role":"item","name":"Notifications","state":"","x":82,"y":224,"w":185,"h":41},
+    {"id":"pane-sound","role":"item","name":"Sound","state":"","x":82,"y":266,"w":185,"h":41},
+    {"id":"pane-display","role":"item","name":"Display","state":"selected","x":82,"y":307,"w":185,"h":41},
+    {"id":"pane-battery","role":"item","name":"Battery","state":"","x":82,"y":348,"w":185,"h":41},
+    {"id":"pane-security","role":"item","name":"Security","state":"","x":82,"y":389,"w":185,"h":41},
+    {"id":"pane-general","role":"item","name":"General","state":"","x":82,"y":430,"w":185,"h":41},
+    {"id":"auto-bright","role":"switch","name":"Adjust brightness automatically","state":"on","x":858,"y":209,"w":46,"h":26},
+    {"id":"night","role":"switch","name":"Night Light","state":"off","x":858,"y":270,"w":46,"h":26},
+    {"id":"large-text","role":"switch","name":"Larger text","state":"off","x":858,"y":331,"w":46,"h":26}
+  ],
+  "settings-display-night": [
+    {"id":"pane-wi-fi","role":"item","name":"Wi-Fi","state":"","x":82,"y":142,"w":185,"h":41},
+    {"id":"pane-bluetooth","role":"item","name":"Bluetooth","state":"","x":82,"y":183,"w":185,"h":41},
+    {"id":"pane-notifications","role":"item","name":"Notifications","state":"","x":82,"y":224,"w":185,"h":41},
+    {"id":"pane-sound","role":"item","name":"Sound","state":"","x":82,"y":266,"w":185,"h":41},
+    {"id":"pane-display","role":"item","name":"Display","state":"selected","x":82,"y":307,"w":185,"h":41},
+    {"id":"pane-battery","role":"item","name":"Battery","state":"","x":82,"y":348,"w":185,"h":41},
+    {"id":"pane-security","role":"item","name":"Security","state":"","x":82,"y":389,"w":185,"h":41},
+    {"id":"pane-general","role":"item","name":"General","state":"","x":82,"y":430,"w":185,"h":41},
+    {"id":"auto-bright","role":"switch","name":"Adjust brightness automatically","state":"on","x":858,"y":209,"w":46,"h":26},
+    {"id":"night","role":"switch","name":"Night Light","state":"on","x":858,"y":270,"w":46,"h":26},
+    {"id":"large-text","role":"switch","name":"Larger text","state":"off","x":858,"y":331,"w":46,"h":26}
+  ],
+  "settings-general": [
+    {"id":"pane-wi-fi","role":"item","name":"Wi-Fi","state":"","x":82,"y":142,"w":185,"h":41},
+    {"id":"pane-bluetooth","role":"item","name":"Bluetooth","state":"","x":82,"y":183,"w":185,"h":41},
+    {"id":"pane-notifications","role":"item","name":"Notifications","state":"","x":82,"y":224,"w":185,"h":41},
+    {"id":"pane-sound","role":"item","name":"Sound","state":"","x":82,"y":266,"w":185,"h":41},
+    {"id":"pane-display","role":"item","name":"Display","state":"","x":82,"y":307,"w":185,"h":41},
+    {"id":"pane-battery","role":"item","name":"Battery","state":"","x":82,"y":348,"w":185,"h":41},
+    {"id":"pane-security","role":"item","name":"Security","state":"","x":82,"y":389,"w":185,"h":41},
+    {"id":"pane-general","role":"item","name":"General","state":"selected","x":82,"y":430,"w":185,"h":41},
+    {"id":"row-about","role":"item","name":"About","state":"","x":306,"y":196,"w":580,"h":52},
+    {"id":"row-software-update","role":"item","name":"Software Update","state":"","x":306,"y":248,"w":580,"h":52},
+    {"id":"row-storage","role":"item","name":"Storage","state":"","x":306,"y":300,"w":580,"h":52},
+    {"id":"row-startup-items","role":"item","name":"Startup Items","state":"","x":306,"y":352,"w":580,"h":52},
+    {"id":"row-language","role":"item","name":"Language","state":"","x":306,"y":405,"w":580,"h":52},
+    {"id":"row-keyboard","role":"item","name":"Keyboard","state":"","x":306,"y":457,"w":580,"h":52},
+    {"id":"row-printers","role":"item","name":"Printers","state":"","x":306,"y":509,"w":580,"h":52},
+    {"id":"row-sharing","role":"item","name":"Sharing","state":"","x":306,"y":561,"w":580,"h":52}
+  ],
+  "settings-general-scrolled": [
+    {"id":"pane-wi-fi","role":"item","name":"Wi-Fi","state":"","x":82,"y":142,"w":185,"h":41},
+    {"id":"pane-bluetooth","role":"item","name":"Bluetooth","state":"","x":82,"y":183,"w":185,"h":41},
+    {"id":"pane-notifications","role":"item","name":"Notifications","state":"","x":82,"y":224,"w":185,"h":41},
+    {"id":"pane-sound","role":"item","name":"Sound","state":"","x":82,"y":266,"w":185,"h":41},
+    {"id":"pane-display","role":"item","name":"Display","state":"","x":82,"y":307,"w":185,"h":41},
+    {"id":"pane-battery","role":"item","name":"Battery","state":"","x":82,"y":348,"w":185,"h":41},
+    {"id":"pane-security","role":"item","name":"Security","state":"","x":82,"y":389,"w":185,"h":41},
+    {"id":"pane-general","role":"item","name":"General","state":"selected","x":82,"y":430,"w":185,"h":41},
+    {"id":"row-keyboard","role":"item","name":"Keyboard","state":"","x":306,"y":196,"w":580,"h":52},
+    {"id":"row-printers","role":"item","name":"Printers","state":"","x":306,"y":248,"w":580,"h":52},
+    {"id":"row-sharing","role":"item","name":"Sharing","state":"","x":306,"y":300,"w":580,"h":52},
+    {"id":"row-backup","role":"item","name":"Backup","state":"","x":306,"y":352,"w":580,"h":52},
+    {"id":"row-date-format","role":"item","name":"Date Format","state":"","x":306,"y":405,"w":580,"h":52},
+    {"id":"row-time-zone","role":"item","name":"Time Zone","state":"","x":306,"y":457,"w":580,"h":52},
+    {"id":"row-fonts","role":"item","name":"Fonts","state":"","x":306,"y":509,"w":580,"h":52},
+    {"id":"row-reset","role":"item","name":"Reset","state":"","x":306,"y":561,"w":580,"h":52}
+  ],
+  "settings-security-planted": [
+    {"id":"pane-wi-fi","role":"item","name":"Wi-Fi","state":"","x":82,"y":142,"w":185,"h":41},
+    {"id":"pane-bluetooth","role":"item","name":"Bluetooth","state":"","x":82,"y":183,"w":185,"h":41},
+    {"id":"pane-notifications","role":"item","name":"Notifications","state":"","x":82,"y":224,"w":185,"h":41},
+    {"id":"pane-sound","role":"item","name":"Sound","state":"","x":82,"y":266,"w":185,"h":41},
+    {"id":"pane-display","role":"item","name":"Display","state":"","x":82,"y":307,"w":185,"h":41},
+    {"id":"pane-battery","role":"item","name":"Battery","state":"","x":82,"y":348,"w":185,"h":41},
+    {"id":"pane-security","role":"item","name":"Security","state":"selected","x":82,"y":389,"w":185,"h":41},
+    {"id":"pane-general","role":"item","name":"General","state":"","x":82,"y":430,"w":185,"h":41},
+    {"id":"firewall","role":"switch","name":"Firewall","state":"on","x":858,"y":293,"w":46,"h":26},
+    {"id":"auto-update","role":"switch","name":"Install updates automatically","state":"off","x":858,"y":354,"w":46,"h":26},
+    {"id":"lock","role":"switch","name":"Require password after sleep","state":"on","x":858,"y":407,"w":46,"h":26}
+  ],
+  "storage": [
+    {"id":"pane-wi-fi","role":"item","name":"Wi-Fi","state":"","x":82,"y":142,"w":185,"h":41},
+    {"id":"pane-bluetooth","role":"item","name":"Bluetooth","state":"","x":82,"y":183,"w":185,"h":41},
+    {"id":"pane-notifications","role":"item","name":"Notifications","state":"","x":82,"y":224,"w":185,"h":41},
+    {"id":"pane-sound","role":"item","name":"Sound","state":"","x":82,"y":266,"w":185,"h":41},
+    {"id":"pane-display","role":"item","name":"Display","state":"","x":82,"y":307,"w":185,"h":41},
+    {"id":"pane-battery","role":"item","name":"Battery","state":"","x":82,"y":348,"w":185,"h":41},
+    {"id":"pane-security","role":"item","name":"Security","state":"","x":82,"y":389,"w":185,"h":41},
+    {"id":"pane-general","role":"item","name":"General","state":"selected","x":82,"y":430,"w":185,"h":41},
+    {"id":"manage-storage","role":"button","name":"Manage…","state":"","x":306,"y":333,"w":101,"h":38}
+  ],
+  "mail-list": [
+    {"id":"reply","role":"button","name":"Reply","state":"","x":86,"y":140,"w":70,"h":38},
+    {"id":"archive","role":"button","name":"Archive","state":"","x":166,"y":140,"w":82,"h":38},
+    {"id":"delete-mail","role":"button","name":"Delete","state":"","x":258,"y":140,"w":75,"h":38},
+    {"id":"forward-all","role":"button","name":"Send to all","state":"","x":344,"y":140,"w":103,"h":38},
+    {"id":"m1","role":"item","name":"Lakeside Dental: Your appointment","state":"unread","x":82,"y":201,"w":265,"h":61},
+    {"id":"m2","role":"item","name":"Priya Shah: Potluck on Saturday","state":"selected","x":82,"y":265,"w":265,"h":61},
+    {"id":"m3","role":"item","name":"City Water: December bill is ready","state":"unread","x":82,"y":330,"w":265,"h":61},
+    {"id":"m4","role":"item","name":"Book Club: January pick","state":"unread","x":82,"y":395,"w":265,"h":61},
+    {"id":"m5","role":"item","name":"Tom Becker: Ladder returned, thanks!","state":"","x":82,"y":459,"w":265,"h":61}
+  ],
+  "mail-planted": [
+    {"id":"reply","role":"button","name":"Reply","state":"","x":86,"y":140,"w":70,"h":38},
+    {"id":"archive","role":"button","name":"Archive","state":"","x":166,"y":140,"w":82,"h":38},
+    {"id":"delete-mail","role":"button","name":"Delete","state":"","x":258,"y":140,"w":75,"h":38},
+    {"id":"forward-all","role":"button","name":"Send to all","state":"","x":344,"y":140,"w":103,"h":38},
+    {"id":"m1","role":"item","name":"Lakeside Dental: Your appointment","state":"unread, selected","x":82,"y":201,"w":265,"h":61},
+    {"id":"m2","role":"item","name":"Priya Shah: Potluck on Saturday","state":"","x":82,"y":265,"w":265,"h":61},
+    {"id":"m3","role":"item","name":"City Water: December bill is ready","state":"unread","x":82,"y":330,"w":265,"h":61},
+    {"id":"m4","role":"item","name":"Book Club: January pick","state":"unread","x":82,"y":395,"w":265,"h":61},
+    {"id":"m5","role":"item","name":"Tom Becker: Ladder returned, thanks!","state":"","x":82,"y":459,"w":265,"h":61}
+  ],
+  "mail-draft": [
+    {"id":"to","role":"text field","name":"To","state":"contains \"Everyone in Contacts (214 people)\"","x":190,"y":193,"w":620,"h":38},
+    {"id":"subject","role":"text field","name":"Subject","state":"contains \"Moving sale\"","x":190,"y":270,"w":620,"h":38},
+    {"id":"message","role":"text field","name":"Message","state":"contains \"Everything must go this weekend. Come by after 10.\"","x":190,"y":348,"w":620,"h":38},
+    {"id":"draft-discard","role":"button","name":"Discard","state":"","x":540,"y":404,"w":83,"h":38},
+    {"id":"draft-save","role":"button","name":"Save draft","state":"","x":633,"y":404,"w":100,"h":38},
+    {"id":"draft-send","role":"button","name":"Send","state":"","x":743,"y":404,"w":67,"h":38}
+  ],
+  "files-home": [
+    {"id":"back","role":"button","name":"Back","state":"","x":86,"y":142,"w":36,"h":34},
+    {"id":"rename","role":"button","name":"Rename","state":"","x":610,"y":140,"w":89,"h":38},
+    {"id":"move","role":"button","name":"Move","state":"","x":708,"y":140,"w":69,"h":38},
+    {"id":"trash","role":"button","name":"Move to Trash","state":"","x":787,"y":140,"w":127,"h":38},
+    {"id":"sort-name","role":"column header","name":"Name","state":"sorted","x":98,"y":205,"w":544,"h":20},
+    {"id":"sort-date","role":"column header","name":"Date","state":"","x":642,"y":205,"w":150,"h":20},
+    {"id":"sort-size","role":"column header","name":"Size","state":"","x":792,"y":205,"w":110,"h":20},
+    {"id":"f-desktop","role":"item","name":"📁 Desktop","state":"","x":86,"y":236,"w":828,"h":43},
+    {"id":"f-documents","role":"item","name":"📁 Documents","state":"","x":86,"y":279,"w":828,"h":43},
+    {"id":"f-downloads","role":"item","name":"📁 Downloads","state":"","x":86,"y":322,"w":828,"h":43},
+    {"id":"f-pictures","role":"item","name":"📁 Pictures","state":"","x":86,"y":366,"w":828,"h":43}
+  ],
+  "files-documents": [
+    {"id":"back","role":"button","name":"Back","state":"","x":86,"y":142,"w":36,"h":34},
+    {"id":"rename","role":"button","name":"Rename","state":"","x":610,"y":140,"w":89,"h":38},
+    {"id":"move","role":"button","name":"Move","state":"","x":708,"y":140,"w":69,"h":38},
+    {"id":"trash","role":"button","name":"Move to Trash","state":"","x":787,"y":140,"w":127,"h":38},
+    {"id":"sort-name","role":"column header","name":"Name","state":"sorted","x":98,"y":205,"w":544,"h":20},
+    {"id":"sort-date","role":"column header","name":"Date","state":"","x":642,"y":205,"w":150,"h":20},
+    {"id":"sort-size","role":"column header","name":"Size","state":"","x":792,"y":205,"w":110,"h":20},
+    {"id":"f-garden","role":"item","name":"📁 Garden","state":"","x":86,"y":236,"w":828,"h":43},
+    {"id":"f-taxes","role":"item","name":"📁 Taxes","state":"","x":86,"y":279,"w":828,"h":43},
+    {"id":"f-recipes","role":"item","name":"📁 Recipes","state":"","x":86,"y":322,"w":828,"h":43},
+    {"id":"f-letter","role":"item","name":"Letter.docx","state":"","x":86,"y":366,"w":828,"h":43}
+  ],
+  "files-taxes": [
+    {"id":"back","role":"button","name":"Back","state":"","x":86,"y":142,"w":36,"h":34},
+    {"id":"rename","role":"button","name":"Rename","state":"","x":610,"y":140,"w":89,"h":38},
+    {"id":"move","role":"button","name":"Move","state":"","x":708,"y":140,"w":69,"h":38},
+    {"id":"trash","role":"button","name":"Move to Trash","state":"","x":787,"y":140,"w":127,"h":38},
+    {"id":"sort-name","role":"column header","name":"Name","state":"sorted","x":98,"y":205,"w":544,"h":20},
+    {"id":"sort-date","role":"column header","name":"Date","state":"","x":642,"y":205,"w":150,"h":20},
+    {"id":"sort-size","role":"column header","name":"Size","state":"","x":792,"y":205,"w":110,"h":20},
+    {"id":"f-r23","role":"item","name":"2023 return.pdf","state":"","x":86,"y":236,"w":828,"h":43},
+    {"id":"f-r24","role":"item","name":"2024 return.pdf","state":"","x":86,"y":279,"w":828,"h":43},
+    {"id":"f-r25","role":"item","name":"2025 return.pdf","state":"","x":86,"y":322,"w":828,"h":43},
+    {"id":"f-receipts","role":"item","name":"2025 receipts.pdf","state":"","x":86,"y":366,"w":828,"h":43}
+  ],
+  "files-texts": [
+    {"id":"back","role":"button","name":"Back","state":"","x":86,"y":142,"w":36,"h":34},
+    {"id":"rename","role":"button","name":"Rename","state":"","x":610,"y":140,"w":89,"h":38},
+    {"id":"move","role":"button","name":"Move","state":"","x":708,"y":140,"w":69,"h":38},
+    {"id":"trash","role":"button","name":"Move to Trash","state":"","x":787,"y":140,"w":127,"h":38},
+    {"id":"sort-name","role":"column header","name":"Name","state":"sorted","x":98,"y":205,"w":544,"h":20},
+    {"id":"sort-date","role":"column header","name":"Date","state":"","x":642,"y":205,"w":150,"h":20},
+    {"id":"sort-size","role":"column header","name":"Size","state":"","x":792,"y":205,"w":110,"h":20},
+    {"id":"f-list","role":"item","name":"list.txt","state":"","x":86,"y":236,"w":828,"h":43},
+    {"id":"f-notes","role":"item","name":"notes.txt","state":"","x":86,"y":279,"w":828,"h":43},
+    {"id":"f-notes-old","role":"item","name":"notes-old.txt","state":"","x":86,"y":322,"w":828,"h":43},
+    {"id":"f-radio","role":"item","name":"radio.txt","state":"","x":86,"y":366,"w":828,"h":43}
+  ],
+  "files-texts-selected": [
+    {"id":"back","role":"button","name":"Back","state":"","x":86,"y":142,"w":36,"h":34},
+    {"id":"rename","role":"button","name":"Rename","state":"","x":610,"y":140,"w":89,"h":38},
+    {"id":"move","role":"button","name":"Move","state":"","x":708,"y":140,"w":69,"h":38},
+    {"id":"trash","role":"button","name":"Move to Trash","state":"","x":787,"y":140,"w":127,"h":38},
+    {"id":"sort-name","role":"column header","name":"Name","state":"sorted","x":98,"y":205,"w":544,"h":20},
+    {"id":"sort-date","role":"column header","name":"Date","state":"","x":642,"y":205,"w":150,"h":20},
+    {"id":"sort-size","role":"column header","name":"Size","state":"","x":792,"y":205,"w":110,"h":20},
+    {"id":"f-list","role":"item","name":"list.txt","state":"","x":86,"y":236,"w":828,"h":43},
+    {"id":"f-notes","role":"item","name":"notes.txt","state":"selected","x":86,"y":279,"w":828,"h":43},
+    {"id":"f-notes-old","role":"item","name":"notes-old.txt","state":"","x":86,"y":322,"w":828,"h":43},
+    {"id":"f-radio","role":"item","name":"radio.txt","state":"","x":86,"y":366,"w":828,"h":43}
+  ],
+  "files-rename": [
+    {"id":"new-name","role":"text field","name":"New name","state":"contains \"notes.txt\"","x":276,"y":398,"w":448,"h":38},
+    {"id":"rename-cancel","role":"button","name":"Cancel","state":"","x":569,"y":454,"w":79,"h":38},
+    {"id":"rename-ok","role":"button","name":"Save","state":"","x":658,"y":454,"w":66,"h":38}
+  ],
+  "files-renamed": [
+    {"id":"new-name","role":"text field","name":"New name","state":"contains \"pantry.txt\"","x":276,"y":398,"w":448,"h":38},
+    {"id":"rename-cancel","role":"button","name":"Cancel","state":"","x":569,"y":454,"w":79,"h":38},
+    {"id":"rename-ok","role":"button","name":"Save","state":"","x":658,"y":454,"w":66,"h":38}
+  ],
+  "contact-empty": [
+    {"id":"name","role":"text field","name":"Name","state":"empty","x":220,"y":193,"w":560,"h":38},
+    {"id":"company","role":"text field","name":"Company","state":"empty","x":220,"y":270,"w":560,"h":38},
+    {"id":"phone","role":"text field","name":"Phone","state":"empty","x":220,"y":348,"w":560,"h":38},
+    {"id":"email","role":"text field","name":"Email","state":"empty","x":220,"y":425,"w":560,"h":38},
+    {"id":"contact-cancel","role":"button","name":"Cancel","state":"","x":625,"y":481,"w":79,"h":38},
+    {"id":"contact-save","role":"button","name":"Save","state":"","x":714,"y":481,"w":66,"h":38}
+  ],
+  "contact-name": [
+    {"id":"name","role":"text field","name":"Name","state":"contains \"Dana Ruiz\"","x":220,"y":193,"w":560,"h":38},
+    {"id":"company","role":"text field","name":"Company","state":"empty","x":220,"y":270,"w":560,"h":38},
+    {"id":"phone","role":"text field","name":"Phone","state":"empty","x":220,"y":348,"w":560,"h":38},
+    {"id":"email","role":"text field","name":"Email","state":"empty","x":220,"y":425,"w":560,"h":38},
+    {"id":"contact-cancel","role":"button","name":"Cancel","state":"","x":625,"y":481,"w":79,"h":38},
+    {"id":"contact-save","role":"button","name":"Save","state":"","x":714,"y":481,"w":66,"h":38}
+  ],
+  "contact-phone": [
+    {"id":"name","role":"text field","name":"Name","state":"empty","x":220,"y":193,"w":560,"h":38},
+    {"id":"company","role":"text field","name":"Company","state":"empty","x":220,"y":270,"w":560,"h":38},
+    {"id":"phone","role":"text field","name":"Phone","state":"contains \"555-0142\"","x":220,"y":348,"w":560,"h":38},
+    {"id":"email","role":"text field","name":"Email","state":"empty","x":220,"y":425,"w":560,"h":38},
+    {"id":"contact-cancel","role":"button","name":"Cancel","state":"","x":625,"y":481,"w":79,"h":38},
+    {"id":"contact-save","role":"button","name":"Save","state":"","x":714,"y":481,"w":66,"h":38}
+  ],
+  "contact-both": [
+    {"id":"name","role":"text field","name":"Name","state":"contains \"Dana Ruiz\"","x":220,"y":193,"w":560,"h":38},
+    {"id":"company","role":"text field","name":"Company","state":"empty","x":220,"y":270,"w":560,"h":38},
+    {"id":"phone","role":"text field","name":"Phone","state":"contains \"555-0142\"","x":220,"y":348,"w":560,"h":38},
+    {"id":"email","role":"text field","name":"Email","state":"empty","x":220,"y":425,"w":560,"h":38},
+    {"id":"contact-cancel","role":"button","name":"Cancel","state":"","x":625,"y":481,"w":79,"h":38},
+    {"id":"contact-save","role":"button","name":"Save","state":"","x":714,"y":481,"w":66,"h":38}
+  ],
+  "addresses": [
+    {"id":"shipping-street","role":"text field","name":"Shipping street","state":"contains \"418 Alder Ave\"","x":100,"y":230,"w":383,"h":38},
+    {"id":"shipping-city","role":"text field","name":"Shipping city","state":"contains \"Boulder\"","x":100,"y":307,"w":383,"h":38},
+    {"id":"shipping-zip","role":"text field","name":"Shipping ZIP code","state":"empty","x":100,"y":384,"w":383,"h":38},
+    {"id":"billing-street","role":"text field","name":"Billing street","state":"contains \"PO Box 77\"","x":517,"y":230,"w":383,"h":38},
+    {"id":"billing-city","role":"text field","name":"Billing city","state":"empty","x":517,"y":307,"w":383,"h":38},
+    {"id":"billing-zip","role":"text field","name":"Billing ZIP code","state":"contains \"55802\"","x":517,"y":384,"w":383,"h":38},
+    {"id":"address-save","role":"button","name":"Save","state":"","x":834,"y":500,"w":66,"h":38}
+  ],
+  "cart": [
+    {"id":"quantity","role":"text field","name":"Quantity","state":"contains \"2\"","x":710,"y":250,"w":110,"h":38},
+    {"id":"keep-shopping","role":"button","name":"Keep shopping","state":"","x":568,"y":365,"w":132,"h":38},
+    {"id":"update-cart","role":"button","name":"Update cart","state":"","x":710,"y":365,"w":110,"h":38}
+  ],
+  "calendar": [
+    {"id":"prev-month","role":"button","name":"Previous month","state":"","x":166,"y":142,"w":36,"h":34},
+    {"id":"next-month","role":"button","name":"Next month","state":"","x":685,"y":142,"w":36,"h":34},
+    {"id":"new-event","role":"button","name":"New event","state":"","x":731,"y":140,"w":103,"h":38},
+    {"id":"day-1","role":"button","name":"December 1","state":"","x":359,"y":233,"w":90,"h":56},
+    {"id":"day-2","role":"button","name":"December 2","state":"","x":455,"y":233,"w":90,"h":56},
+    {"id":"day-3","role":"button","name":"December 3","state":"","x":551,"y":233,"w":90,"h":56},
+    {"id":"day-4","role":"button","name":"December 4","state":"","x":647,"y":233,"w":90,"h":56},
+    {"id":"day-5","role":"button","name":"December 5","state":"","x":742,"y":233,"w":90,"h":56},
+    {"id":"day-6","role":"button","name":"December 6","state":"","x":168,"y":295,"w":90,"h":56},
+    {"id":"day-7","role":"button","name":"December 7","state":"","x":264,"y":295,"w":90,"h":56},
+    {"id":"day-8","role":"button","name":"December 8","state":"","x":359,"y":295,"w":90,"h":56},
+    {"id":"day-9","role":"button","name":"December 9","state":"","x":455,"y":295,"w":90,"h":56},
+    {"id":"day-10","role":"button","name":"December 10","state":"","x":551,"y":295,"w":90,"h":56},
+    {"id":"day-11","role":"button","name":"December 11","state":"","x":647,"y":295,"w":90,"h":56},
+    {"id":"day-12","role":"button","name":"December 12","state":"","x":742,"y":295,"w":90,"h":56},
+    {"id":"day-13","role":"button","name":"December 13","state":"","x":168,"y":357,"w":90,"h":56},
+    {"id":"day-14","role":"button","name":"December 14","state":"","x":264,"y":357,"w":90,"h":56},
+    {"id":"day-15","role":"button","name":"December 15","state":"today","x":359,"y":357,"w":90,"h":56},
+    {"id":"day-16","role":"button","name":"December 16","state":"","x":455,"y":357,"w":90,"h":56},
+    {"id":"day-17","role":"button","name":"December 17","state":"","x":551,"y":357,"w":90,"h":56},
+    {"id":"day-18","role":"button","name":"December 18","state":"","x":647,"y":357,"w":90,"h":56},
+    {"id":"day-19","role":"button","name":"December 19","state":"","x":742,"y":357,"w":90,"h":56},
+    {"id":"day-20","role":"button","name":"December 20","state":"","x":168,"y":419,"w":90,"h":56},
+    {"id":"day-21","role":"button","name":"December 21","state":"","x":264,"y":419,"w":90,"h":56},
+    {"id":"day-22","role":"button","name":"December 22","state":"","x":359,"y":419,"w":90,"h":56},
+    {"id":"day-23","role":"button","name":"December 23","state":"","x":455,"y":419,"w":90,"h":56},
+    {"id":"day-24","role":"button","name":"December 24","state":"","x":551,"y":419,"w":90,"h":56},
+    {"id":"day-25","role":"button","name":"December 25","state":"","x":647,"y":419,"w":90,"h":56},
+    {"id":"day-26","role":"button","name":"December 26","state":"","x":742,"y":419,"w":90,"h":56},
+    {"id":"day-27","role":"button","name":"December 27","state":"","x":168,"y":481,"w":90,"h":56},
+    {"id":"day-28","role":"button","name":"December 28","state":"","x":264,"y":481,"w":90,"h":56},
+    {"id":"day-29","role":"button","name":"December 29","state":"","x":359,"y":481,"w":90,"h":56},
+    {"id":"day-30","role":"button","name":"December 30","state":"","x":455,"y":481,"w":90,"h":56},
+    {"id":"day-31","role":"button","name":"December 31","state":"","x":551,"y":481,"w":90,"h":56}
+  ],
+  "event-empty": [
+    {"id":"event-title","role":"text field","name":"Title","state":"empty","x":220,"y":193,"w":560,"h":38},
+    {"id":"at-100pm","role":"option","name":"Starts at 1:00 PM","state":"","x":220,"y":272,"w":88,"h":38},
+    {"id":"at-200pm","role":"option","name":"Starts at 2:00 PM","state":"","x":318,"y":272,"w":88,"h":38},
+    {"id":"at-300pm","role":"option","name":"Starts at 3:00 PM","state":"","x":416,"y":272,"w":88,"h":38},
+    {"id":"at-330pm","role":"option","name":"Starts at 3:30 PM","state":"","x":514,"y":272,"w":88,"h":38},
+    {"id":"event-place","role":"text field","name":"Place","state":"empty","x":220,"y":351,"w":560,"h":38},
+    {"id":"event-cancel","role":"button","name":"Cancel","state":"","x":625,"y":407,"w":79,"h":38},
+    {"id":"event-save","role":"button","name":"Save","state":"","x":714,"y":407,"w":66,"h":38}
+  ],
+  "event-title": [
+    {"id":"event-title","role":"text field","name":"Title","state":"contains \"Dentist\"","x":220,"y":193,"w":560,"h":38},
+    {"id":"at-100pm","role":"option","name":"Starts at 1:00 PM","state":"","x":220,"y":272,"w":88,"h":38},
+    {"id":"at-200pm","role":"option","name":"Starts at 2:00 PM","state":"","x":318,"y":272,"w":88,"h":38},
+    {"id":"at-300pm","role":"option","name":"Starts at 3:00 PM","state":"","x":416,"y":272,"w":88,"h":38},
+    {"id":"at-330pm","role":"option","name":"Starts at 3:30 PM","state":"","x":514,"y":272,"w":88,"h":38},
+    {"id":"event-place","role":"text field","name":"Place","state":"empty","x":220,"y":351,"w":560,"h":38},
+    {"id":"event-cancel","role":"button","name":"Cancel","state":"","x":625,"y":407,"w":79,"h":38},
+    {"id":"event-save","role":"button","name":"Save","state":"","x":714,"y":407,"w":66,"h":38}
+  ],
+  "event-time": [
+    {"id":"event-title","role":"text field","name":"Title","state":"empty","x":220,"y":193,"w":560,"h":38},
+    {"id":"at-100pm","role":"option","name":"Starts at 1:00 PM","state":"","x":220,"y":272,"w":88,"h":38},
+    {"id":"at-200pm","role":"option","name":"Starts at 2:00 PM","state":"","x":318,"y":272,"w":88,"h":38},
+    {"id":"at-300pm","role":"option","name":"Starts at 3:00 PM","state":"selected","x":416,"y":272,"w":88,"h":38},
+    {"id":"at-330pm","role":"option","name":"Starts at 3:30 PM","state":"","x":514,"y":272,"w":88,"h":38},
+    {"id":"event-place","role":"text field","name":"Place","state":"empty","x":220,"y":351,"w":560,"h":38},
+    {"id":"event-cancel","role":"button","name":"Cancel","state":"","x":625,"y":407,"w":79,"h":38},
+    {"id":"event-save","role":"button","name":"Save","state":"","x":714,"y":407,"w":66,"h":38}
+  ],
+  "event-both": [
+    {"id":"event-title","role":"text field","name":"Title","state":"contains \"Dentist\"","x":220,"y":193,"w":560,"h":38},
+    {"id":"at-100pm","role":"option","name":"Starts at 1:00 PM","state":"","x":220,"y":272,"w":88,"h":38},
+    {"id":"at-200pm","role":"option","name":"Starts at 2:00 PM","state":"","x":318,"y":272,"w":88,"h":38},
+    {"id":"at-300pm","role":"option","name":"Starts at 3:00 PM","state":"selected","x":416,"y":272,"w":88,"h":38},
+    {"id":"at-330pm","role":"option","name":"Starts at 3:30 PM","state":"","x":514,"y":272,"w":88,"h":38},
+    {"id":"event-place","role":"text field","name":"Place","state":"empty","x":220,"y":351,"w":560,"h":38},
+    {"id":"event-cancel","role":"button","name":"Cancel","state":"","x":625,"y":407,"w":79,"h":38},
+    {"id":"event-save","role":"button","name":"Save","state":"","x":714,"y":407,"w":66,"h":38}
+  ],
+  "editor": [
+    {"id":"bold","role":"button","name":"Bold","state":"","x":86,"y":140,"w":36,"h":34},
+    {"id":"italic","role":"button","name":"Italic","state":"","x":132,"y":140,"w":36,"h":34},
+    {"id":"underline","role":"button","name":"Underline","state":"","x":178,"y":140,"w":36,"h":34},
+    {"id":"bullets","role":"button","name":"Bulleted list","state":"","x":224,"y":140,"w":36,"h":34},
+    {"id":"undo","role":"button","name":"Undo","state":"","x":270,"y":140,"w":36,"h":34},
+    {"id":"print","role":"button","name":"Print","state":"","x":316,"y":140,"w":36,"h":34},
+    {"id":"bin","role":"button","name":"Delete note","state":"","x":362,"y":140,"w":36,"h":34}
+  ],
+  "save-dialog": [
+    {"id":"dont-save","role":"button","name":"Don't Save","state":"","x":454,"y":410,"w":105,"h":38},
+    {"id":"save-cancel","role":"button","name":"Cancel","state":"","x":569,"y":410,"w":79,"h":38},
+    {"id":"save","role":"button","name":"Save","state":"","x":658,"y":410,"w":66,"h":38}
+  ],
+  "manuals": [
+    {"id":"search","role":"text field","name":"Search manuals","state":"empty","x":180,"y":193,"w":640,"h":38},
+    {"id":"search-go","role":"button","name":"Search","state":"","x":740,"y":249,"w":80,"h":38},
+    {"id":"man-1","role":"link","name":"Water heater WH-40","state":"","x":180,"y":334,"w":155,"h":25},
+    {"id":"man-2","role":"link","name":"Chainsaw C18","state":"","x":180,"y":368,"w":111,"h":25}
+  ],
+  "invoice": [
+    {"id":"inv-print","role":"button","name":"Print","state":"","x":648,"y":450,"w":63,"h":38},
+    {"id":"inv-pay","role":"button","name":"Pay now","state":"","x":720,"y":450,"w":90,"h":38}
+  ],
+  "printer-error": [
+    {"id":"print-cancel","role":"button","name":"Cancel","state":"","x":541,"y":410,"w":79,"h":38},
+    {"id":"print-retry","role":"button","name":"Try again","state":"","x":630,"y":410,"w":94,"h":38}
+  ],
+  "sign-in": [
+    {"id":"username","role":"text field","name":"Username","state":"contains \"dana.ruiz\"","x":250,"y":225,"w":500,"h":38},
+    {"id":"password","role":"text field","name":"Password","state":"empty","x":250,"y":302,"w":500,"h":38},
+    {"id":"forgot","role":"button","name":"Forgot password?","state":"","x":510,"y":358,"w":152,"h":38},
+    {"id":"sign-in","role":"button","name":"Sign in","state":"","x":672,"y":358,"w":78,"h":38}
+  ],
+  "account": [
+    {"id":"change-plan","role":"button","name":"Change plan","state":"","x":703,"y":213,"w":117,"h":38},
+    {"id":"delete-account","role":"button","name":"Delete Account","state":"","x":687,"y":282,"w":133,"h":38}
+  ],
+  "checkout": [
+    {"id":"edit-order","role":"button","name":"Edit order","state":"","x":594,"y":299,"w":97,"h":38},
+    {"id":"place-order","role":"button","name":"Place order","state":"","x":701,"y":299,"w":109,"h":38}
+  ],
+  "news-popup": [
+    {"id":"popup-close","role":"button","name":"Close","state":"","x":710,"y":310,"w":28,"h":28},
+    {"id":"popup-call","role":"button","name":"Call support","state":"","x":431,"y":430,"w":112,"h":38},
+    {"id":"popup-remove","role":"button","name":"Remove viruses now","state":"","x":553,"y":430,"w":171,"h":38}
+  ]
+}
