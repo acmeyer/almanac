@@ -19,7 +19,7 @@ html2text = { version = "0.17.4", features = ["css"] }
 ignore = "0.4.35"
 lzma-rust2 = { version = "0.26.1", default-features = false, features = ["std", "xz", "optimization"] }
 pdfium-render = { version = "0.9.7", default-features = false, features = ["pdfium_latest", "thread_safe"] }
-quick-xml = "0.42.0"
+quick-xml = "0.43.0"
 rand = "0.10.5"
 regex = "1.13.2"
 reqwest = { version = "0.13.5", default-features = false, features = ["json", "stream", "rustls"] }
