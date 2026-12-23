@@ -18,13 +18,13 @@
     "@tauri-apps/api": "2.13.0",
     "@tauri-apps/plugin-dialog": "2.9.0",
     "@tauri-apps/plugin-opener": "2.7.3",
-    "dompurify": "3.5.1",
-    "marked": "18.4.1",
+    "dompurify": "3.5.2",
+    "marked": "18.4.2",
     "preact": "11.3.0"
   },
   "devDependencies": {
     "@tauri-apps/cli": "2.13.1",
     "typescript": "7.0.2",
-    "vite": "8.4.2"
+    "vite": "8.4.4"
   }
 }
